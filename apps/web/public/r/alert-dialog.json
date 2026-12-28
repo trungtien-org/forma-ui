@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "alert-dialog",
+  "type": "registry:ui",
+  "title": "AlertDialog",
+  "description": "High-contrast confirmation dialog built on @base-ui/react/alert-dialog.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "forma-provider",
+    "button"
+  ],
+  "files": [
+    {
+      "path": "forma-ui/components/alert-dialog.tsx",
+      "type": "registry:ui",
+      "content": "/**\n * @registry\n * name=\"alert-dialog\"\n * type=\"ui\"\n * title=\"AlertDialog\"\n * description=\"High-contrast confirmation dialog built on @base-ui/react/alert-dialog.\"\n * dependencies=\"@base-ui/react\"\n * registryDependencies=\"forma-provider, button\"\n */\nimport * as React from \"react\";\nimport { AlertDialog as BaseAlertDialog } from \"@base-ui/react/alert-dialog\";\nimport { cn } from \"../lib/cn\";\nimport { buttonVariants } from \"./button\";\n\nexport const AlertDialog = BaseAlertDialog.Root;\nexport const AlertDialogTrigger = BaseAlertDialog.Trigger;\n\nexport interface AlertDialogContentProps\n  extends React.ComponentPropsWithoutRef<typeof BaseAlertDialog.Popup> {\n  title: string;\n  description?: string;\n  confirmLabel?: string;\n  cancelLabel?: string;\n  onConfirm?: () => void;\n  danger?: boolean;\n}\n\nexport function AlertDialogContent({\n  className,\n  title,\n  description,\n  confirmLabel = \"Confirm\",\n  cancelLabel = \"Cancel\",\n  onConfirm,\n  danger = true,\n  children,\n  ...props\n}: AlertDialogContentProps) {\n  return (\n    <BaseAlertDialog.Portal>\n      <BaseAlertDialog.Backdrop className=\"fixed inset-0 z-50 bg-black/65\" />\n      <BaseAlertDialog.Popup\n        className={cn(\n          \"forma-frame fixed left-1/2 top-1/2 z-50 w-[min(92vw,460px)] -translate-x-1/2 -translate-y-1/2 bg-[var(--forma-surface)] p-5 outline-none\",\n          className,\n        )}\n        {...props}\n      >\n        <div className=\"flex flex-col gap-2\">\n          <span className=\"forma-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--forma-danger)]\">\n            CONFIRMATION REQUIRED\n          </span>\n          <BaseAlertDialog.Title className=\"forma-display text-lg font-bold text-[var(--forma-fg)]\">\n            {title}\n          </BaseAlertDialog.Title>\n          {description ? (\n            <BaseAlertDialog.Description className=\"text-sm text-[var(--forma-muted)]\">\n              {description}\n            </BaseAlertDialog.Description>\n          ) : null}\n          {children}\n        </div>\n        <div className=\"mt-5 flex items-center justify-end gap-2 border-t border-[var(--forma-border-subtle)] pt-4\">\n          <BaseAlertDialog.Close\n            className={buttonVariants({ variant: \"outline\", size: \"sm\" })}\n          >\n            {cancelLabel}\n          </BaseAlertDialog.Close>\n          <BaseAlertDialog.Close\n            onClick={onConfirm}\n            className={buttonVariants({\n              variant: danger ? \"danger\" : \"primary\",\n              size: \"sm\",\n            })}\n          >\n            {confirmLabel}\n          </BaseAlertDialog.Close>\n        </div>\n      </BaseAlertDialog.Popup>\n    </BaseAlertDialog.Portal>\n  );\n}\n"
+    }
+  ]
+}

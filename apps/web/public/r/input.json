@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "input",
+  "type": "registry:ui",
+  "title": "Input",
+  "description": "High-contrast geometric text input with crisp focus ring and optional monospace mode.",
+  "dependencies": [],
+  "registryDependencies": [
+    "forma-provider"
+  ],
+  "files": [
+    {
+      "path": "forma-ui/components/input.tsx",
+      "type": "registry:ui",
+      "content": "/**\n * @registry\n * name=\"input\"\n * type=\"ui\"\n * title=\"Input\"\n * description=\"High-contrast geometric text input with crisp focus ring and optional monospace mode.\"\n * dependencies=\"\"\n * registryDependencies=\"forma-provider\"\n */\nimport * as React from \"react\";\nimport { cn } from \"../lib/cn\";\n\nexport interface InputProps\n  extends React.InputHTMLAttributes<HTMLInputElement> {\n  mono?: boolean;\n}\n\nexport const Input = React.forwardRef<HTMLInputElement, InputProps>(\n  ({ className, mono = false, ...props }, ref) => (\n    <input\n      ref={ref}\n      className={cn(\n        \"forma-inset w-full h-[var(--forma-control-h)] px-3 text-sm text-[var(--forma-fg)] placeholder:text-[var(--forma-muted)] focus-visible:outline-2 focus-visible:outline-[var(--forma-accent)] focus-visible:outline-offset-[-1px] disabled:opacity-50\",\n        mono && \"forma-mono\",\n        className,\n      )}\n      {...props}\n    />\n  ),\n);\nInput.displayName = \"Input\";\n"
+    }
+  ]
+}

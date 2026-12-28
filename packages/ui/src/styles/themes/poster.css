@@ -1,0 +1,70 @@
+/* Movement 05 — KINETIC EXHIBITION POSTER (Kunsthalle / Modern Editorial Typography) */
+
+[data-forma-theme="poster"],
+[data-forma-theme="poster"][data-forma-mode="light"] {
+  --forma-radius: 0px;
+  --forma-border-width: 1px;
+  --forma-shadow: none;
+  --forma-shadow-hover: inset 0 -3px 0 0 var(--forma-accent);
+  --forma-shadow-active: none;
+  --forma-press-x: 0px;
+  --forma-press-y: 1px;
+
+  --forma-bg: #fbfbf6;
+  --forma-surface: #ffffff;
+  --forma-surface-alt: #f0eee6;
+  --forma-fg: #09090b;
+  --forma-muted: #52525b;
+  --forma-border: #09090b;
+  --forma-border-subtle: rgba(9, 9, 11, 0.16);
+  --forma-border-strong: #09090b;
+
+  --forma-accent: #ff4d00;
+  --forma-accent-fg: #ffffff;
+  --forma-secondary: #0038ff;
+  --forma-secondary-fg: #ffffff;
+  --forma-tertiary: #09090b;
+  --forma-tertiary-fg: #fbfbf6;
+
+  --forma-success: #15803d;
+  --forma-warning: #d97706;
+  --forma-danger: #dc2626;
+  --forma-info: #0038ff;
+
+  --forma-grid-line: rgba(255, 77, 0, 0.18);
+  --forma-grid-baseline: rgba(0, 56, 255, 0.06);
+}
+
+[data-forma-theme="poster"][data-forma-mode="dark"] {
+  --forma-radius: 0px;
+  --forma-border-width: 1px;
+  --forma-shadow: none;
+  --forma-shadow-hover: inset 0 -3px 0 0 var(--forma-accent);
+  --forma-shadow-active: none;
+  --forma-press-x: 0px;
+  --forma-press-y: 1px;
+
+  --forma-bg: #08080a;
+  --forma-surface: #111114;
+  --forma-surface-alt: #1a1a1f;
+  --forma-fg: #fafaf7;
+  --forma-muted: #a1a1aa;
+  --forma-border: #fafaf7;
+  --forma-border-subtle: rgba(250, 250, 247, 0.18);
+  --forma-border-strong: #ffffff;
+
+  --forma-accent: #ff5c1a;
+  --forma-accent-fg: #08080a;
+  --forma-secondary: #4d7bff;
+  --forma-secondary-fg: #ffffff;
+  --forma-tertiary: #fafaf7;
+  --forma-tertiary-fg: #08080a;
+
+  --forma-success: #4ade80;
+  --forma-warning: #fbbf24;
+  --forma-danger: #f87171;
+  --forma-info: #60a5fa;
+
+  --forma-grid-line: rgba(255, 92, 26, 0.22);
+  --forma-grid-baseline: rgba(250, 250, 247, 0.06);
+}

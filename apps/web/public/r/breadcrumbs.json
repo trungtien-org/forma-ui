@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "breadcrumbs",
+  "type": "registry:ui",
+  "title": "Breadcrumbs",
+  "description": "Indexed Swiss path trail with monospace slash delimiters.",
+  "dependencies": [],
+  "registryDependencies": [
+    "forma-provider"
+  ],
+  "files": [
+    {
+      "path": "forma-ui/components/breadcrumbs.tsx",
+      "type": "registry:ui",
+      "content": "/**\n * @registry\n * name=\"breadcrumbs\"\n * type=\"ui\"\n * title=\"Breadcrumbs\"\n * description=\"Indexed Swiss path trail with monospace slash delimiters.\"\n * dependencies=\"\"\n * registryDependencies=\"forma-provider\"\n */\nimport { cn } from \"../lib/cn\";\n\nexport interface BreadcrumbItem {\n  label: string;\n  href?: string;\n  onClick?: () => void;\n}\n\nexport interface BreadcrumbsProps {\n  items: BreadcrumbItem[];\n  className?: string;\n}\n\nexport function Breadcrumbs({ items, className }: BreadcrumbsProps) {\n  return (\n    <nav aria-label=\"Breadcrumb\" className={cn(\"forma-mono text-xs\", className)}>\n      <ol className=\"flex flex-wrap items-center gap-1.5\">\n        {items.map((item, idx) => {\n          const isLast = idx === items.length - 1;\n          return (\n            <li key={`${item.label}-${idx}`} className=\"inline-flex items-center gap-1.5\">\n              {idx > 0 ? (\n                <span aria-hidden=\"true\" className=\"text-[var(--forma-muted)]\">\n                  /\n                </span>\n              ) : null}\n              {isLast ? (\n                <span className=\"font-bold uppercase tracking-[0.06em] text-[var(--forma-fg)]\">\n                  {item.label}\n                </span>\n              ) : item.href ? (\n                <a\n                  href={item.href}\n                  onClick={item.onClick}\n                  className=\"uppercase tracking-[0.06em] text-[var(--forma-muted)] hover:text-[var(--forma-accent)]\"\n                >\n                  {item.label}\n                </a>\n              ) : (\n                <button\n                  type=\"button\"\n                  onClick={item.onClick}\n                  className=\"uppercase tracking-[0.06em] text-[var(--forma-muted)] hover:text-[var(--forma-accent)] cursor-pointer\"\n                >\n                  {item.label}\n                </button>\n              )}\n            </li>\n          );\n        })}\n      </ol>\n    </nav>\n  );\n}\n"
+    }
+  ]
+}

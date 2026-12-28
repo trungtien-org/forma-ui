@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "data-ticker-bar",
+  "type": "registry:block",
+  "title": "DataTickerBar",
+  "description": "Continuous kinetic telemetry and typographic marquee ribbon with hover-pause and tabular delta badges.",
+  "dependencies": [],
+  "registryDependencies": [
+    "forma-provider"
+  ],
+  "files": [
+    {
+      "path": "forma-ui/blocks/data-ticker-bar.tsx",
+      "type": "registry:block",
+      "content": "/**\n * @registry\n * name=\"data-ticker-bar\"\n * type=\"block\"\n * title=\"DataTickerBar\"\n * description=\"Continuous kinetic telemetry and typographic marquee ribbon with hover-pause and tabular delta badges.\"\n * dependencies=\"\"\n * registryDependencies=\"forma-provider\"\n */\nimport * as React from \"react\";\nimport { cn } from \"../lib/cn\";\n\nexport interface TickerDatum {\n  label: string;\n  value: string;\n  delta?: string;\n  tone?: \"up\" | \"down\" | \"neutral\";\n}\n\nexport interface DataTickerBarProps {\n  items: TickerDatum[];\n  durationSec?: number;\n  inverted?: boolean;\n  className?: string;\n}\n\nexport function DataTickerBar({\n  items,\n  durationSec = 28,\n  inverted = false,\n  className,\n}: DataTickerBarProps) {\n  const doubled = [...items, ...items];\n\n  return (\n    <div\n      className={cn(\n        \"relative overflow-hidden border-y-[var(--forma-border-width)] border-[var(--forma-border)] py-2 forma-mono text-xs\",\n        inverted\n          ? \"bg-[var(--forma-fg)] text-[var(--forma-bg)]\"\n          : \"bg-[var(--forma-surface-alt)] text-[var(--forma-fg)]\",\n        className,\n      )}\n    >\n      <div\n        className=\"forma-animate-marquee items-center gap-8\"\n        style={\n          {\n            \"--forma-marquee-duration\": `${durationSec}s`,\n          } as React.CSSProperties\n        }\n      >\n        {doubled.map((item, idx) => (\n          <div\n            key={`${item.label}-${idx}`}\n            className=\"inline-flex items-center gap-2 shrink-0\"\n          >\n            <span className=\"opacity-65 uppercase tracking-[0.1em]\">\n              {item.label}\n            </span>\n            <span className=\"font-bold\">{item.value}</span>\n            {item.delta ? (\n              <span\n                className={cn(\n                  \"px-1 py-0.5 text-[10px] font-bold\",\n                  item.tone === \"up\" && \"bg-[var(--forma-success)] text-white\",\n                  item.tone === \"down\" && \"bg-[var(--forma-danger)] text-white\",\n                  (!item.tone || item.tone === \"neutral\") &&\n                    \"border border-current/40\",\n                )}\n              >\n                {item.delta}\n              </span>\n            ) : null}\n            <span aria-hidden=\"true\" className=\"opacity-35 pl-4\">\n              //\n            </span>\n          </div>\n        ))}\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

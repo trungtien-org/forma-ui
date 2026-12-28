@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tabs",
+  "type": "registry:ui",
+  "title": "Tabs",
+  "description": "Swiss hairline and active-rule tab navigation built on @base-ui/react/tabs.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "forma-provider"
+  ],
+  "files": [
+    {
+      "path": "forma-ui/components/tabs.tsx",
+      "type": "registry:ui",
+      "content": "/**\n * @registry\n * name=\"tabs\"\n * type=\"ui\"\n * title=\"Tabs\"\n * description=\"Swiss hairline and active-rule tab navigation built on @base-ui/react/tabs.\"\n * dependencies=\"@base-ui/react\"\n * registryDependencies=\"forma-provider\"\n */\nimport * as React from \"react\";\nimport { Tabs as BaseTabs } from \"@base-ui/react/tabs\";\nimport { cn } from \"../lib/cn\";\nimport { useForma } from \"../provider/FormaProvider\";\n\nexport function Tabs({\n  className,\n  onValueChange,\n  ...props\n}: React.ComponentPropsWithoutRef<typeof BaseTabs.Root>) {\n  const { playSound } = useForma();\n  return (\n    <BaseTabs.Root\n      onValueChange={(value, event) => {\n        playSound(\"keyClick\");\n        onValueChange?.(value, event);\n      }}\n      className={cn(\"flex flex-col gap-4\", className)}\n      {...props}\n    />\n  );\n}\n\nexport function TabsList({\n  className,\n  ...props\n}: React.ComponentPropsWithoutRef<typeof BaseTabs.List>) {\n  return (\n    <BaseTabs.List\n      className={cn(\n        \"flex flex-wrap items-center gap-1 border-b-[var(--forma-border-width)] border-[var(--forma-border)] pb-0\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nexport function TabsTrigger({\n  className,\n  ...props\n}: React.ComponentPropsWithoutRef<typeof BaseTabs.Tab>) {\n  return (\n    <BaseTabs.Tab\n      className={cn(\n        \"forma-mono relative cursor-pointer px-3.5 py-2 text-xs font-semibold uppercase tracking-[0.08em] text-[var(--forma-muted)] transition-colors hover:text-[var(--forma-fg)] data-[selected]:bg-[var(--forma-fg)] data-[selected]:text-[var(--forma-bg)] focus-visible:outline-2 focus-visible:outline-[var(--forma-accent)]\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nexport function TabsContent({\n  className,\n  ...props\n}: React.ComponentPropsWithoutRef<typeof BaseTabs.Panel>) {\n  return <BaseTabs.Panel className={cn(\"outline-none\", className)} {...props} />;\n}\n"
+    }
+  ]
+}

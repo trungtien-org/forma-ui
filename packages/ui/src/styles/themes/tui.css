@@ -1,0 +1,74 @@
+/* Movement 04 — HIGH-DENSITY TUI (Bloomberg / Lazygit / Ratatui / Textual) */
+
+[data-forma-theme="tui"],
+[data-forma-theme="tui"][data-forma-mode="dark"] {
+  --forma-radius: 0px;
+  --forma-border-width: 1px;
+  --forma-shadow: none;
+  --forma-shadow-hover: 0 0 0 1px var(--forma-accent);
+  --forma-shadow-active: none;
+  --forma-press-x: 0px;
+  --forma-press-y: 0px;
+
+  --forma-bg: #080b0e;
+  --forma-surface: #0e1318;
+  --forma-surface-alt: #141b22;
+  --forma-fg: #e2e8f0;
+  --forma-muted: #7f8ea3;
+  --forma-border: #334155;
+  --forma-border-subtle: #232f3e;
+  --forma-border-strong: #f59e0b;
+
+  --forma-accent: #f59e0b;
+  --forma-accent-fg: #080b0e;
+  --forma-secondary: #10b981;
+  --forma-secondary-fg: #080b0e;
+  --forma-tertiary: #38bdf8;
+  --forma-tertiary-fg: #080b0e;
+
+  --forma-success: #10b981;
+  --forma-warning: #f59e0b;
+  --forma-danger: #f43f5e;
+  --forma-info: #38bdf8;
+
+  --forma-grid-line: rgba(16, 185, 129, 0.16);
+  --forma-grid-baseline: rgba(56, 189, 248, 0.06);
+  --forma-font-display: "IBM Plex Mono", "JetBrains Mono", ui-monospace, monospace;
+  --forma-font-body: "IBM Plex Mono", "Be Vietnam Pro", ui-monospace, monospace;
+}
+
+[data-forma-theme="tui"][data-forma-mode="light"] {
+  --forma-radius: 0px;
+  --forma-border-width: 1px;
+  --forma-shadow: none;
+  --forma-shadow-hover: 0 0 0 1px var(--forma-accent);
+  --forma-shadow-active: none;
+  --forma-press-x: 0px;
+  --forma-press-y: 0px;
+
+  --forma-bg: #edf1ec;
+  --forma-surface: #f8faf7;
+  --forma-surface-alt: #e1e8df;
+  --forma-fg: #0f1c14;
+  --forma-muted: #4b5e52;
+  --forma-border: #2c4034;
+  --forma-border-subtle: rgba(15, 28, 20, 0.22);
+  --forma-border-strong: #047857;
+
+  --forma-accent: #b45309;
+  --forma-accent-fg: #ffffff;
+  --forma-secondary: #047857;
+  --forma-secondary-fg: #ffffff;
+  --forma-tertiary: #0369a1;
+  --forma-tertiary-fg: #ffffff;
+
+  --forma-success: #047857;
+  --forma-warning: #b45309;
+  --forma-danger: #be123c;
+  --forma-info: #0369a1;
+
+  --forma-grid-line: rgba(4, 120, 87, 0.16);
+  --forma-grid-baseline: rgba(15, 28, 20, 0.06);
+  --forma-font-display: "IBM Plex Mono", "JetBrains Mono", ui-monospace, monospace;
+  --forma-font-body: "IBM Plex Mono", "Be Vietnam Pro", ui-monospace, monospace;
+}

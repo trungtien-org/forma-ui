@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "label",
+  "type": "registry:ui",
+  "title": "Label",
+  "description": "Typographic field label with optional Swiss index prefix.",
+  "dependencies": [],
+  "registryDependencies": [
+    "forma-provider"
+  ],
+  "files": [
+    {
+      "path": "forma-ui/components/label.tsx",
+      "type": "registry:ui",
+      "content": "/**\n * @registry\n * name=\"label\"\n * type=\"ui\"\n * title=\"Label\"\n * description=\"Typographic field label with optional Swiss index prefix.\"\n * dependencies=\"\"\n * registryDependencies=\"forma-provider\"\n */\nimport * as React from \"react\";\nimport { cn } from \"../lib/cn\";\n\nexport interface LabelProps\n  extends React.LabelHTMLAttributes<HTMLLabelElement> {\n  index?: string;\n}\n\nexport const Label = React.forwardRef<HTMLLabelElement, LabelProps>(\n  ({ className, index, children, ...props }, ref) => (\n    <label\n      ref={ref}\n      className={cn(\n        \"forma-mono inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.08em] text-[var(--forma-fg)]\",\n        className,\n      )}\n      {...props}\n    >\n      {index ? (\n        <span className=\"text-[var(--forma-accent)] font-bold\">{index}</span>\n      ) : null}\n      {children}\n    </label>\n  ),\n);\nLabel.displayName = \"Label\";\n"
+    }
+  ]
+}

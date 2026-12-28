@@ -1,0 +1,76 @@
+/* Movement 02 — BAUHAUS DESSAU (Kandinsky Triad + Herbert Bayer Geometry) */
+
+[data-forma-theme="bauhaus"],
+[data-forma-theme="bauhaus"][data-forma-mode="light"] {
+  --forma-radius: 0px;
+  --forma-border-width: 2px;
+  --forma-shadow: 4px 4px 0px #161616;
+  --forma-shadow-hover: 6px 6px 0px #1d4ed8;
+  --forma-shadow-active: 0px 0px 0px #161616;
+  --forma-press-x: 3px;
+  --forma-press-y: 3px;
+
+  --forma-bg: #f5efe0;
+  --forma-surface: #fcf9f0;
+  --forma-surface-alt: #ebe2cc;
+  --forma-fg: #141414;
+  --forma-muted: #524d42;
+  --forma-border: #141414;
+  --forma-border-subtle: rgba(20, 20, 20, 0.25);
+  --forma-border-strong: #141414;
+
+  /* Kandinsky Primary Triad: Red Square, Blue Circle, Yellow Triangle */
+  --forma-accent: #d62828;
+  --forma-accent-fg: #ffffff;
+  --forma-secondary: #1d4ed8;
+  --forma-secondary-fg: #ffffff;
+  --forma-tertiary: #f2c200;
+  --forma-tertiary-fg: #141414;
+
+  --forma-success: #15803d;
+  --forma-warning: #b45309;
+  --forma-danger: #d62828;
+  --forma-info: #1d4ed8;
+
+  --forma-grid-line: rgba(29, 78, 216, 0.16);
+  --forma-grid-baseline: rgba(20, 20, 20, 0.07);
+}
+
+[data-forma-theme="bauhaus"][data-forma-mode="dark"] {
+  --forma-radius: 0px;
+  --forma-border-width: 2px;
+  --forma-shadow: 4px 4px 0px #000000;
+  --forma-shadow-hover: 6px 6px 0px #f2c200;
+  --forma-shadow-active: 0px 0px 0px #000000;
+  --forma-press-x: 3px;
+  --forma-press-y: 3px;
+
+  --forma-bg: #11151d;
+  --forma-surface: #191f2b;
+  --forma-surface-alt: #232b3a;
+  --forma-fg: #f7f2e4;
+  --forma-muted: #a6adbe;
+  --forma-border: #f7f2e4;
+  --forma-border-subtle: rgba(247, 242, 228, 0.24);
+  --forma-border-strong: #ffffff;
+
+  --forma-accent: #ef4444;
+  --forma-accent-fg: #ffffff;
+  --forma-secondary: #3b82f6;
+  --forma-secondary-fg: #ffffff;
+  --forma-tertiary: #facc15;
+  --forma-tertiary-fg: #11151d;
+
+  --forma-success: #22c55e;
+  --forma-warning: #facc15;
+  --forma-danger: #ef4444;
+  --forma-info: #60a5fa;
+
+  --forma-grid-line: rgba(250, 204, 21, 0.18);
+  --forma-grid-baseline: rgba(247, 242, 228, 0.06);
+}
+
+/* Bauhaus signature primary accent bar on top of frames */
+[data-forma-theme="bauhaus"] .forma-frame {
+  position: relative;
+}

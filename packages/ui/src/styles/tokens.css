@@ -1,0 +1,320 @@
+/* Forma UI — Core Design Tokens & Structural Primitives */
+
+:root,
+[data-forma-theme] {
+  --forma-unit: 4px;
+  --forma-radius: 0px;
+  --forma-border-width: 1px;
+  --forma-shadow: none;
+  --forma-shadow-hover: none;
+  --forma-shadow-active: none;
+  --forma-press-x: 0px;
+  --forma-press-y: 0px;
+
+  /* Swiss International default Light tokens */
+  --forma-bg: #f6f5f2;
+  --forma-surface: #ffffff;
+  --forma-surface-alt: #eceae4;
+  --forma-fg: #111111;
+  --forma-muted: #5a5a56;
+  --forma-border: #111111;
+  --forma-border-subtle: rgba(17, 17, 17, 0.18);
+  --forma-border-strong: #111111;
+
+  --forma-accent: #e1251b;
+  --forma-accent-fg: #ffffff;
+  --forma-secondary: #111111;
+  --forma-secondary-fg: #ffffff;
+  --forma-tertiary: #d4d1c7;
+  --forma-tertiary-fg: #111111;
+
+  --forma-success: #0e7c47;
+  --forma-warning: #c87a00;
+  --forma-danger: #d91e18;
+  --forma-info: #0057b8;
+
+  --forma-grid-line: rgba(225, 37, 27, 0.14);
+  --forma-grid-baseline: rgba(17, 17, 17, 0.06);
+
+  /* Typography — engineered for English & Vietnamese stacked diacritics */
+  --forma-font-display: "Space Grotesk", "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, sans-serif;
+  --forma-font-body: "Be Vietnam Pro", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --forma-font-mono: "IBM Plex Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Density scale */
+  --forma-pad-x: 16px;
+  --forma-pad-y: 12px;
+  --forma-gap: 16px;
+  --forma-control-h: 38px;
+  --forma-text-scale: 1;
+
+  /* Mechanical motion */
+  --forma-ease: cubic-bezier(0.2, 0.85, 0.25, 1);
+  --forma-duration: 140ms;
+}
+
+/* Density modifiers */
+[data-forma-density="compact"] {
+  --forma-pad-x: 10px;
+  --forma-pad-y: 7px;
+  --forma-gap: 10px;
+  --forma-control-h: 32px;
+  --forma-text-scale: 0.92;
+}
+
+[data-forma-density="balanced"] {
+  --forma-pad-x: 16px;
+  --forma-pad-y: 12px;
+  --forma-gap: 16px;
+  --forma-control-h: 38px;
+  --forma-text-scale: 1;
+}
+
+[data-forma-density="exhibition"] {
+  --forma-pad-x: 24px;
+  --forma-pad-y: 20px;
+  --forma-gap: 24px;
+  --forma-control-h: 44px;
+  --forma-text-scale: 1.06;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --forma-duration: 0ms;
+  }
+}
+
+[data-forma-reduced-motion="true"] {
+  --forma-duration: 0ms;
+}
+
+[data-forma-reduced-motion="true"] *,
+[data-forma-reduced-motion="true"] *::before,
+[data-forma-reduced-motion="true"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+/* Global base typography when using Forma styles */
+html[data-forma-theme],
+body,
+.forma-root {
+  background-color: var(--forma-bg);
+  color: var(--forma-fg);
+  font-family: var(--forma-font-body);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: geometricPrecision;
+}
+
+/* Typography helpers */
+.forma-display {
+  font-family: var(--forma-font-display);
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+}
+
+.forma-mono {
+  font-family: var(--forma-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.forma-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Core Structural Primitives */
+.forma-surface {
+  background-color: var(--forma-surface);
+  color: var(--forma-fg);
+  border: var(--forma-border-width) solid var(--forma-border-subtle);
+  border-radius: var(--forma-radius);
+}
+
+.forma-frame {
+  background-color: var(--forma-surface);
+  color: var(--forma-fg);
+  border: var(--forma-border-width) solid var(--forma-border);
+  border-radius: var(--forma-radius);
+  box-shadow: var(--forma-shadow);
+  transition:
+    transform var(--forma-duration) var(--forma-ease),
+    box-shadow var(--forma-duration) var(--forma-ease),
+    border-color var(--forma-duration) var(--forma-ease),
+    background-color var(--forma-duration) var(--forma-ease);
+}
+
+.forma-panel {
+  background-color: var(--forma-surface-alt);
+  color: var(--forma-fg);
+  border: var(--forma-border-width) solid var(--forma-border-subtle);
+  border-radius: var(--forma-radius);
+}
+
+.forma-inset {
+  background-color: var(--forma-bg);
+  color: var(--forma-fg);
+  border: var(--forma-border-width) solid var(--forma-border);
+  border-radius: var(--forma-radius);
+}
+
+.forma-hairline {
+  border-color: var(--forma-border-subtle);
+}
+
+.forma-rule {
+  height: var(--forma-border-width);
+  background-color: var(--forma-border);
+}
+
+.forma-interactive {
+  cursor: pointer;
+  border: var(--forma-border-width) solid var(--forma-border);
+  border-radius: var(--forma-radius);
+  box-shadow: var(--forma-shadow);
+  transition:
+    transform var(--forma-duration) var(--forma-ease),
+    box-shadow var(--forma-duration) var(--forma-ease),
+    background-color var(--forma-duration) var(--forma-ease),
+    color var(--forma-duration) var(--forma-ease),
+    border-color var(--forma-duration) var(--forma-ease);
+}
+
+.forma-interactive:hover:not(:disabled) {
+  box-shadow: var(--forma-shadow-hover);
+}
+
+.forma-interactive:active:not(:disabled) {
+  transform: translate(var(--forma-press-x), var(--forma-press-y));
+  box-shadow: var(--forma-shadow-active);
+}
+
+.forma-interactive:focus-visible {
+  outline: 2px solid var(--forma-accent);
+  outline-offset: 2px;
+}
+
+/* Exposed Swiss 12-Column Architectural Grid Overlay */
+.forma-grid-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9998;
+  display: none;
+}
+
+[data-forma-grid="true"] .forma-grid-overlay,
+.forma-grid-overlay[data-active="true"] {
+  display: block;
+}
+
+.forma-grid-overlay-inner {
+  max-width: 1440px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.forma-grid-overlay-col {
+  border-left: 1px dashed var(--forma-grid-line);
+  border-right: 1px dashed var(--forma-grid-line);
+  background: linear-gradient(
+    to bottom,
+    var(--forma-grid-baseline) 1px,
+    transparent 1px
+  );
+  background-size: 100% 32px;
+}
+
+/* Scoped preview grid overlay */
+.forma-scoped-stage {
+  position: relative;
+  background-color: var(--forma-bg);
+  color: var(--forma-fg);
+  font-family: var(--forma-font-body);
+}
+
+.forma-scoped-stage[data-forma-grid="true"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--forma-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--forma-grid-baseline) 1px, transparent 1px);
+  background-size: calc(100% / 12) 100%, 100% 24px;
+}
+
+/* Kinetic keyframes */
+@keyframes forma-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.forma-animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: forma-marquee var(--forma-marquee-duration, 28s) linear infinite;
+}
+
+.forma-animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes forma-flap-top {
+  0% {
+    transform: rotateX(0deg);
+  }
+  100% {
+    transform: rotateX(-90deg);
+  }
+}
+
+@keyframes forma-flap-bottom {
+  0% {
+    transform: rotateX(90deg);
+  }
+  100% {
+    transform: rotateX(0deg);
+  }
+}
+
+.forma-flap-top-anim {
+  transform-origin: bottom center;
+  animation: forma-flap-top 110ms ease-in forwards;
+}
+
+.forma-flap-bottom-anim {
+  transform-origin: top center;
+  animation: forma-flap-bottom 110ms 110ms ease-out forwards;
+}
+
+@keyframes forma-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.forma-skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--forma-surface-alt) 25%,
+    var(--forma-border-subtle) 50%,
+    var(--forma-surface-alt) 75%
+  );
+  background-size: 200% 100%;
+  animation: forma-shimmer 1.6s linear infinite;
+}

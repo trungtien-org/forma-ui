@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "avatar",
+  "type": "registry:ui",
+  "title": "Avatar",
+  "description": "Geometric monogram and portrait frame built on @base-ui/react/avatar.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "forma-provider"
+  ],
+  "files": [
+    {
+      "path": "forma-ui/components/avatar.tsx",
+      "type": "registry:ui",
+      "content": "/**\n * @registry\n * name=\"avatar\"\n * type=\"ui\"\n * title=\"Avatar\"\n * description=\"Geometric monogram and portrait frame built on @base-ui/react/avatar.\"\n * dependencies=\"@base-ui/react\"\n * registryDependencies=\"forma-provider\"\n */\nimport { Avatar as BaseAvatar } from \"@base-ui/react/avatar\";\nimport { cn } from \"../lib/cn\";\n\nexport interface AvatarProps {\n  src?: string;\n  alt?: string;\n  fallback: string;\n  size?: \"sm\" | \"md\" | \"lg\";\n  shape?: \"square\" | \"circle\";\n  className?: string;\n}\n\nexport function Avatar({\n  src,\n  alt,\n  fallback,\n  size = \"md\",\n  shape = \"square\",\n  className,\n}: AvatarProps) {\n  const dims =\n    size === \"sm\"\n      ? \"h-8 w-8 text-xs\"\n      : size === \"lg\"\n        ? \"h-12 w-12 text-base\"\n        : \"h-10 w-10 text-sm\";\n\n  return (\n    <BaseAvatar.Root\n      className={cn(\n        \"forma-frame inline-flex shrink-0 items-center justify-center overflow-hidden bg-[var(--forma-secondary)] text-[var(--forma-secondary-fg)] font-bold\",\n        dims,\n        shape === \"circle\" ? \"rounded-full\" : \"rounded-[var(--forma-radius)]\",\n        className,\n      )}\n    >\n      {src ? (\n        <BaseAvatar.Image\n          src={src}\n          alt={alt ?? fallback}\n          className=\"h-full w-full object-cover\"\n        />\n      ) : null}\n      <BaseAvatar.Fallback className=\"forma-mono uppercase tracking-wider\">\n        {fallback}\n      </BaseAvatar.Fallback>\n    </BaseAvatar.Root>\n  );\n}\n"
+    }
+  ]
+}

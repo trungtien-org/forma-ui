@@ -1,0 +1,83 @@
+/* Movement 03 — NEO-BRUTALISM (Heavy Ink Borders, Zero-Blur Offset Shadows, Physical Press) */
+
+[data-forma-theme="brutal"],
+[data-forma-theme="brutal"][data-forma-mode="light"] {
+  --forma-radius: 0px;
+  --forma-border-width: 3px;
+  --forma-shadow: 5px 5px 0px #000000;
+  --forma-shadow-hover: 3px 3px 0px #000000;
+  --forma-shadow-active: 0px 0px 0px #000000;
+  --forma-press-x: 5px;
+  --forma-press-y: 5px;
+
+  --forma-bg: #fffdf5;
+  --forma-surface: #ffffff;
+  --forma-surface-alt: #fff4b8;
+  --forma-fg: #000000;
+  --forma-muted: #3d3d3d;
+  --forma-border: #000000;
+  --forma-border-subtle: #000000;
+  --forma-border-strong: #000000;
+
+  --forma-accent: #ffde00;
+  --forma-accent-fg: #000000;
+  --forma-secondary: #ff3b9a;
+  --forma-secondary-fg: #000000;
+  --forma-tertiary: #00e5ff;
+  --forma-tertiary-fg: #000000;
+
+  --forma-success: #00c853;
+  --forma-warning: #ffab00;
+  --forma-danger: #ff1744;
+  --forma-info: #00b0ff;
+
+  --forma-grid-line: rgba(255, 59, 154, 0.22);
+  --forma-grid-baseline: rgba(0, 0, 0, 0.08);
+}
+
+[data-forma-theme="brutal"][data-forma-mode="dark"] {
+  --forma-radius: 0px;
+  --forma-border-width: 3px;
+  --forma-shadow: 5px 5px 0px #ffde00;
+  --forma-shadow-hover: 3px 3px 0px #00e5ff;
+  --forma-shadow-active: 0px 0px 0px #ffde00;
+  --forma-press-x: 5px;
+  --forma-press-y: 5px;
+
+  --forma-bg: #0c0c0e;
+  --forma-surface: #16161a;
+  --forma-surface-alt: #222229;
+  --forma-fg: #ffffff;
+  --forma-muted: #c2c2cc;
+  --forma-border: #ffffff;
+  --forma-border-subtle: rgba(255, 255, 255, 0.72);
+  --forma-border-strong: #ffffff;
+
+  --forma-accent: #ffde00;
+  --forma-accent-fg: #000000;
+  --forma-secondary: #ff4da6;
+  --forma-secondary-fg: #000000;
+  --forma-tertiary: #00e5ff;
+  --forma-tertiary-fg: #000000;
+
+  --forma-success: #22ff7a;
+  --forma-warning: #ffde00;
+  --forma-danger: #ff4769;
+  --forma-info: #00e5ff;
+
+  --forma-grid-line: rgba(0, 229, 255, 0.2);
+  --forma-grid-baseline: rgba(255, 255, 255, 0.08);
+}
+
+[data-forma-theme="brutal"] .forma-interactive:hover:not(:disabled) {
+  transform: translate(2px, 2px);
+}
+
+[data-forma-theme="brutal"][data-forma-mode="light"] .forma-kinetic-accent,
+[data-forma-theme="brutal"]:not([data-forma-mode="dark"]) .forma-kinetic-accent {
+  background-color: var(--forma-accent);
+  color: #000000;
+  padding-inline: 0.16em;
+  border: 3px solid #000000;
+  box-shadow: 4px 4px 0px #000000;
+}

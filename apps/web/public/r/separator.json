@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "separator",
+  "type": "registry:ui",
+  "title": "Separator",
+  "description": "Swiss hairline or heavy rule divider built on @base-ui/react/separator.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "forma-provider"
+  ],
+  "files": [
+    {
+      "path": "forma-ui/components/separator.tsx",
+      "type": "registry:ui",
+      "content": "/**\n * @registry\n * name=\"separator\"\n * type=\"ui\"\n * title=\"Separator\"\n * description=\"Swiss hairline or heavy rule divider built on @base-ui/react/separator.\"\n * dependencies=\"@base-ui/react\"\n * registryDependencies=\"forma-provider\"\n */\nimport * as React from \"react\";\nimport { Separator as BaseSeparator } from \"@base-ui/react/separator\";\nimport { cn } from \"../lib/cn\";\n\nexport interface SeparatorProps\n  extends React.ComponentPropsWithoutRef<typeof BaseSeparator> {\n  strong?: boolean;\n}\n\nexport const Separator = React.forwardRef<HTMLDivElement, SeparatorProps>(\n  ({ className, orientation = \"horizontal\", strong = false, ...props }, ref) => (\n    <BaseSeparator\n      ref={ref}\n      orientation={orientation}\n      className={cn(\n        \"shrink-0\",\n        strong\n          ? \"bg-[var(--forma-border)]\"\n          : \"bg-[var(--forma-border-subtle)]\",\n        orientation === \"horizontal\"\n          ? \"h-[var(--forma-border-width)] w-full\"\n          : \"w-[var(--forma-border-width)] h-full\",\n        className,\n      )}\n      {...props}\n    />\n  ),\n);\nSeparator.displayName = \"Separator\";\n"
+    }
+  ]
+}

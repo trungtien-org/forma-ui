@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "kbd",
+  "type": "registry:ui",
+  "title": "Kbd",
+  "description": "High-density TUI keyboard shortcut badge ([⌘K], [J/K], [ESC]).",
+  "dependencies": [],
+  "registryDependencies": [
+    "forma-provider"
+  ],
+  "files": [
+    {
+      "path": "forma-ui/components/kbd.tsx",
+      "type": "registry:ui",
+      "content": "/**\n * @registry\n * name=\"kbd\"\n * type=\"ui\"\n * title=\"Kbd\"\n * description=\"High-density TUI keyboard shortcut badge ([⌘K], [J/K], [ESC]).\"\n * dependencies=\"\"\n * registryDependencies=\"forma-provider\"\n */\nimport * as React from \"react\";\nimport { cn } from \"../lib/cn\";\n\nexport interface KbdProps extends React.HTMLAttributes<HTMLElement> {\n  inverted?: boolean;\n}\n\nexport function Kbd({ className, inverted = false, ...props }: KbdProps) {\n  return (\n    <kbd\n      className={cn(\n        \"forma-mono inline-flex items-center justify-center min-w-[20px] px-1.5 py-0.5 text-[11px] font-semibold leading-none border border-[var(--forma-border)] rounded-[var(--forma-radius)]\",\n        inverted\n          ? \"bg-[var(--forma-fg)] text-[var(--forma-bg)]\"\n          : \"bg-[var(--forma-surface-alt)] text-[var(--forma-fg)]\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n"
+    }
+  ]
+}

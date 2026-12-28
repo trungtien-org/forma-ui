@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "textarea",
+  "type": "registry:ui",
+  "title": "Textarea",
+  "description": "Multi-line structured text input aligned to the Forma baseline grid.",
+  "dependencies": [],
+  "registryDependencies": [
+    "forma-provider"
+  ],
+  "files": [
+    {
+      "path": "forma-ui/components/textarea.tsx",
+      "type": "registry:ui",
+      "content": "/**\n * @registry\n * name=\"textarea\"\n * type=\"ui\"\n * title=\"Textarea\"\n * description=\"Multi-line structured text input aligned to the Forma baseline grid.\"\n * dependencies=\"\"\n * registryDependencies=\"forma-provider\"\n */\nimport * as React from \"react\";\nimport { cn } from \"../lib/cn\";\n\nexport interface TextareaProps\n  extends React.TextareaHTMLAttributes<HTMLTextAreaElement> {\n  mono?: boolean;\n}\n\nexport const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(\n  ({ className, mono = false, ...props }, ref) => (\n    <textarea\n      ref={ref}\n      className={cn(\n        \"forma-inset w-full min-h-[88px] px-3 py-2 text-sm text-[var(--forma-fg)] placeholder:text-[var(--forma-muted)] focus-visible:outline-2 focus-visible:outline-[var(--forma-accent)] focus-visible:outline-offset-[-1px] disabled:opacity-50 resize-y\",\n        mono && \"forma-mono\",\n        className,\n      )}\n      {...props}\n    />\n  ),\n);\nTextarea.displayName = \"Textarea\";\n"
+    }
+  ]
+}

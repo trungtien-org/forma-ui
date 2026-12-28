@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "dropdown-menu",
+  "type": "registry:ui",
+  "title": "DropdownMenu",
+  "description": "Keyboard-navigable command dropdown built on @base-ui/react/menu.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "forma-provider"
+  ],
+  "files": [
+    {
+      "path": "forma-ui/components/dropdown-menu.tsx",
+      "type": "registry:ui",
+      "content": "/**\n * @registry\n * name=\"dropdown-menu\"\n * type=\"ui\"\n * title=\"DropdownMenu\"\n * description=\"Keyboard-navigable command dropdown built on @base-ui/react/menu.\"\n * dependencies=\"@base-ui/react\"\n * registryDependencies=\"forma-provider\"\n */\nimport * as React from \"react\";\nimport { Menu as BaseMenu } from \"@base-ui/react/menu\";\nimport { cn } from \"../lib/cn\";\n\nexport const DropdownMenu = BaseMenu.Root;\nexport const DropdownMenuTrigger = BaseMenu.Trigger;\n\nexport function DropdownMenuContent({\n  className,\n  ...props\n}: React.ComponentPropsWithoutRef<typeof BaseMenu.Popup>) {\n  return (\n    <BaseMenu.Portal>\n      <BaseMenu.Positioner sideOffset={6} className=\"z-50\">\n        <BaseMenu.Popup\n          className={cn(\n            \"forma-frame min-w-[200px] bg-[var(--forma-surface)] p-1 outline-none\",\n            className,\n          )}\n          {...props}\n        />\n      </BaseMenu.Positioner>\n    </BaseMenu.Portal>\n  );\n}\n\nexport interface DropdownMenuItemProps\n  extends React.ComponentPropsWithoutRef<typeof BaseMenu.Item> {\n  shortcut?: string;\n  danger?: boolean;\n}\n\nexport function DropdownMenuItem({\n  className,\n  shortcut,\n  danger = false,\n  children,\n  ...props\n}: DropdownMenuItemProps) {\n  return (\n    <BaseMenu.Item\n      className={cn(\n        \"flex cursor-pointer items-center justify-between gap-4 px-2.5 py-2 text-xs font-medium outline-none data-[highlighted]:bg-[var(--forma-accent)] data-[highlighted]:text-[var(--forma-accent-fg)]\",\n        danger ? \"text-[var(--forma-danger)]\" : \"text-[var(--forma-fg)]\",\n        className,\n      )}\n      {...props}\n    >\n      <span>{children}</span>\n      {shortcut ? (\n        <span className=\"forma-mono text-[10px] opacity-75\">{shortcut}</span>\n      ) : null}\n    </BaseMenu.Item>\n  );\n}\n\nexport function DropdownMenuSeparator({ className }: { className?: string }) {\n  return (\n    <BaseMenu.Separator\n      className={cn(\"my-1 h-px bg-[var(--forma-border-subtle)]\", className)}\n    />\n  );\n}\n"
+    }
+  ]
+}

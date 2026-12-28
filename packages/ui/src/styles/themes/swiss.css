@@ -1,0 +1,70 @@
+/* Movement 01 — SWISS INTERNATIONAL STYLE (Zürich / Basel, Müller-Brockmann) */
+
+[data-forma-theme="swiss"],
+[data-forma-theme="swiss"][data-forma-mode="light"] {
+  --forma-radius: 0px;
+  --forma-border-width: 1px;
+  --forma-shadow: none;
+  --forma-shadow-hover: none;
+  --forma-shadow-active: none;
+  --forma-press-x: 0px;
+  --forma-press-y: 1px;
+
+  --forma-bg: #f6f5f2;
+  --forma-surface: #ffffff;
+  --forma-surface-alt: #eceae4;
+  --forma-fg: #0e0e0e;
+  --forma-muted: #555551;
+  --forma-border: #111111;
+  --forma-border-subtle: rgba(17, 17, 17, 0.18);
+  --forma-border-strong: #0e0e0e;
+
+  --forma-accent: #e1251b;
+  --forma-accent-fg: #ffffff;
+  --forma-secondary: #111111;
+  --forma-secondary-fg: #ffffff;
+  --forma-tertiary: #dedbd2;
+  --forma-tertiary-fg: #0e0e0e;
+
+  --forma-success: #0e7c47;
+  --forma-warning: #c87a00;
+  --forma-danger: #e1251b;
+  --forma-info: #0057b8;
+
+  --forma-grid-line: rgba(225, 37, 27, 0.16);
+  --forma-grid-baseline: rgba(17, 17, 17, 0.06);
+}
+
+[data-forma-theme="swiss"][data-forma-mode="dark"] {
+  --forma-radius: 0px;
+  --forma-border-width: 1px;
+  --forma-shadow: none;
+  --forma-shadow-hover: none;
+  --forma-shadow-active: none;
+  --forma-press-x: 0px;
+  --forma-press-y: 1px;
+
+  --forma-bg: #0b0b0c;
+  --forma-surface: #131315;
+  --forma-surface-alt: #1b1b1e;
+  --forma-fg: #f4f3ef;
+  --forma-muted: #9e9d96;
+  --forma-border: #f4f3ef;
+  --forma-border-subtle: rgba(244, 243, 239, 0.18);
+  --forma-border-strong: #ffffff;
+
+  --forma-accent: #ff3b30;
+  --forma-accent-fg: #ffffff;
+  --forma-secondary: #f4f3ef;
+  --forma-secondary-fg: #0b0b0c;
+  --forma-tertiary: #26262a;
+  --forma-tertiary-fg: #f4f3ef;
+
+  --forma-success: #22c55e;
+  --forma-warning: #f59e0b;
+  --forma-danger: #ff3b30;
+  --forma-info: #38bdf8;
+
+  --forma-grid-line: rgba(255, 59, 48, 0.2);
+  --forma-grid-baseline: rgba(244, 243, 239, 0.06);
+}

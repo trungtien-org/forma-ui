@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "metric-specimen",
+  "type": "registry:block",
+  "title": "MetricSpecimen",
+  "description": "Tabular Swiss KPI display with baseline rule, delta percentage badge, and crisp geometric SVG sparkline.",
+  "dependencies": [],
+  "registryDependencies": [
+    "forma-provider"
+  ],
+  "files": [
+    {
+      "path": "forma-ui/blocks/metric-specimen.tsx",
+      "type": "registry:block",
+      "content": "/**\n * @registry\n * name=\"metric-specimen\"\n * type=\"block\"\n * title=\"MetricSpecimen\"\n * description=\"Tabular Swiss KPI display with baseline rule, delta percentage badge, and crisp geometric SVG sparkline.\"\n * dependencies=\"\"\n * registryDependencies=\"forma-provider\"\n */\nimport { cn } from \"../lib/cn\";\n\nexport interface MetricSpecimenProps {\n  index?: string;\n  label: string;\n  value: string;\n  unit?: string;\n  delta?: string;\n  tone?: \"up\" | \"down\" | \"neutral\";\n  series?: number[];\n  className?: string;\n}\n\nexport function MetricSpecimen({\n  index,\n  label,\n  value,\n  unit,\n  delta,\n  tone = \"neutral\",\n  series = [22, 30, 26, 44, 39, 58, 52, 74, 68, 86],\n  className,\n}: MetricSpecimenProps) {\n  const max = Math.max(...series, 1);\n  const min = Math.min(...series, 0);\n  const span = Math.max(1, max - min);\n  const points = series\n    .map((v, i) => {\n      const x = (i / Math.max(1, series.length - 1)) * 120;\n      const y = 28 - ((v - min) / span) * 24;\n      return `${x.toFixed(1)},${y.toFixed(1)}`;\n    })\n    .join(\" \");\n\n  return (\n    <div\n      className={cn(\n        \"forma-frame flex flex-col justify-between gap-3 p-4 bg-[var(--forma-surface)]\",\n        className,\n      )}\n    >\n      <div className=\"flex items-center justify-between gap-2\">\n        <span className=\"forma-mono text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--forma-muted)]\">\n          {index ? `${index} · ${label}` : label}\n        </span>\n        {delta ? (\n          <span\n            className={cn(\n              \"forma-mono px-1.5 py-0.5 text-[10px] font-bold\",\n              tone === \"up\" && \"bg-[var(--forma-success)] text-white\",\n              tone === \"down\" && \"bg-[var(--forma-danger)] text-white\",\n              tone === \"neutral\" &&\n                \"bg-[var(--forma-surface-alt)] text-[var(--forma-fg)]\",\n            )}\n          >\n            {delta}\n          </span>\n        ) : null}\n      </div>\n\n      <div className=\"flex items-baseline gap-1.5 forma-tabular\">\n        <span className=\"forma-display text-3xl font-bold tracking-[-0.03em] text-[var(--forma-fg)]\">\n          {value}\n        </span>\n        {unit ? (\n          <span className=\"forma-mono text-xs text-[var(--forma-muted)] uppercase\">\n            {unit}\n          </span>\n        ) : null}\n      </div>\n\n      <svg\n        viewBox=\"0 0 120 32\"\n        className=\"h-8 w-full overflow-visible border-t border-[var(--forma-border-subtle)] pt-1\"\n        aria-hidden=\"true\"\n      >\n        <polyline\n          fill=\"none\"\n          stroke=\"var(--forma-accent)\"\n          strokeWidth=\"2\"\n          strokeLinejoin=\"miter\"\n          points={points}\n        />\n      </svg>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

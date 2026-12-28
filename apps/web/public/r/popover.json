@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "popover",
+  "type": "registry:ui",
+  "title": "Popover",
+  "description": "Anchored contextual surface built on @base-ui/react/popover.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "forma-provider"
+  ],
+  "files": [
+    {
+      "path": "forma-ui/components/popover.tsx",
+      "type": "registry:ui",
+      "content": "/**\n * @registry\n * name=\"popover\"\n * type=\"ui\"\n * title=\"Popover\"\n * description=\"Anchored contextual surface built on @base-ui/react/popover.\"\n * dependencies=\"@base-ui/react\"\n * registryDependencies=\"forma-provider\"\n */\nimport * as React from \"react\";\nimport { Popover as BasePopover } from \"@base-ui/react/popover\";\nimport { cn } from \"../lib/cn\";\n\nexport const Popover = BasePopover.Root;\nexport const PopoverTrigger = BasePopover.Trigger;\n\nexport interface PopoverContentProps\n  extends React.ComponentPropsWithoutRef<typeof BasePopover.Popup> {\n  sideOffset?: number;\n}\n\nexport function PopoverContent({\n  className,\n  sideOffset = 6,\n  ...props\n}: PopoverContentProps) {\n  return (\n    <BasePopover.Portal>\n      <BasePopover.Positioner sideOffset={sideOffset} className=\"z-50\">\n        <BasePopover.Popup\n          className={cn(\n            \"forma-frame w-72 bg-[var(--forma-surface)] p-4 text-sm text-[var(--forma-fg)] outline-none\",\n            className,\n          )}\n          {...props}\n        />\n      </BasePopover.Positioner>\n    </BasePopover.Portal>\n  );\n}\n"
+    }
+  ]
+}

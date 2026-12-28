@@ -1,0 +1,110 @@
+# Forma UI
+
+> Swiss Graphic, Bauhaus, Neo-Brutal, High-Density TUI & Kinetic Poster component library for React 19 & Tailwind CSS v4. One unified non-pixel API switching across 5 iconic visual movements (`swiss`, `bauhaus`, `brutal`, `tui`, `poster`) × Light/Dark, featuring Solari/Vestaboard SplitFlapBoard, Hans Hilfiker 58.5s+1.5s SBB SwissRailwayClock, exposed 12-column SwissGridSystem, 48 geometric SVG icons, and first-class English/Vietnamese grotesque typography.
+
+## Installation
+
+### Option 1: Standalone npm package
+```bash
+npm install forma-ui
+```
+
+```tsx
+import { FormaProvider, SplitFlapBoard, SwissRailwayClock, Button } from "forma-ui";
+import "forma-ui/styles.css";
+
+export function App() {
+  return (
+    <FormaProvider defaultTheme="swiss" defaultMode="light">
+      <SplitFlapBoard lines={["■ IC3  ZURICH  14:07", "● SE1  SAIGON  19:30"]} />
+    </FormaProvider>
+  );
+}
+```
+
+### Option 2: Forma UI CLI & stdio MCP Server
+```bash
+npx @forma-ui/cli init
+npx @forma-ui/cli add forma-provider split-flap-board swiss-railway-clock
+npx @forma-ui/cli skill list
+npx @forma-ui/cli mcp
+```
+
+### Option 3: shadcn-compatible Registry JSON
+```bash
+npx shadcn@latest add https://trungtien-org.github.io/forma-ui/r/forma-provider.json
+```
+
+## Movements & Attributes
+- `data-forma-theme`: `"swiss"` | `"bauhaus"` | `"brutal"` | `"tui"` | `"poster"`
+- `data-forma-mode`: `"light"` | `"dark"`
+- `data-forma-density`: `"compact"` | `"balanced"` | `"exhibition"`
+- `data-forma-grid`: `"true"` | `"false"`
+
+## Bilingual Typography Stack (EN / VI)
+- Display: `"Space Grotesk", "Be Vietnam Pro", sans-serif`
+- Body: `"Be Vietnam Pro", "Inter", sans-serif`
+- Monospace / TUI: `"IBM Plex Mono", "JetBrains Mono", monospace`
+
+## Foundation Registry Items
+- **Forma Styles & 5 Graphic Movements** (`forma-styles`): Core --forma-* CSS tokens, Swiss 12-column exposed grid overlay, density modifiers, and all 5 graphic movements (swiss, bauhaus, brutal, tui, poster) in Light & Dark modes. — Registry: `https://trungtien-org.github.io/forma-ui/r/forma-styles.json`
+- **FormaProvider & Mechanical Acoustics** (`forma-provider`): Context provider managing theme, mode, density, 12-column Swiss grid overlay, reduced motion, scoped stages (target='self'), and SSR-safe Web Audio split-flap/TUI acoustics. — Registry: `https://trungtien-org.github.io/forma-ui/r/forma-provider.json`
+- **Forma Geometric Icons (48 × 24x24)** (`forma-icons`): 48 custom geometric Swiss SVG icons with FORMA_ICONS map, FORMA_ICON_NAMES array, and category metadata. — Registry: `https://trungtien-org.github.io/forma-ui/r/forma-icons.json`
+
+## Base Components (32)
+- **Accordion** (`accordion`): Indexed architectural accordion built on @base-ui/react/accordion. — Registry: `https://trungtien-org.github.io/forma-ui/r/accordion.json`
+- **AlertDialog** (`alert-dialog`): High-contrast confirmation dialog built on @base-ui/react/alert-dialog. — Registry: `https://trungtien-org.github.io/forma-ui/r/alert-dialog.json`
+- **Alert** (`alert`): Architectural callout banner with Swiss left color bar and semantic tone. — Registry: `https://trungtien-org.github.io/forma-ui/r/alert.json`
+- **Avatar** (`avatar`): Geometric monogram and portrait frame built on @base-ui/react/avatar. — Registry: `https://trungtien-org.github.io/forma-ui/r/avatar.json`
+- **Badge** (`badge`): Technical index tag, status pill, and Kandinsky geometric marker. — Registry: `https://trungtien-org.github.io/forma-ui/r/badge.json`
+- **Breadcrumbs** (`breadcrumbs`): Indexed Swiss path trail with monospace slash delimiters. — Registry: `https://trungtien-org.github.io/forma-ui/r/breadcrumbs.json`
+- **Button** (`button`): Theme-adaptive geometric action button with keyboard shortcut hint, optional mechanical audio click, and physical press feedback. — Registry: `https://trungtien-org.github.io/forma-ui/r/button.json`
+- **Card** (`card`): Swiss architectural container with optional technical index rail, header rule, and footer. — Registry: `https://trungtien-org.github.io/forma-ui/r/card.json`
+- **Checkbox** (`checkbox`): Accessible geometric checkbox built on @base-ui/react/checkbox. — Registry: `https://trungtien-org.github.io/forma-ui/r/checkbox.json`
+- **CodeBlock** (`code-block`): Monospace code specimen with line numbers, language tag, and one-click clipboard copy. — Registry: `https://trungtien-org.github.io/forma-ui/r/code-block.json`
+- **Collapsible** (`collapsible`): Expandable geometric disclosure panel built on @base-ui/react/collapsible. — Registry: `https://trungtien-org.github.io/forma-ui/r/collapsible.json`
+- **Dialog** (`dialog`): Accessible Swiss modal dialog built on @base-ui/react/dialog. — Registry: `https://trungtien-org.github.io/forma-ui/r/dialog.json`
+- **DropdownMenu** (`dropdown-menu`): Keyboard-navigable command dropdown built on @base-ui/react/menu. — Registry: `https://trungtien-org.github.io/forma-ui/r/dropdown-menu.json`
+- **IconButton** (`icon-button`): Square geometric icon-only action control with accessible label. — Registry: `https://trungtien-org.github.io/forma-ui/r/icon-button.json`
+- **Input** (`input`): High-contrast geometric text input with crisp focus ring and optional monospace mode. — Registry: `https://trungtien-org.github.io/forma-ui/r/input.json`
+- **Kbd** (`kbd`): High-density TUI keyboard shortcut badge ([⌘K], [J/K], [ESC]). — Registry: `https://trungtien-org.github.io/forma-ui/r/kbd.json`
+- **Label** (`label`): Typographic field label with optional Swiss index prefix. — Registry: `https://trungtien-org.github.io/forma-ui/r/label.json`
+- **Pagination** (`pagination`): Tabular Swiss index pagination control. — Registry: `https://trungtien-org.github.io/forma-ui/r/pagination.json`
+- **Popover** (`popover`): Anchored contextual surface built on @base-ui/react/popover. — Registry: `https://trungtien-org.github.io/forma-ui/r/popover.json`
+- **Progress** (`progress`): Calibrated Swiss/TUI progress gauge built on @base-ui/react/progress. — Registry: `https://trungtien-org.github.io/forma-ui/r/progress.json`
+- **RadioGroup** (`radio-group`): Accessible geometric radio group built on @base-ui/react/radio-group. — Registry: `https://trungtien-org.github.io/forma-ui/r/radio-group.json`
+- **ScrollArea** (`scroll-area`): Custom geometric scrollbar viewport built on @base-ui/react/scroll-area. — Registry: `https://trungtien-org.github.io/forma-ui/r/scroll-area.json`
+- **Select** (`select`): Accessible geometric dropdown select built on @base-ui/react/select. — Registry: `https://trungtien-org.github.io/forma-ui/r/select.json`
+- **Separator** (`separator`): Swiss hairline or heavy rule divider built on @base-ui/react/separator. — Registry: `https://trungtien-org.github.io/forma-ui/r/separator.json`
+- **Sheet** (`sheet`): Architectural slide-over drawer built on @base-ui/react/dialog. — Registry: `https://trungtien-org.github.io/forma-ui/r/sheet.json`
+- **Skeleton** (`skeleton`): Geometric placeholder shimmer block aligned to Forma surfaces. — Registry: `https://trungtien-org.github.io/forma-ui/r/skeleton.json`
+- **Slider** (`slider`): Precision calibrated range slider built on @base-ui/react/slider. — Registry: `https://trungtien-org.github.io/forma-ui/r/slider.json`
+- **Switch** (`switch`): Tactile architectural toggle switch built on @base-ui/react/switch. — Registry: `https://trungtien-org.github.io/forma-ui/r/switch.json`
+- **Tabs** (`tabs`): Swiss hairline and active-rule tab navigation built on @base-ui/react/tabs. — Registry: `https://trungtien-org.github.io/forma-ui/r/tabs.json`
+- **Textarea** (`textarea`): Multi-line structured text input aligned to the Forma baseline grid. — Registry: `https://trungtien-org.github.io/forma-ui/r/textarea.json`
+- **Toast** (`toast`): Live architectural notification stack with semantic status rails and dismiss controls. — Registry: `https://trungtien-org.github.io/forma-ui/r/toast.json`
+- **Tooltip** (`tooltip`): Crisp technical tooltip built on @base-ui/react/tooltip. — Registry: `https://trungtien-org.github.io/forma-ui/r/tooltip.json`
+
+## Signature Graphic, Kinetic & TUI Blocks (18)
+- **BauhausBadgeMatrix** (`bauhaus-badge-matrix`): Kandinsky 1923 Color-Shape Triad (Yellow Triangle, Red Square, Blue Circle) interactive status matrix for Bauhaus and Swiss editorial dashboards. — Registry: `https://trungtien-org.github.io/forma-ui/r/bauhaus-badge-matrix.json`
+- **CommandPaletteTui** (`command-palette-tui`): Keyboard-first high-density TUI command palette with fuzzy filtering, J/K navigation, group headers, and persistent keybind hint bar. — Registry: `https://trungtien-org.github.io/forma-ui/r/command-palette-tui.json`
+- **DataTickerBar** (`data-ticker-bar`): Continuous kinetic telemetry and typographic marquee ribbon with hover-pause and tabular delta badges. — Registry: `https://trungtien-org.github.io/forma-ui/r/data-ticker-bar.json`
+- **EditorialPosterCard** (`editorial-poster-card`): Asymmetric Swiss/Exhibition poster card with oversized issue numeral, vertical coordinate strip, and geometric specimen block. — Registry: `https://trungtien-org.github.io/forma-ui/r/editorial-poster-card.json`
+- **IndexTable** (`index-table`): High-density Swiss/TUI sortable data table with fixed zero-padded index rail, tabular numeric alignment, live filter, and J/K keyboard row navigation. — Registry: `https://trungtien-org.github.io/forma-ui/r/index-table.json`
+- **KineticHeadline** (`kinetic-headline`): Interactive kinetic display typography preserving Vietnamese stacked diacritics via word-level motion choreography (wave, shear, track-expand, split-invert). — Registry: `https://trungtien-org.github.io/forma-ui/r/kinetic-headline.json`
+- **MetricSpecimen** (`metric-specimen`): Tabular Swiss KPI display with baseline rule, delta percentage badge, and crisp geometric SVG sparkline. — Registry: `https://trungtien-org.github.io/forma-ui/r/metric-specimen.json`
+- **SplitFlapBoard** (`split-flap-board`): Authentic Solari di Udine / Vestaboard mechanical split-flap display with 3D top/bottom hinged character flips, color chips, wave/classic choreography, and Web Audio clack acoustics. — Registry: `https://trungtien-org.github.io/forma-ui/r/split-flap-board.json`
+- **SplitFlapStudio** (`split-flap-studio`): Interactive Live Split-Flap Departure & Status Studio with Zürich HB, Cloud Deploy, Hanoi-Saigon Express, and Exhibition presets plus live message composer and color chip painter. — Registry: `https://trungtien-org.github.io/forma-ui/r/split-flap-studio.json`
+- **SwissGridSystem** (`swiss-grid-system`): Josef Müller-Brockmann exposed 12-column mathematical grid system with coordinate rulers, DIN √2 aspect guides, and architectural index markers. — Registry: `https://trungtien-org.github.io/forma-ui/r/swiss-grid-system.json`
+- **SwissPosterComposer** (`swiss-poster-composer`): Interactive Swiss & Bauhaus Exhibition Poster Composer with live Müller-Brockmann 12-column grid, Kandinsky geometric overlays, DIN aspect ratio, and instant SVG export. — Registry: `https://trungtien-org.github.io/forma-ui/r/swiss-poster-composer.json`
+- **SwissRailwayClock** (`swiss-railway-clock`): Authentic Hans Hilfiker (1944/1953) SBB Swiss Federal Railways station clock with 58.5-second sweep, 1.5-second pause at 12:00, and synchronous minute-hand impulse jump. — Registry: `https://trungtien-org.github.io/forma-ui/r/swiss-railway-clock.json`
+- **TemplateAgencyPortfolio** (`template-agency-portfolio`): Full-app Swiss/Bauhaus Design Agency & Exhibition Portfolio template with interactive archive filtering, kinetic headline, Bauhaus triad metrics, and live studio clock. — Registry: `https://trungtien-org.github.io/forma-ui/r/template-agency-portfolio.json`
+- **TemplateFinancialTui** (`template-financial-tui`): Full-app High-Density Financial & DevOps TUI Terminal template with keyboard-navigable IndexTable, multi-pane embedded TuiPanes, live log stream, and persistent TuiStatusBar. — Registry: `https://trungtien-org.github.io/forma-ui/r/template-financial-tui.json`
+- **TemplateOpsSplitFlap** (`template-ops-splitflap`): Full-app Realtime Flight & Cloud Deploy Split-Flap Operations Board template with Vestaboard schedule, SBB clock (1x/6x cycle), live deploy triggers, and status ticker. — Registry: `https://trungtien-org.github.io/forma-ui/r/template-ops-splitflap.json`
+- **ThemeSpecimenBar** (`theme-specimen-bar`): Drop-in live control bar for switching Forma's 5 graphic movements, Light/Dark mode, exposed Swiss Grid overlay, density, and mechanical sound. — Registry: `https://trungtien-org.github.io/forma-ui/r/theme-specimen-bar.json`
+- **TuiPane** (`tui-pane`): High-density terminal panel with embedded top-border title (┌─[ TITLE ]─┐), focus border state, and shortcut badge. — Registry: `https://trungtien-org.github.io/forma-ui/r/tui-pane.json`
+- **TuiStatusBar** (`tui-status-bar`): Persistent Ratatui/Lazygit-style terminal control bar with mode pill, pane breadcrumb, contextual keyboard hints, and live telemetry. — Registry: `https://trungtien-org.github.io/forma-ui/r/tui-status-bar.json`
+
+## Full Registry Index
+- Registry JSON: `https://trungtien-org.github.io/forma-ui/r/registry.json`
+- LLMs guide: `https://trungtien-org.github.io/forma-ui/llms.txt`

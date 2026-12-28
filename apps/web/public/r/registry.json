@@ -1,0 +1,982 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "forma-ui",
+  "homepage": "https://trungtien-org.github.io/forma-ui",
+  "items": [
+    {
+      "name": "forma-styles",
+      "type": "registry:style",
+      "title": "Forma Styles & 5 Graphic Movements",
+      "description": "Core --forma-* CSS tokens, Swiss 12-column exposed grid overlay, density modifiers, and all 5 graphic movements (swiss, bauhaus, brutal, tui, poster) in Light & Dark modes.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "forma-ui/styles/tokens.css",
+          "type": "registry:file",
+          "target": "src/styles/tokens.css"
+        },
+        {
+          "path": "forma-ui/styles/themes/swiss.css",
+          "type": "registry:file",
+          "target": "src/styles/themes/swiss.css"
+        },
+        {
+          "path": "forma-ui/styles/themes/bauhaus.css",
+          "type": "registry:file",
+          "target": "src/styles/themes/bauhaus.css"
+        },
+        {
+          "path": "forma-ui/styles/themes/brutal.css",
+          "type": "registry:file",
+          "target": "src/styles/themes/brutal.css"
+        },
+        {
+          "path": "forma-ui/styles/themes/tui.css",
+          "type": "registry:file",
+          "target": "src/styles/themes/tui.css"
+        },
+        {
+          "path": "forma-ui/styles/themes/poster.css",
+          "type": "registry:file",
+          "target": "src/styles/themes/poster.css"
+        },
+        {
+          "path": "forma-ui/styles/index.css",
+          "type": "registry:file",
+          "target": "src/styles/index.css"
+        }
+      ]
+    },
+    {
+      "name": "forma-provider",
+      "type": "registry:ui",
+      "title": "FormaProvider & Mechanical Acoustics",
+      "description": "Context provider managing theme, mode, density, 12-column Swiss grid overlay, reduced motion, scoped stages (target='self'), and SSR-safe Web Audio split-flap/TUI acoustics.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "forma-styles"
+      ],
+      "files": [
+        {
+          "path": "forma-ui/lib/types.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "forma-ui/lib/cn.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "forma-ui/lib/sound.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "forma-ui/provider/FormaProvider.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "forma-icons",
+      "type": "registry:ui",
+      "title": "Forma Geometric Icons (48 × 24x24)",
+      "description": "48 custom geometric Swiss SVG icons with FORMA_ICONS map, FORMA_ICON_NAMES array, and category metadata.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "forma-ui/icons/FormaIcon.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "forma-ui/icons/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "Accordion",
+      "description": "Indexed architectural accordion built on @base-ui/react/accordion.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "forma-provider"
+      ],
+      "files": [
+        {
+          "path": "forma-ui/components/accordion.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "alert-dialog",
+      "type": "registry:ui",
+      "title": "AlertDialog",
+      "description": "High-contrast confirmation dialog built on @base-ui/react/alert-dialog.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "forma-provider",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "forma-ui/components/alert-dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "description": "Architectural callout banner with Swiss left color bar and semantic tone.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "forma-provider"
+      ],
+      "files": [
+        {
+          "path": "forma-ui/components/alert.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "Geometric monogram and portrait frame built on @base-ui/react/avatar.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "forma-provider"
+      ],
+      "files": [
+        {
+          "path": "forma-ui/components/avatar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "Technical index tag, status pill, and Kandinsky geometric marker.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "forma-provider"
+      ],
+      "files": [
+        {
+          "path": "forma-ui/components/badge.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "breadcrumbs",
+      "type": "registry:ui",
+      "title": "Breadcrumbs",
+      "description": "Indexed Swiss path trail with monospace slash delimiters.",
+      "dependencies": [],
+      "registryDependencies": [
+        "forma-provider"
+      ],
+      "files": [
+        {
+          "path": "forma-ui/components/breadcrumbs.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "Theme-adaptive geometric action button with keyboard shortcut hint, optional mechanical audio click, and physical press feedback.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "forma-provider"
+      ],
+      "files": [
+        {
+          "path": "forma-ui/components/button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "Swiss architectural container with optional technical index rail, header rule, and footer.",
+      "dependencies": [],
+      "registryDependencies": [
+        "forma-provider"
+      ],
+      "files": [
+        {
+          "path": "forma-ui/components/card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "Accessible geometric checkbox built on @base-ui/react/checkbox.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "forma-provider",
+        "forma-icons"
+      ],
+      "files": [
+        {
+          "path": "forma-ui/components/checkbox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "code-block",
+      "type": "registry:ui",
+      "title": "CodeBlock",
+      "description": "Monospace code specimen with line numbers, language tag, and one-click clipboard copy.",
+      "dependencies": [],
+      "registryDependencies": [
+        "forma-provider"
+      ],
+      "files": [
+        {
+          "path": "forma-ui/components/code-block.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "collapsible",
+      "type": "registry:ui",
+      "title": "Collapsible",
+      "description": "Expandable geometric disclosure panel built on @base-ui/react/collapsible.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "forma-provider"
+      ],
+      "files": [
+        {
+          "path": "forma-ui/components/collapsible.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "Accessible Swiss modal dialog built on @base-ui/react/dialog.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "forma-provider",
+        "forma-icons"
+      ],
+      "files": [
+        {
+          "path": "forma-ui/components/dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "registry:ui",
+      "title": "DropdownMenu",
+      "description": "Keyboard-navigable command dropdown built on @base-ui/react/menu.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "forma-provider"
+      ],
+      "files": [
+        {
+          "path": "forma-ui/components/dropdown-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "icon-button",
+      "type": "registry:ui",
+      "title": "IconButton",
+      "description": "Square geometric icon-only action control with accessible label.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "button",
+        "forma-provider"
+      ],
+      "files": [
+        {
+          "path": "forma-ui/components/icon-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "High-contrast geometric text input with crisp focus ring and optional monospace mode.",
+      "dependencies": [],
+      "registryDependencies": [
+        "forma-provider"
+      ],
+      "files": [
+        {
+          "path": "forma-ui/components/input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "kbd",
+      "type": "registry:ui",
+      "title": "Kbd",
+      "description": "High-density TUI keyboard shortcut badge ([⌘K], [J/K], [ESC]).",
+      "dependencies": [],
+      "registryDependencies": [
+        "forma-provider"
+      ],
+      "files": [
+        {
+          "path": "forma-ui/components/kbd.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "label",
+      "type": "registry:ui",
+      "title": "Label",
+      "description": "Typographic field label with optional Swiss index prefix.",
+      "dependencies": [],
+      "registryDependencies": [
+        "forma-provider"
+      ],
+      "files": [
+        {
+          "path": "forma-ui/components/label.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pagination",
+      "type": "registry:ui",
+      "title": "Pagination",
+      "description": "Tabular Swiss index pagination control.",
+      "dependencies": [],
+      "registryDependencies": [
+        "forma-provider"
+      ],
+      "files": [
+        {
+          "path": "forma-ui/components/pagination.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "Anchored contextual surface built on @base-ui/react/popover.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "forma-provider"
+      ],
+      "files": [
+        {
+          "path": "forma-ui/components/popover.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "title": "Progress",
+      "description": "Calibrated Swiss/TUI progress gauge built on @base-ui/react/progress.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "forma-provider"
+      ],
+      "files": [
+        {
+          "path": "forma-ui/components/progress.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "radio-group",
+      "type": "registry:ui",
+      "title": "RadioGroup",
+      "description": "Accessible geometric radio group built on @base-ui/react/radio-group.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "forma-provider"
+      ],
+      "files": [
+        {
+          "path": "forma-ui/components/radio-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "scroll-area",
+      "type": "registry:ui",
+      "title": "ScrollArea",
+      "description": "Custom geometric scrollbar viewport built on @base-ui/react/scroll-area.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "forma-provider"
+      ],
+      "files": [
+        {
+          "path": "forma-ui/components/scroll-area.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "Accessible geometric dropdown select built on @base-ui/react/select.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "forma-provider",
+        "forma-icons"
+      ],
+      "files": [
+        {
+          "path": "forma-ui/components/select.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "separator",
+      "type": "registry:ui",
+      "title": "Separator",
+      "description": "Swiss hairline or heavy rule divider built on @base-ui/react/separator.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "forma-provider"
+      ],
+      "files": [
+        {
+          "path": "forma-ui/components/separator.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sheet",
+      "type": "registry:ui",
+      "title": "Sheet",
+      "description": "Architectural slide-over drawer built on @base-ui/react/dialog.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "forma-provider",
+        "forma-icons"
+      ],
+      "files": [
+        {
+          "path": "forma-ui/components/sheet.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "description": "Geometric placeholder shimmer block aligned to Forma surfaces.",
+      "dependencies": [],
+      "registryDependencies": [
+        "forma-provider"
+      ],
+      "files": [
+        {
+          "path": "forma-ui/components/skeleton.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "Slider",
+      "description": "Precision calibrated range slider built on @base-ui/react/slider.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "forma-provider"
+      ],
+      "files": [
+        {
+          "path": "forma-ui/components/slider.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "Tactile architectural toggle switch built on @base-ui/react/switch.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "forma-provider"
+      ],
+      "files": [
+        {
+          "path": "forma-ui/components/switch.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "Swiss hairline and active-rule tab navigation built on @base-ui/react/tabs.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "forma-provider"
+      ],
+      "files": [
+        {
+          "path": "forma-ui/components/tabs.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "description": "Multi-line structured text input aligned to the Forma baseline grid.",
+      "dependencies": [],
+      "registryDependencies": [
+        "forma-provider"
+      ],
+      "files": [
+        {
+          "path": "forma-ui/components/textarea.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Toast",
+      "description": "Live architectural notification stack with semantic status rails and dismiss controls.",
+      "dependencies": [],
+      "registryDependencies": [
+        "forma-provider",
+        "forma-icons"
+      ],
+      "files": [
+        {
+          "path": "forma-ui/components/toast.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "Crisp technical tooltip built on @base-ui/react/tooltip.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "forma-provider"
+      ],
+      "files": [
+        {
+          "path": "forma-ui/components/tooltip.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "bauhaus-badge-matrix",
+      "type": "registry:block",
+      "title": "BauhausBadgeMatrix",
+      "description": "Kandinsky 1923 Color-Shape Triad (Yellow Triangle, Red Square, Blue Circle) interactive status matrix for Bauhaus and Swiss editorial dashboards.",
+      "dependencies": [],
+      "registryDependencies": [
+        "forma-provider"
+      ],
+      "files": [
+        {
+          "path": "forma-ui/blocks/bauhaus-badge-matrix.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "command-palette-tui",
+      "type": "registry:block",
+      "title": "CommandPaletteTui",
+      "description": "Keyboard-first high-density TUI command palette with fuzzy filtering, J/K navigation, group headers, and persistent keybind hint bar.",
+      "dependencies": [],
+      "registryDependencies": [
+        "forma-provider",
+        "kbd",
+        "forma-icons"
+      ],
+      "files": [
+        {
+          "path": "forma-ui/blocks/command-palette-tui.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "data-ticker-bar",
+      "type": "registry:block",
+      "title": "DataTickerBar",
+      "description": "Continuous kinetic telemetry and typographic marquee ribbon with hover-pause and tabular delta badges.",
+      "dependencies": [],
+      "registryDependencies": [
+        "forma-provider"
+      ],
+      "files": [
+        {
+          "path": "forma-ui/blocks/data-ticker-bar.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "editorial-poster-card",
+      "type": "registry:block",
+      "title": "EditorialPosterCard",
+      "description": "Asymmetric Swiss/Exhibition poster card with oversized issue numeral, vertical coordinate strip, and geometric specimen block.",
+      "dependencies": [],
+      "registryDependencies": [
+        "forma-provider",
+        "badge"
+      ],
+      "files": [
+        {
+          "path": "forma-ui/blocks/editorial-poster-card.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "index-table",
+      "type": "registry:block",
+      "title": "IndexTable",
+      "description": "High-density Swiss/TUI sortable data table with fixed zero-padded index rail, tabular numeric alignment, live filter, and J/K keyboard row navigation.",
+      "dependencies": [],
+      "registryDependencies": [
+        "forma-provider",
+        "kbd"
+      ],
+      "files": [
+        {
+          "path": "forma-ui/blocks/index-table.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "kinetic-headline",
+      "type": "registry:block",
+      "title": "KineticHeadline",
+      "description": "Interactive kinetic display typography preserving Vietnamese stacked diacritics via word-level motion choreography (wave, shear, track-expand, split-invert).",
+      "dependencies": [],
+      "registryDependencies": [
+        "forma-provider"
+      ],
+      "files": [
+        {
+          "path": "forma-ui/blocks/kinetic-headline.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "metric-specimen",
+      "type": "registry:block",
+      "title": "MetricSpecimen",
+      "description": "Tabular Swiss KPI display with baseline rule, delta percentage badge, and crisp geometric SVG sparkline.",
+      "dependencies": [],
+      "registryDependencies": [
+        "forma-provider"
+      ],
+      "files": [
+        {
+          "path": "forma-ui/blocks/metric-specimen.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "split-flap-board",
+      "type": "registry:block",
+      "title": "SplitFlapBoard",
+      "description": "Authentic Solari di Udine / Vestaboard mechanical split-flap display with 3D top/bottom hinged character flips, color chips, wave/classic choreography, and Web Audio clack acoustics.",
+      "dependencies": [],
+      "registryDependencies": [
+        "forma-provider"
+      ],
+      "files": [
+        {
+          "path": "forma-ui/blocks/split-flap-board.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "split-flap-studio",
+      "type": "registry:block",
+      "title": "SplitFlapStudio",
+      "description": "Interactive Live Split-Flap Departure & Status Studio with Zürich HB, Cloud Deploy, Hanoi-Saigon Express, and Exhibition presets plus live message composer and color chip painter.",
+      "dependencies": [],
+      "registryDependencies": [
+        "forma-provider",
+        "split-flap-board",
+        "button",
+        "badge"
+      ],
+      "files": [
+        {
+          "path": "forma-ui/blocks/split-flap-studio.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "swiss-grid-system",
+      "type": "registry:block",
+      "title": "SwissGridSystem",
+      "description": "Josef Müller-Brockmann exposed 12-column mathematical grid system with coordinate rulers, DIN √2 aspect guides, and architectural index markers.",
+      "dependencies": [],
+      "registryDependencies": [
+        "forma-provider"
+      ],
+      "files": [
+        {
+          "path": "forma-ui/blocks/swiss-grid-system.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "swiss-poster-composer",
+      "type": "registry:block",
+      "title": "SwissPosterComposer",
+      "description": "Interactive Swiss & Bauhaus Exhibition Poster Composer with live Müller-Brockmann 12-column grid, Kandinsky geometric overlays, DIN aspect ratio, and instant SVG export.",
+      "dependencies": [],
+      "registryDependencies": [
+        "forma-provider",
+        "button",
+        "input",
+        "switch",
+        "forma-icons"
+      ],
+      "files": [
+        {
+          "path": "forma-ui/blocks/swiss-poster-composer.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "swiss-railway-clock",
+      "type": "registry:block",
+      "title": "SwissRailwayClock",
+      "description": "Authentic Hans Hilfiker (1944/1953) SBB Swiss Federal Railways station clock with 58.5-second sweep, 1.5-second pause at 12:00, and synchronous minute-hand impulse jump.",
+      "dependencies": [],
+      "registryDependencies": [
+        "forma-provider"
+      ],
+      "files": [
+        {
+          "path": "forma-ui/blocks/swiss-railway-clock.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "template-agency-portfolio",
+      "type": "registry:block",
+      "title": "TemplateAgencyPortfolio",
+      "description": "Full-app Swiss/Bauhaus Design Agency & Exhibition Portfolio template with interactive archive filtering, kinetic headline, Bauhaus triad metrics, and live studio clock.",
+      "dependencies": [],
+      "registryDependencies": [
+        "forma-provider",
+        "kinetic-headline",
+        "bauhaus-badge-matrix",
+        "editorial-poster-card",
+        "swiss-railway-clock",
+        "badge",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "forma-ui/blocks/template-agency-portfolio.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "template-financial-tui",
+      "type": "registry:block",
+      "title": "TemplateFinancialTui",
+      "description": "Full-app High-Density Financial & DevOps TUI Terminal template with keyboard-navigable IndexTable, multi-pane embedded TuiPanes, live log stream, and persistent TuiStatusBar.",
+      "dependencies": [],
+      "registryDependencies": [
+        "forma-provider",
+        "index-table",
+        "tui-pane",
+        "tui-status-bar",
+        "badge",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "forma-ui/blocks/template-financial-tui.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "template-ops-splitflap",
+      "type": "registry:block",
+      "title": "TemplateOpsSplitFlap",
+      "description": "Full-app Realtime Flight & Cloud Deploy Split-Flap Operations Board template with Vestaboard schedule, SBB clock (1x/6x cycle), live deploy triggers, and status ticker.",
+      "dependencies": [],
+      "registryDependencies": [
+        "forma-provider",
+        "split-flap-board",
+        "swiss-railway-clock",
+        "data-ticker-bar",
+        "metric-specimen",
+        "button",
+        "badge"
+      ],
+      "files": [
+        {
+          "path": "forma-ui/blocks/template-ops-splitflap.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "theme-specimen-bar",
+      "type": "registry:block",
+      "title": "ThemeSpecimenBar",
+      "description": "Drop-in live control bar for switching Forma's 5 graphic movements, Light/Dark mode, exposed Swiss Grid overlay, density, and mechanical sound.",
+      "dependencies": [],
+      "registryDependencies": [
+        "forma-provider",
+        "forma-icons"
+      ],
+      "files": [
+        {
+          "path": "forma-ui/blocks/theme-specimen-bar.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "tui-pane",
+      "type": "registry:block",
+      "title": "TuiPane",
+      "description": "High-density terminal panel with embedded top-border title (┌─[ TITLE ]─┐), focus border state, and shortcut badge.",
+      "dependencies": [],
+      "registryDependencies": [
+        "forma-provider"
+      ],
+      "files": [
+        {
+          "path": "forma-ui/blocks/tui-pane.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "tui-status-bar",
+      "type": "registry:block",
+      "title": "TuiStatusBar",
+      "description": "Persistent Ratatui/Lazygit-style terminal control bar with mode pill, pane breadcrumb, contextual keyboard hints, and live telemetry.",
+      "dependencies": [],
+      "registryDependencies": [
+        "forma-provider",
+        "kbd"
+      ],
+      "files": [
+        {
+          "path": "forma-ui/blocks/tui-status-bar.tsx",
+          "type": "registry:block"
+        }
+      ]
+    }
+  ]
+}
