@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "floating-dock",
+  "type": "registry:block",
+  "title": "FloatingDock",
+  "description": "Architectural floating quick-command dock with keyboard shortcut hints, active state bar, and tactile feedback.",
+  "dependencies": [],
+  "registryDependencies": [
+    "forma-provider"
+  ],
+  "files": [
+    {
+      "path": "forma-ui/blocks/floating-dock.tsx",
+      "type": "registry:block",
+      "content": "/**\n * @registry\n * name=\"floating-dock\"\n * type=\"block\"\n * title=\"FloatingDock\"\n * description=\"Architectural floating quick-command dock with keyboard shortcut hints, active state bar, and tactile feedback.\"\n * dependencies=\"\"\n * registryDependencies=\"forma-provider\"\n */\nimport * as React from \"react\";\nimport { cn } from \"../lib/cn\";\nimport { useForma } from \"../provider/FormaProvider\";\n\nexport interface DockAction {\n  id: string;\n  label: string;\n  shortcut: string;\n  onSelect?: () => void;\n}\n\nexport interface FloatingDockProps extends React.HTMLAttributes<HTMLDivElement> {\n  actions?: DockAction[];\n  activeId?: string;\n}\n\nconst DEFAULT_ACTIONS: DockAction[] = [\n  { id: \"grid\", label: \"GRID\", shortcut: \"G\" },\n  { id: \"cmd\", label: \"PALETTE\", shortcut: \"⌘K\" },\n  { id: \"theme\", label: \"MOVEMENT\", shortcut: \"T\" },\n  { id: \"export\", label: \"EXPORT\", shortcut: \"⌘E\" },\n];\n\nexport function FloatingDock({\n  actions = DEFAULT_ACTIONS,\n  activeId: controlledActive,\n  className,\n  ...props\n}: FloatingDockProps) {\n  const { playSound } = useForma();\n  const [internalActive, setInternalActive] = React.useState(actions[0]?.id ?? \"\");\n  const active = controlledActive ?? internalActive;\n\n  return (\n    <div\n      role=\"toolbar\"\n      aria-label=\"Quick architectural dock\"\n      className={cn(\n        \"forma-frame inline-flex flex-wrap items-center gap-1 bg-[var(--forma-surface)] p-1.5\",\n        className,\n      )}\n      {...props}\n    >\n      {actions.map((act) => {\n        const isAct = act.id === active;\n        return (\n          <button\n            key={act.id}\n            type=\"button\"\n            onClick={() => {\n              playSound(\"keyClick\");\n              if (controlledActive === undefined) setInternalActive(act.id);\n              act.onSelect?.();\n            }}\n            className={cn(\n              \"forma-interactive forma-mono inline-flex items-center gap-2 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.06em]\",\n              isAct\n                ? \"bg-[var(--forma-accent)] text-[var(--forma-accent-fg)]\"\n                : \"bg-[var(--forma-surface-alt)] text-[var(--forma-fg)]\",\n            )}\n          >\n            <span>{act.label}</span>\n            <span className=\"border border-current/40 px-1 py-0.25 text-[9px] leading-none\">\n              {act.shortcut}\n            </span>\n          </button>\n        );\n      })}\n    </div>\n  );\n}\n"
+    }
+  ]
+}

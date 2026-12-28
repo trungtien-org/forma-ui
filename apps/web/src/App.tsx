@@ -17,6 +17,7 @@ import {
 import { COPY, type Locale, type NavSection } from "./i18n";
 import { OverviewSection } from "./sections/OverviewSection";
 import { ComponentsSection } from "./sections/ComponentsSection";
+import { BlocksSection } from "./sections/BlocksSection";
 import { StudiosSection } from "./sections/StudiosSection";
 import { TemplatesSection } from "./sections/TemplatesSection";
 import { IconsSection } from "./sections/IconsSection";
@@ -54,6 +55,7 @@ function readInitialParams(): {
   const validSections: NavSection[] = [
     "overview",
     "components",
+    "blocks",
     "studios",
     "templates",
     "icons",
@@ -99,6 +101,7 @@ function FormaShell({
   const navItems: Array<{ id: NavSection; label: string }> = [
     { id: "overview", label: t.nav.overview },
     { id: "components", label: t.nav.components },
+    { id: "blocks", label: t.nav.blocks },
     { id: "studios", label: t.nav.studios },
     { id: "templates", label: t.nav.templates },
     { id: "icons", label: t.nav.icons },
@@ -242,6 +245,8 @@ function FormaShell({
           />
         ) : section === "components" ? (
           <ComponentsSection locale={locale} />
+        ) : section === "blocks" ? (
+          <BlocksSection locale={locale} />
         ) : section === "studios" ? (
           <StudiosSection locale={locale} />
         ) : section === "templates" ? (
@@ -263,7 +268,7 @@ function FormaShell({
             { keys: "GRID", label: gridOverlay ? "ON" : "OFF" },
             { keys: "MIT", label: "trungtien-org/forma-ui" },
           ]}
-          rightTelemetry="REACT 19 · TAILWIND V4 · BASE UI"
+          rightTelemetry="104/104 LIVE · REACT 19 · TAILWIND V4"
         />
       </footer>
 

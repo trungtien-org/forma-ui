@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "drawer",
+  "type": "registry:ui",
+  "title": "Drawer",
+  "description": "Edge-anchored bottom, right, or left architectural drawer panel built on @base-ui/react/dialog.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "forma-provider",
+    "forma-icons"
+  ],
+  "files": [
+    {
+      "path": "forma-ui/components/drawer.tsx",
+      "type": "registry:ui",
+      "content": "/**\n * @registry\n * name=\"drawer\"\n * type=\"ui\"\n * title=\"Drawer\"\n * description=\"Edge-anchored bottom, right, or left architectural drawer panel built on @base-ui/react/dialog.\"\n * dependencies=\"@base-ui/react\"\n * registryDependencies=\"forma-provider, forma-icons\"\n */\nimport * as React from \"react\";\nimport { Dialog as BaseDialog } from \"@base-ui/react/dialog\";\nimport { cn } from \"../lib/cn\";\nimport { CloseIcon } from \"../icons/FormaIcon\";\n\nexport const Drawer = BaseDialog.Root;\nexport const DrawerTrigger = BaseDialog.Trigger;\nexport const DrawerClose = BaseDialog.Close;\n\nexport interface DrawerContentProps\n  extends React.ComponentPropsWithoutRef<typeof BaseDialog.Popup> {\n  side?: \"bottom\" | \"right\" | \"left\";\n  title?: string;\n  code?: string;\n}\n\nexport function DrawerContent({\n  side = \"bottom\",\n  title,\n  code = \"DRAWER\",\n  className,\n  children,\n  ...props\n}: DrawerContentProps) {\n  const positionClass =\n    side === \"bottom\"\n      ? \"inset-x-0 bottom-0 max-h-[82vh] border-t-[var(--forma-border-width)]\"\n      : side === \"left\"\n        ? \"inset-y-0 left-0 w-[min(92vw,420px)] border-r-[var(--forma-border-width)]\"\n        : \"inset-y-0 right-0 w-[min(92vw,420px)] border-l-[var(--forma-border-width)]\";\n\n  return (\n    <BaseDialog.Portal>\n      <BaseDialog.Backdrop className=\"fixed inset-0 z-50 bg-black/55\" />\n      <BaseDialog.Popup\n        className={cn(\n          \"fixed z-50 flex flex-col border-[var(--forma-border)] bg-[var(--forma-surface)] text-[var(--forma-fg)] outline-none\",\n          positionClass,\n          className,\n        )}\n        {...props}\n      >\n        <div className=\"flex items-center justify-between gap-3 border-b border-[var(--forma-border)] bg-[var(--forma-surface-alt)] px-5 py-3\">\n          <div className=\"flex items-center gap-2.5\">\n            <span className=\"forma-mono px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.12em] bg-[var(--forma-fg)] text-[var(--forma-bg)]\">\n              {code}\n            </span>\n            {title ? (\n              <BaseDialog.Title className=\"forma-display text-base font-bold text-[var(--forma-fg)]\">\n                {title}\n              </BaseDialog.Title>\n            ) : null}\n          </div>\n          <BaseDialog.Close\n            aria-label=\"Close drawer\"\n            className=\"forma-interactive flex h-7 w-7 items-center justify-center bg-[var(--forma-surface)]\"\n          >\n            <CloseIcon size={14} />\n          </BaseDialog.Close>\n        </div>\n        <div className=\"flex-1 overflow-y-auto p-5\">{children}</div>\n      </BaseDialog.Popup>\n    </BaseDialog.Portal>\n  );\n}\n"
+    }
+  ]
+}

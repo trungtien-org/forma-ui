@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "kinetic-404",
+  "type": "registry:block",
+  "title": "Kinetic404",
+  "description": "Interactive Swiss exhibition 404 screen powered by a live Solari SplitFlapBoard, diagnostic codes, and route recovery triggers.",
+  "dependencies": [],
+  "registryDependencies": [
+    "forma-provider",
+    "split-flap-board"
+  ],
+  "files": [
+    {
+      "path": "forma-ui/blocks/kinetic-404.tsx",
+      "type": "registry:block",
+      "content": "/**\n * @registry\n * name=\"kinetic-404\"\n * type=\"block\"\n * title=\"Kinetic404\"\n * description=\"Interactive Swiss exhibition 404 screen powered by a live Solari SplitFlapBoard, diagnostic codes, and route recovery triggers.\"\n * dependencies=\"\"\n * registryDependencies=\"forma-provider, split-flap-board\"\n */\nimport * as React from \"react\";\nimport { cn } from \"../lib/cn\";\nimport { SplitFlapBoard } from \"./split-flap-board\";\n\nexport interface Kinetic404Props extends React.HTMLAttributes<HTMLDivElement> {\n  onGoHome?: () => void;\n}\n\nconst MESSAGES = [\n  [\"■ ERR 404  MISSING\", \"● ROUTE NOT FOUND \"],\n  [\"▲ CHECK GRID INDEX\", \"◆ RETURN TO INDEX \"],\n  [\"■ ZURICH  PLATFORM\", \"● TRACK 00 CLOSED \"],\n];\n\nexport function Kinetic404({\n  onGoHome,\n  className,\n  ...props\n}: Kinetic404Props) {\n  const [msgIdx, setMsgIdx] = React.useState(0);\n\n  return (\n    <div\n      className={cn(\n        \"forma-frame flex flex-col gap-5 bg-[var(--forma-surface)] p-6\",\n        className,\n      )}\n      {...props}\n    >\n      <div className=\"flex flex-wrap items-baseline justify-between gap-4 border-b border-[var(--forma-border)] pb-4\">\n        <div className=\"forma-display forma-tabular text-6xl sm:text-7xl font-bold leading-none text-[var(--forma-accent)]\">\n          404\n        </div>\n        <div className=\"forma-mono text-right text-xs text-[var(--forma-muted)]\">\n          <div className=\"font-bold text-[var(--forma-fg)]\">HTTP / NOT FOUND</div>\n          <div>COORDINATE OUTSIDE 12-COL RASTER</div>\n        </div>\n      </div>\n\n      <SplitFlapBoard\n        lines={MESSAGES[msgIdx % MESSAGES.length]}\n        columns={18}\n        rows={2}\n        size=\"sm\"\n        header=\"STATION DISPATCH · ERROR BOARD\"\n      />\n\n      <div className=\"flex flex-wrap items-center justify-between gap-2\">\n        <button\n          type=\"button\"\n          onClick={() => setMsgIdx((i) => i + 1)}\n          className=\"forma-interactive forma-mono bg-[var(--forma-surface-alt)] px-3 py-2 text-xs font-bold uppercase text-[var(--forma-fg)]\"\n        >\n          ↻ FLIP DIAGNOSTIC\n        </button>\n        <button\n          type=\"button\"\n          onClick={onGoHome}\n          className=\"forma-interactive forma-mono bg-[var(--forma-accent)] px-4 py-2 text-xs font-bold uppercase text-[var(--forma-accent-fg)]\"\n        >\n          ← RETURN TO INDEX\n        </button>\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

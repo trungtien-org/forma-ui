@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "context-menu",
+  "type": "registry:ui",
+  "title": "ContextMenu",
+  "description": "Crisp right-click architectural menu built on @base-ui/react/context-menu with keyboard shortcuts.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "forma-provider"
+  ],
+  "files": [
+    {
+      "path": "forma-ui/components/context-menu.tsx",
+      "type": "registry:ui",
+      "content": "/**\n * @registry\n * name=\"context-menu\"\n * type=\"ui\"\n * title=\"ContextMenu\"\n * description=\"Crisp right-click architectural menu built on @base-ui/react/context-menu with keyboard shortcuts.\"\n * dependencies=\"@base-ui/react\"\n * registryDependencies=\"forma-provider\"\n */\nimport * as React from \"react\";\nimport { ContextMenu as BaseContextMenu } from \"@base-ui/react/context-menu\";\nimport { cn } from \"../lib/cn\";\n\nexport const ContextMenu = BaseContextMenu.Root;\nexport const ContextMenuTrigger = BaseContextMenu.Trigger;\n\nexport function ContextMenuContent({\n  className,\n  ...props\n}: React.ComponentPropsWithoutRef<typeof BaseContextMenu.Popup>) {\n  return (\n    <BaseContextMenu.Portal>\n      <BaseContextMenu.Positioner className=\"z-50\">\n        <BaseContextMenu.Popup\n          className={cn(\n            \"forma-frame min-w-[210px] bg-[var(--forma-surface)] p-1 outline-none\",\n            className,\n          )}\n          {...props}\n        />\n      </BaseContextMenu.Positioner>\n    </BaseContextMenu.Portal>\n  );\n}\n\nexport interface ContextMenuItemProps\n  extends React.ComponentPropsWithoutRef<typeof BaseContextMenu.Item> {\n  shortcut?: string;\n  danger?: boolean;\n}\n\nexport function ContextMenuItem({\n  className,\n  shortcut,\n  danger = false,\n  children,\n  ...props\n}: ContextMenuItemProps) {\n  return (\n    <BaseContextMenu.Item\n      className={cn(\n        \"flex cursor-pointer items-center justify-between gap-4 px-2.5 py-2 text-xs font-medium outline-none data-[highlighted]:bg-[var(--forma-accent)] data-[highlighted]:text-[var(--forma-accent-fg)]\",\n        danger ? \"text-[var(--forma-danger)]\" : \"text-[var(--forma-fg)]\",\n        className,\n      )}\n      {...props}\n    >\n      <span>{children}</span>\n      {shortcut ? (\n        <span className=\"forma-mono text-[10px] opacity-75\">{shortcut}</span>\n      ) : null}\n    </BaseContextMenu.Item>\n  );\n}\n\nexport function ContextMenuSeparator({ className }: { className?: string }) {\n  return (\n    <BaseContextMenu.Separator\n      className={cn(\"my-1 h-px bg-[var(--forma-border-subtle)]\", className)}\n    />\n  );\n}\n"
+    }
+  ]
+}

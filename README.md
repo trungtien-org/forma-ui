@@ -3,7 +3,7 @@
 **Swiss Graphic, Bauhaus, Neo-Brutal, High-Density TUI & Kinetic Poster component library for React 19 & Tailwind CSS v4.**
 
 [![Live Showcase](https://img.shields.io/badge/Live_Showcase-GitHub_Pages-e1251b?style=flat-square)](https://trungtien-org.github.io/forma-ui/)
-[![Registry JSON](https://img.shields.io/badge/Registry-53_Items-111111?style=flat-square)](https://trungtien-org.github.io/forma-ui/r/registry.json)
+[![Registry JSON](https://img.shields.io/badge/Registry-104_Items_Live-111111?style=flat-square)](https://trungtien-org.github.io/forma-ui/r/registry.json)
 [![Icons](https://img.shields.io/badge/Geometric_Icons-48_SVG-1d4ed8?style=flat-square)](https://trungtien-org.github.io/forma-ui/?section=icons)
 [![License: MIT](https://img.shields.io/badge/License-MIT-0e7c47?style=flat-square)](./LICENSE)
 
@@ -74,7 +74,7 @@ npx @forma-ui/cli add forma-provider split-flap-board swiss-railway-clock
 npx @forma-ui/cli skill add swiss-grid split-flap-mechanics
 ```
 
-Or install any of the **53 registry items** directly via shadcn CLI:
+Or install any of the **104 registry items** directly via shadcn CLI:
 ```bash
 npx shadcn@latest add https://trungtien-org.github.io/forma-ui/r/forma-provider.json
 ```
@@ -95,13 +95,19 @@ Exposes 8 live tools: `list_components`, `search_components`, `get_component`, `
 
 ---
 
-## What's Inside
+## What's Inside (v2.0 — 104 Registry Items, 100% Live Showcase)
 
-- **32 Accessible Base UI Components** (`@base-ui/react` + Tailwind CSS v4 + CVA): `Button`, `IconButton`, `Badge`, `Card`, `Input`, `Textarea`, `Label`, `Select`, `Checkbox`, `Switch`, `RadioGroup`, `Slider`, `Tabs`, `Accordion`, `Dialog`, `AlertDialog`, `Sheet`, `Popover`, `Tooltip`, `DropdownMenu`, `Progress`, `Separator`, `Avatar`, `Alert`, `ToastStack`, `Breadcrumbs`, `Pagination`, `Skeleton`, `Kbd`, `CodeBlock`, `Collapsible`, `ScrollArea`.
+- **3 Core Foundation Packages**: `forma-styles`, `forma-provider`, `forma-icons` (**48 Geometric Swiss SVG Icons**).
+- **53 Accessible Base UI Components** (`@base-ui/react` + Tailwind CSS v4 + CVA): `ActionButton`, `HoldButton`, `Button`, `IconButton`, `ToggleGroup`, `Badge`, `Card`, `Input`, `InputGroup`, `Textarea`, `Label`, `FormField`, `OtpInput`, `SecretField`, `TagInput`, `FileDropzone`, `Select`, `Combobox`, `Calendar`, `DatePicker`, `Checkbox`, `Switch`, `RadioGroup`, `Slider`, `Tabs`, `Accordion`, `Collapsible`, `Carousel`, `Resizable`, `Dialog`, `AlertDialog`, `Sheet`, `Drawer`, `Popover`, `HoverCard`, `Tooltip`, `DropdownMenu`, `ContextMenu`, `Progress`, `Spinner`, `AnimatedNumber`, `Countdown`, `AnnouncementBar`, `Separator`, `Avatar`, `Alert`, `ToastStack`, `Breadcrumbs`, `Pagination`, `Skeleton`, `Kbd`, `CodeBlock`, `ScrollArea`.
 - **15 Signature Graphic, Kinetic & TUI Blocks**: `SplitFlapBoard`, `SwissRailwayClock`, `SwissGridSystem`, `KineticHeadline`, `CommandPaletteTui`, `IndexTable`, `DataTickerBar`, `BauhausBadgeMatrix`, `TuiStatusBar`, `TuiPane`, `EditorialPosterCard`, `MetricSpecimen`, `ThemeSpecimenBar`, `SplitFlapStudio`, `SwissPosterComposer`.
+- **30 App, Data, AI, Workspace & SaaS Blocks (v2.0)**:
+  - *Data & Ops (8):* `DataTable`, `DataFlow` (90° Manhattan orthogonal SVG), `KanbanBoard`, `Timeline`, `UptimeHeatmap`, `SwissChart`, `StatBar`, `Leaderboard`.
+  - *AI & Developer (6):* `AiAgentCard`, `ExecutionTrace`, `FullChat`, `PromptLibrary`, `InteractiveTerminal`, `NotificationCenter`.
+  - *Workspace & Productivity (8):* `AppShell`, `ControlCenter`, `FocusTimer`, `ProjectChecklist`, `ExportPanel`, `PalettePicker`, `AudioDeck`, `Questionnaire`.
+  - *SaaS, Marketing & Delight (8):* `PricingTable`, `AuthCard`, `MarketingShowcase`, `Kinetic404`, `WeatherGridCard`, `FolderDeck`, `FloatingDock`, `WindowFrame`.
 - **3 Interactive Full-App Templates**: `TemplateAgencyPortfolio`, `TemplateOpsSplitFlap`, `TemplateFinancialTui`.
-- **48 Geometric Swiss SVG Icons** (`forma-ui/icons`).
-- **8 Modular AI Skills** (`skills/forma-*` + `skills/catalog.json`).
+- **8 Modular AI Skills** (`skills/forma-*` + `skills/catalog.json`) & **Stdio MCP Server** (`@forma-ui/cli mcp`).
+- **Automated 100% Live Coverage Guard**: `scripts/verify-showcase-coverage.mjs` enforces that every single item in `registry.json` has a live interactive preview on the web showcase.
 - **Research & Design Manifesto**: [docs/research-and-manifesto.md](./docs/research-and-manifesto.md).
 
 ---

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "action-button",
+  "type": "registry:ui",
+  "title": "ActionButton",
+  "description": "Stateful architectural action button transitioning cleanly through idle, loading, success, and error phases with mechanical acoustics.",
+  "dependencies": [],
+  "registryDependencies": [
+    "forma-provider",
+    "button"
+  ],
+  "files": [
+    {
+      "path": "forma-ui/components/action-button.tsx",
+      "type": "registry:ui",
+      "content": "/**\n * @registry\n * name=\"action-button\"\n * type=\"ui\"\n * title=\"ActionButton\"\n * description=\"Stateful architectural action button transitioning cleanly through idle, loading, success, and error phases with mechanical acoustics.\"\n * dependencies=\"\"\n * registryDependencies=\"forma-provider, button\"\n */\nimport * as React from \"react\";\nimport { cn } from \"../lib/cn\";\nimport { useForma } from \"../provider/FormaProvider\";\nimport { buttonVariants, type ButtonProps } from \"./button\";\n\nexport type ActionButtonState = \"idle\" | \"loading\" | \"success\" | \"error\";\n\nexport interface ActionButtonProps\n  extends Omit<ButtonProps, \"onClick\"> {\n  state?: ActionButtonState;\n  onAction?: () => void | Promise<void>;\n  loadingLabel?: string;\n  successLabel?: string;\n  errorLabel?: string;\n  resetAfterMs?: number;\n}\n\nexport function ActionButton({\n  className,\n  variant = \"primary\",\n  size = \"md\",\n  state: controlledState,\n  onAction,\n  loadingLabel = \"EXECUTING…\",\n  successLabel = \"DONE ✓\",\n  errorLabel = \"FAILED ×\",\n  resetAfterMs = 1800,\n  children,\n  disabled,\n  silent = false,\n  ...props\n}: ActionButtonProps) {\n  const { playSound } = useForma();\n  const [internalState, setInternalState] =\n    React.useState<ActionButtonState>(\"idle\");\n  const timerRef = React.useRef<number | null>(null);\n\n  const state = controlledState ?? internalState;\n\n  React.useEffect(() => {\n    return () => {\n      if (timerRef.current) window.clearTimeout(timerRef.current);\n    };\n  }, []);\n\n  const handleClick = async () => {\n    if (disabled || state === \"loading\") return;\n    if (!silent) playSound(\"keyClick\");\n    if (!onAction) return;\n\n    if (controlledState === undefined) {\n      setInternalState(\"loading\");\n    }\n    try {\n      await onAction();\n      if (!silent) playSound(\"confirm\");\n      if (controlledState === undefined) {\n        setInternalState(\"success\");\n        timerRef.current = window.setTimeout(\n          () => setInternalState(\"idle\"),\n          resetAfterMs,\n        );\n      }\n    } catch {\n      if (!silent) playSound(\"alert\");\n      if (controlledState === undefined) {\n        setInternalState(\"error\");\n        timerRef.current = window.setTimeout(\n          () => setInternalState(\"idle\"),\n          resetAfterMs,\n        );\n      }\n    }\n  };\n\n  const resolvedVariant =\n    state === \"error\" ? \"danger\" : state === \"success\" ? \"secondary\" : variant;\n\n  return (\n    <button\n      type=\"button\"\n      disabled={disabled || state === \"loading\"}\n      data-state={state}\n      onClick={handleClick}\n      className={cn(\n        buttonVariants({ variant: resolvedVariant, size }),\n        \"relative overflow-hidden forma-mono\",\n        state === \"success\" && \"!bg-[var(--forma-success)] !text-white\",\n        className,\n      )}\n      {...props}\n    >\n      {state === \"loading\" ? (\n        <>\n          <span\n            aria-hidden=\"true\"\n            className=\"inline-block h-3 w-3 border-2 border-current border-t-transparent animate-spin\"\n          />\n          <span>{loadingLabel}</span>\n        </>\n      ) : state === \"success\" ? (\n        <span>{successLabel}</span>\n      ) : state === \"error\" ? (\n        <span>{errorLabel}</span>\n      ) : (\n        children\n      )}\n    </button>\n  );\n}\n"
+    }
+  ]
+}

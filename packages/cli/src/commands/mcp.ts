@@ -9,7 +9,7 @@ import {
 const MCP_PROTOCOL_VERSION = "2024-11-05";
 const SERVER_INFO = {
   name: "forma-ui-mcp",
-  version: "1.0.0",
+  version: "2.0.0",
 };
 
 type FramingMode = "ndjson" | "content-length";

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "input-group",
+  "type": "registry:ui",
+  "title": "InputGroup",
+  "description": "Composite input frame pairing monospace prefix and suffix addons seamlessly on a shared Swiss hairline border.",
+  "dependencies": [],
+  "registryDependencies": [
+    "forma-provider"
+  ],
+  "files": [
+    {
+      "path": "forma-ui/components/input-group.tsx",
+      "type": "registry:ui",
+      "content": "/**\n * @registry\n * name=\"input-group\"\n * type=\"ui\"\n * title=\"InputGroup\"\n * description=\"Composite input frame pairing monospace prefix and suffix addons seamlessly on a shared Swiss hairline border.\"\n * dependencies=\"\"\n * registryDependencies=\"forma-provider\"\n */\nimport * as React from \"react\";\nimport { cn } from \"../lib/cn\";\n\nexport interface InputGroupProps extends React.HTMLAttributes<HTMLDivElement> {}\n\nexport function InputGroup({ className, ...props }: InputGroupProps) {\n  return (\n    <div\n      className={cn(\n        \"forma-inset flex h-[var(--forma-control-h)] w-full items-stretch bg-[var(--forma-surface)] focus-within:outline-2 focus-within:outline-[var(--forma-accent)]\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nexport interface InputAddonProps extends React.HTMLAttributes<HTMLSpanElement> {\n  position?: \"start\" | \"end\";\n}\n\nexport function InputAddon({\n  position = \"start\",\n  className,\n  ...props\n}: InputAddonProps) {\n  return (\n    <span\n      className={cn(\n        \"forma-mono inline-flex items-center bg-[var(--forma-surface-alt)] px-3 text-[11px] font-bold uppercase tracking-[0.06em] text-[var(--forma-muted)] select-none shrink-0\",\n        position === \"start\"\n          ? \"border-r border-[var(--forma-border)]\"\n          : \"border-l border-[var(--forma-border)]\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nexport const InputGroupControl = React.forwardRef<\n  HTMLInputElement,\n  React.InputHTMLAttributes<HTMLInputElement>\n>(({ className, ...props }, ref) => (\n  <input\n    ref={ref}\n    className={cn(\n      \"min-w-0 flex-1 bg-transparent px-3 text-sm text-[var(--forma-fg)] placeholder:text-[var(--forma-muted)] outline-none\",\n      className,\n    )}\n    {...props}\n  />\n));\nInputGroupControl.displayName = \"InputGroupControl\";\n"
+    }
+  ]
+}

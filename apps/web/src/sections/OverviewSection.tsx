@@ -25,29 +25,29 @@ interface OverviewSectionProps {
 const HERO_BOARDS: Record<Locale, string[][]> = {
   en: [
     [
-      "■ FORMA UI  V1.0  ",
+      "■ FORMA UI  V2.0  ",
       "● SWISS · BAUHAUS ",
       "▲ BRUTAL · TUI    ",
-      "◆ 53 UI · 48 SVG  ",
+      "◆ 104 LIVE · 48SVG",
     ],
     [
       "■ ZURICH HB 14:07 ",
       "● SAIGON SE1 19:30",
-      "▲ MCP STDIO READY ",
+      "▲ 53 UI · 48 BLOCK",
       "◆ EN / VI  TYPE   ",
     ],
   ],
   vi: [
     [
-      "■ FORMA UI  V1.0  ",
+      "■ FORMA UI  V2.0  ",
       "● LUOI THUY SI 12C",
       "▲ BAUHAUS · TUI   ",
-      "◆ 53 MUC · 48 SVG ",
+      "◆ 104 MUC LIVE OK ",
     ],
     [
       "■ HA NOI SE1 19:30",
       "● ZURICH IC3 14:07",
-      "▲ MCP + SKILLS OK ",
+      "▲ 53 UI · 48 BLOCK",
       "◆ SONG NGU EN/VI  ",
     ],
   ],
@@ -72,7 +72,7 @@ export function OverviewSection({
         <div className="lg:col-span-7 flex flex-col gap-5">
           <div className="flex flex-wrap items-center gap-2">
             <Badge variant="accent" dot>
-              v1.0.0
+              v2.0.0
             </Badge>
             <span className="forma-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--forma-muted)] leading-snug">
               {t.hero.eyebrow}
@@ -91,24 +91,31 @@ export function OverviewSection({
             {t.hero.subtitle}
           </p>
 
-          <div className="flex flex-wrap items-center gap-3 pt-1">
+          <div className="flex flex-wrap items-center gap-2.5 pt-1">
             <Button
               variant="primary"
-              size="lg"
+              size="md"
               onClick={() => onNavigate("components")}
             >
               {t.hero.ctaComponents}
             </Button>
             <Button
+              variant="secondary"
+              size="md"
+              onClick={() => onNavigate("blocks")}
+            >
+              {t.hero.ctaBlocks}
+            </Button>
+            <Button
               variant="outline"
-              size="lg"
+              size="md"
               onClick={() => onNavigate("studios")}
             >
               {t.hero.ctaStudios}
             </Button>
             <Button
-              variant="secondary"
-              size="lg"
+              variant="outline"
+              size="md"
               shortcut="⌘K"
               onClick={onOpenPalette}
             >
@@ -119,9 +126,9 @@ export function OverviewSection({
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-3 border-t border-[var(--forma-border-subtle)] forma-mono">
             {[
               { k: "MOVEMENTS", v: "05 × 2" },
-              { k: "COMPONENTS", v: "32 + 18" },
-              { k: "SVG ICONS", v: "48" },
-              { k: "AI SKILLS", v: "08 + MCP" },
+              { k: "LIVE REGISTRY", v: "104/104" },
+              { k: "UI + BLOCKS", v: "53 + 48" },
+              { k: "SVG + MCP", v: "48 + 08" },
             ].map((stat) => (
               <div key={stat.k} className="forma-panel px-3 py-2.5">
                 <div className="text-[10px] text-[var(--forma-muted)]">
