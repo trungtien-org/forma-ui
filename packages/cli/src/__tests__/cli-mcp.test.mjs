@@ -33,6 +33,17 @@ function runMcpRequests(requests) {
       }
     });
 
+    let stderr = "";
+    child.stderr.on("data", (chunk) => {
+      stderr += chunk.toString("utf8");
+    });
+
+    child.on("close", (code) => {
+      if (responses.length < requests.length) {
+        reject(new Error(`MCP process exited early (code=${code}): ${stderr}`));
+      }
+    });
+
     child.on("error", reject);
 
     for (const req of requests) {
