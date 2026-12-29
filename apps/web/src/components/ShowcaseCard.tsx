@@ -34,12 +34,12 @@ export function ShowcaseCard({ item, index, locale }: ShowcaseCardProps) {
       id={`item-${item.slug}`}
       className={
         item.span === "full"
-          ? "forma-frame lg:col-span-2 flex flex-col bg-[var(--forma-surface)] overflow-hidden"
-          : "forma-frame flex flex-col bg-[var(--forma-surface)] overflow-hidden"
+          ? "forma-showcase-card forma-frame lg:col-span-2 flex flex-col bg-[var(--forma-surface)]"
+          : "forma-showcase-card forma-frame flex flex-col bg-[var(--forma-surface)]"
       }
     >
       {/* Header rail */}
-      <header className="flex flex-wrap items-start justify-between gap-2 border-b border-[var(--forma-border)] bg-[var(--forma-surface-alt)] px-4 py-3">
+      <header className="forma-showcase-header flex flex-wrap items-start justify-between gap-2 border-b border-[var(--forma-border)] bg-[var(--forma-surface-alt)] px-4 py-3">
         <div className="flex flex-col gap-1 min-w-0">
           <div className="flex flex-wrap items-center gap-1.5">
             <span className="forma-mono forma-tabular bg-[var(--forma-fg)] px-1.5 py-0.5 text-[10px] font-bold text-[var(--forma-bg)]">

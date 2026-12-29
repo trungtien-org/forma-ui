@@ -20,7 +20,7 @@ export const Card = React.forwardRef<HTMLDivElement, CardProps>(
     <div
       ref={ref}
       className={cn(
-        "forma-frame relative flex flex-col",
+        "forma-card forma-frame relative flex flex-col",
         interactive && "forma-interactive",
         className,
       )}

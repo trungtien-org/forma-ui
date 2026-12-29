@@ -20,7 +20,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
     <input
       ref={ref}
       className={cn(
-        "forma-inset w-full h-[var(--forma-control-h)] px-3 text-sm text-[var(--forma-fg)] placeholder:text-[var(--forma-muted)] focus-visible:outline-2 focus-visible:outline-[var(--forma-accent)] focus-visible:outline-offset-[-1px] disabled:opacity-50",
+        "forma-input forma-inset w-full h-[var(--forma-control-h)] px-3 text-sm text-[var(--forma-fg)] placeholder:text-[var(--forma-muted)] focus-visible:outline-2 focus-visible:outline-[var(--forma-accent)] focus-visible:outline-offset-[-1px] disabled:opacity-50",
         mono && "forma-mono",
         className,
       )}

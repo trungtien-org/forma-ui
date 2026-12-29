@@ -1,4 +1,7 @@
-/* Movement 01 — SWISS INTERNATIONAL STYLE (Zürich / Basel, Müller-Brockmann) */
+/* Movement 01 — SWISS INTERNATIONAL STYLE (Zürich 1957 · Josef Müller-Brockmann)
+ * Cold archival paper, 0px radius, ZERO shadows, razor 1px hairlines,
+ * exposed subtle 12-column architectural vertical drafting lines & Signal Red precision.
+ */
 
 [data-forma-theme="swiss"],
 [data-forma-theme="swiss"][data-forma-mode="light"] {
@@ -12,11 +15,11 @@
 
   --forma-bg: #f6f5f2;
   --forma-surface: #ffffff;
-  --forma-surface-alt: #eceae4;
+  --forma-surface-alt: #efede7;
   --forma-fg: #0e0e0e;
-  --forma-muted: #555551;
+  --forma-muted: #565652;
   --forma-border: #111111;
-  --forma-border-subtle: rgba(17, 17, 17, 0.18);
+  --forma-border-subtle: rgba(17, 17, 17, 0.16);
   --forma-border-strong: #0e0e0e;
 
   --forma-accent: #e1251b;
@@ -32,7 +35,18 @@
   --forma-info: #0057b8;
 
   --forma-grid-line: rgba(225, 37, 27, 0.16);
-  --forma-grid-baseline: rgba(17, 17, 17, 0.06);
+  --forma-grid-baseline: rgba(17, 17, 17, 0.055);
+  --forma-canvas-pattern: linear-gradient(
+    to right,
+    rgba(225, 37, 27, 0.065) 1px,
+    transparent 1px
+  );
+  --forma-canvas-pattern-size: calc(100% / 12) 100%;
+
+  --forma-display-transform: none;
+  --forma-display-tracking: -0.03em;
+  --forma-display-leading: 1.08;
+  --forma-display-weight: 700;
 }
 
 [data-forma-theme="swiss"][data-forma-mode="dark"] {
@@ -45,15 +59,15 @@
   --forma-press-y: 1px;
 
   --forma-bg: #0b0b0c;
-  --forma-surface: #131315;
-  --forma-surface-alt: #1b1b1e;
+  --forma-surface: #121214;
+  --forma-surface-alt: #19191c;
   --forma-fg: #f4f3ef;
   --forma-muted: #9e9d96;
-  --forma-border: #f4f3ef;
-  --forma-border-subtle: rgba(244, 243, 239, 0.18);
+  --forma-border: rgba(244, 243, 239, 0.85);
+  --forma-border-subtle: rgba(244, 243, 239, 0.16);
   --forma-border-strong: #ffffff;
 
-  --forma-accent: #ff3b30;
+  --forma-accent: #e1251b;
   --forma-accent-fg: #ffffff;
   --forma-secondary: #f4f3ef;
   --forma-secondary-fg: #0b0b0c;
@@ -65,6 +79,57 @@
   --forma-danger: #ff3b30;
   --forma-info: #38bdf8;
 
-  --forma-grid-line: rgba(255, 59, 48, 0.2);
-  --forma-grid-baseline: rgba(244, 243, 239, 0.06);
+  --forma-grid-line: rgba(225, 37, 27, 0.22);
+  --forma-grid-baseline: rgba(244, 243, 239, 0.05);
+  --forma-canvas-pattern: linear-gradient(
+    to right,
+    rgba(225, 37, 27, 0.09) 1px,
+    transparent 1px
+  );
+  --forma-canvas-pattern-size: calc(100% / 12) 100%;
+
+  --forma-display-transform: none;
+  --forma-display-tracking: -0.03em;
+  --forma-display-leading: 1.08;
+  --forma-display-weight: 700;
+}
+
+/* Swiss surgical precision: ZERO shadows, crisp Signal Red registration ticks */
+[data-forma-theme="swiss"] .forma-frame,
+[data-forma-theme="swiss"] .forma-interactive,
+[data-forma-theme="swiss"] .forma-btn,
+[data-forma-theme="swiss"] .forma-badge {
+  box-shadow: none !important;
+  border-radius: 0px;
+}
+
+[data-forma-theme="swiss"] .forma-card,
+[data-forma-theme="swiss"] .forma-showcase-card {
+  border-top: 2px solid var(--forma-border);
+}
+
+[data-forma-theme="swiss"] .forma-showcase-header {
+  position: relative;
+  background-color: var(--forma-surface);
+  border-bottom: 1px solid var(--forma-border-subtle);
+}
+
+[data-forma-theme="swiss"] .forma-showcase-header::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 28px;
+  height: 3px;
+  background-color: var(--forma-accent);
+}
+
+[data-forma-theme="swiss"] .forma-btn:hover:not(:disabled) {
+  outline: 1px solid var(--forma-accent);
+  outline-offset: -1px;
+}
+
+[data-forma-theme="swiss"] .forma-topbar {
+  border-bottom: 1px solid var(--forma-border);
+  background-color: var(--forma-surface);
 }

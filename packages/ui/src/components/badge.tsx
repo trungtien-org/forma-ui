@@ -12,7 +12,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../lib/cn";
 
 export const badgeVariants = cva(
-  "forma-mono inline-flex w-fit self-start items-center gap-1.5 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-[0.08em] border-[var(--forma-border-width)] rounded-[var(--forma-radius)] leading-tight whitespace-nowrap",
+  "forma-badge forma-mono inline-flex w-fit self-start items-center gap-1.5 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-[0.08em] border border-solid border-[length:var(--forma-border-width)] rounded-[var(--forma-radius)] leading-tight whitespace-nowrap",
   {
     variants: {
       variant: {

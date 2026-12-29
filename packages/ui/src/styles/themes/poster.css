@@ -1,70 +1,176 @@
-/* Movement 05 — KINETIC EXHIBITION POSTER (Kunsthalle / Modern Editorial Typography) */
+/* Movement 05 — KINETIC EXHIBITION POSTER (Kunsthalle Basel · Contemporary Editorial)
+ * Dramatic museum exhibition tension: Vermilion #FF4D00 & Cobalt Blue #0038FF bands,
+ * oversized UPPERCASE ultra-tight Display typography (tracking -0.045em),
+ * 2px bold frames, exhibition circular/tilted sticker badges & kinetic skew/slide hover.
+ */
 
 [data-forma-theme="poster"],
 [data-forma-theme="poster"][data-forma-mode="light"] {
   --forma-radius: 0px;
-  --forma-border-width: 1px;
+  --forma-border-width: 2px;
   --forma-shadow: none;
-  --forma-shadow-hover: inset 0 -3px 0 0 var(--forma-accent);
+  --forma-shadow-hover: inset 0 -5px 0 0 #ff4d00;
   --forma-shadow-active: none;
   --forma-press-x: 0px;
   --forma-press-y: 1px;
 
-  --forma-bg: #fbfbf6;
+  --forma-bg: #f8f7f2;
   --forma-surface: #ffffff;
-  --forma-surface-alt: #f0eee6;
-  --forma-fg: #09090b;
-  --forma-muted: #52525b;
-  --forma-border: #09090b;
-  --forma-border-subtle: rgba(9, 9, 11, 0.16);
-  --forma-border-strong: #09090b;
+  --forma-surface-alt: #ececf8;
+  --forma-fg: #07070b;
+  --forma-muted: #454558;
+  --forma-border: #07070b;
+  --forma-border-subtle: rgba(0, 56, 255, 0.24);
+  --forma-border-strong: #0038ff;
 
   --forma-accent: #ff4d00;
   --forma-accent-fg: #ffffff;
   --forma-secondary: #0038ff;
   --forma-secondary-fg: #ffffff;
-  --forma-tertiary: #09090b;
-  --forma-tertiary-fg: #fbfbf6;
+  --forma-tertiary: #07070b;
+  --forma-tertiary-fg: #f8f7f2;
 
-  --forma-success: #15803d;
+  --forma-success: #0f766e;
   --forma-warning: #d97706;
-  --forma-danger: #dc2626;
+  --forma-danger: #ff2a00;
   --forma-info: #0038ff;
 
-  --forma-grid-line: rgba(255, 77, 0, 0.18);
-  --forma-grid-baseline: rgba(0, 56, 255, 0.06);
+  --forma-grid-line: rgba(0, 56, 255, 0.22);
+  --forma-grid-baseline: rgba(255, 77, 0, 0.08);
+  --forma-canvas-pattern: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 38px,
+    rgba(0, 56, 255, 0.032) 38px,
+    rgba(0, 56, 255, 0.032) 39px
+  );
+  --forma-canvas-pattern-size: auto;
+
+  --forma-display-transform: uppercase;
+  --forma-display-tracking: -0.045em;
+  --forma-display-leading: 1.02;
+  --forma-display-weight: 800;
 }
 
 [data-forma-theme="poster"][data-forma-mode="dark"] {
   --forma-radius: 0px;
-  --forma-border-width: 1px;
+  --forma-border-width: 2px;
   --forma-shadow: none;
-  --forma-shadow-hover: inset 0 -3px 0 0 var(--forma-accent);
+  --forma-shadow-hover: inset 0 -5px 0 0 #ff4d00;
   --forma-shadow-active: none;
   --forma-press-x: 0px;
   --forma-press-y: 1px;
 
-  --forma-bg: #08080a;
-  --forma-surface: #111114;
-  --forma-surface-alt: #1a1a1f;
-  --forma-fg: #fafaf7;
-  --forma-muted: #a1a1aa;
-  --forma-border: #fafaf7;
-  --forma-border-subtle: rgba(250, 250, 247, 0.18);
-  --forma-border-strong: #ffffff;
+  --forma-bg: #050714;
+  --forma-surface: #0b1026;
+  --forma-surface-alt: #121a3d;
+  --forma-fg: #ffffff;
+  --forma-muted: #a6b2d8;
+  --forma-border: #3d63ff;
+  --forma-border-subtle: rgba(61, 99, 255, 0.35);
+  --forma-border-strong: #ff4d00;
 
-  --forma-accent: #ff5c1a;
-  --forma-accent-fg: #08080a;
-  --forma-secondary: #4d7bff;
+  --forma-accent: #ff4d00;
+  --forma-accent-fg: #ffffff;
+  --forma-secondary: #0038ff;
   --forma-secondary-fg: #ffffff;
-  --forma-tertiary: #fafaf7;
-  --forma-tertiary-fg: #08080a;
+  --forma-tertiary: #ffffff;
+  --forma-tertiary-fg: #050714;
 
-  --forma-success: #4ade80;
+  --forma-success: #2dd4bf;
   --forma-warning: #fbbf24;
-  --forma-danger: #f87171;
+  --forma-danger: #ff4d00;
   --forma-info: #60a5fa;
 
-  --forma-grid-line: rgba(255, 92, 26, 0.22);
-  --forma-grid-baseline: rgba(250, 250, 247, 0.06);
+  --forma-grid-line: rgba(255, 77, 0, 0.24);
+  --forma-grid-baseline: rgba(0, 56, 255, 0.12);
+  --forma-canvas-pattern: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 38px,
+    rgba(255, 77, 0, 0.05) 38px,
+    rgba(255, 77, 0, 0.05) 39px
+  );
+  --forma-canvas-pattern-size: auto;
+
+  --forma-display-transform: uppercase;
+  --forma-display-tracking: -0.045em;
+  --forma-display-leading: 1.02;
+  --forma-display-weight: 800;
+}
+
+/* Monumental Exhibition Poster ribbon & high-contrast Cobalt/Vermilion header blocks */
+[data-forma-theme="poster"] .forma-card,
+[data-forma-theme="poster"] .forma-showcase-card {
+  border: 2px solid var(--forma-border);
+  border-top: 6px solid #ff4d00;
+  box-shadow: none;
+}
+
+[data-forma-theme="poster"] .forma-showcase-header {
+  background-color: #0038ff;
+  color: #ffffff;
+  border-bottom: 2px solid var(--forma-border);
+}
+
+[data-forma-theme="poster"] .forma-showcase-header h3,
+[data-forma-theme="poster"] .forma-showcase-header p,
+[data-forma-theme="poster"] .forma-showcase-header code {
+  color: #ffffff;
+}
+
+[data-forma-theme="poster"] .forma-showcase-header p {
+  opacity: 0.88;
+}
+
+[data-forma-theme="poster"] .forma-topbar {
+  border-bottom: 3px solid #0038ff;
+  background-color: var(--forma-surface);
+}
+
+[data-forma-theme="poster"] .forma-topbar::after {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, #ff4d00 0% 55%, #0038ff 55% 100%);
+}
+
+/* Museum exhibition sticker pill badges with kinetic slant */
+[data-forma-theme="poster"] .forma-badge {
+  border-radius: 9999px;
+  padding-inline: 10px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  transform: rotate(-1.5deg);
+}
+
+/* Kinetic poster hover motion: skew + lift + vermilion/cobalt slash */
+[data-forma-theme="poster"] .forma-btn {
+  border-width: 2px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+
+[data-forma-theme="poster"] .forma-panel {
+  border: 2px solid var(--forma-border);
+  border-top: 4px solid #0038ff;
+}
+
+[data-forma-theme="poster"] .forma-btn:hover:not(:disabled) {
+  transform: skewX(-5deg) translateY(-2px);
+  box-shadow: 0 4px 0 0 #0038ff;
+}
+
+[data-forma-theme="poster"] .forma-input {
+  border: 2px solid var(--forma-border);
+  border-left: 5px solid #0038ff;
+}
+
+[data-forma-theme="poster"] .forma-kinetic-accent {
+  background-color: #0038ff;
+  color: #ffffff;
+  padding: 0.02em 0.18em;
+  display: inline-block;
+  transform: skewX(-6deg);
 }

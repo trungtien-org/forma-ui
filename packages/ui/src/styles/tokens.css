@@ -15,18 +15,18 @@
   --forma-bg: #f6f5f2;
   --forma-surface: #ffffff;
   --forma-surface-alt: #eceae4;
-  --forma-fg: #111111;
-  --forma-muted: #5a5a56;
+  --forma-fg: #0e0e0e;
+  --forma-muted: #555551;
   --forma-border: #111111;
   --forma-border-subtle: rgba(17, 17, 17, 0.18);
-  --forma-border-strong: #111111;
+  --forma-border-strong: #0e0e0e;
 
   --forma-accent: #e1251b;
   --forma-accent-fg: #ffffff;
   --forma-secondary: #111111;
   --forma-secondary-fg: #ffffff;
-  --forma-tertiary: #d4d1c7;
-  --forma-tertiary-fg: #111111;
+  --forma-tertiary: #dedbd2;
+  --forma-tertiary-fg: #0e0e0e;
 
   --forma-success: #0e7c47;
   --forma-warning: #c87a00;
@@ -35,11 +35,17 @@
 
   --forma-grid-line: rgba(225, 37, 27, 0.14);
   --forma-grid-baseline: rgba(17, 17, 17, 0.06);
+  --forma-canvas-pattern: none;
+  --forma-canvas-pattern-size: auto;
 
   /* Typography — engineered for English & Vietnamese stacked diacritics */
   --forma-font-display: "Space Grotesk", "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, sans-serif;
   --forma-font-body: "Be Vietnam Pro", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
   --forma-font-mono: "IBM Plex Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --forma-display-transform: none;
+  --forma-display-tracking: -0.025em;
+  --forma-display-leading: 1.12;
+  --forma-display-weight: 700;
 
   /* Density scale */
   --forma-pad-x: 16px;
@@ -97,11 +103,13 @@
   transition-duration: 0.01ms !important;
 }
 
-/* Global base typography when using Forma styles */
+/* Global base typography & atmospheric canvas when using Forma styles */
 html[data-forma-theme],
 body,
 .forma-root {
   background-color: var(--forma-bg);
+  background-image: var(--forma-canvas-pattern);
+  background-size: var(--forma-canvas-pattern-size);
   color: var(--forma-fg);
   font-family: var(--forma-font-body);
   line-height: 1.55;
@@ -110,11 +118,20 @@ body,
   text-rendering: geometricPrecision;
 }
 
+.forma-app-shell {
+  background-color: var(--forma-bg);
+  background-image: var(--forma-canvas-pattern);
+  background-size: var(--forma-canvas-pattern-size);
+  color: var(--forma-fg);
+}
+
 /* Typography helpers */
 .forma-display {
   font-family: var(--forma-font-display);
-  letter-spacing: -0.025em;
-  line-height: 1.12;
+  font-weight: var(--forma-display-weight);
+  text-transform: var(--forma-display-transform);
+  letter-spacing: var(--forma-display-tracking);
+  line-height: var(--forma-display-leading);
 }
 
 .forma-mono {
@@ -147,6 +164,10 @@ body,
     background-color var(--forma-duration) var(--forma-ease);
 }
 
+.forma-card {
+  position: relative;
+}
+
 .forma-panel {
   background-color: var(--forma-surface-alt);
   color: var(--forma-fg);
@@ -159,6 +180,22 @@ body,
   color: var(--forma-fg);
   border: var(--forma-border-width) solid var(--forma-border);
   border-radius: var(--forma-radius);
+}
+
+.forma-input {
+  transition:
+    transform var(--forma-duration) var(--forma-ease),
+    box-shadow var(--forma-duration) var(--forma-ease),
+    border-color var(--forma-duration) var(--forma-ease),
+    background-color var(--forma-duration) var(--forma-ease);
+}
+
+.forma-badge {
+  transition:
+    transform var(--forma-duration) var(--forma-ease),
+    box-shadow var(--forma-duration) var(--forma-ease),
+    background-color var(--forma-duration) var(--forma-ease),
+    color var(--forma-duration) var(--forma-ease);
 }
 
 .forma-hairline {
@@ -236,6 +273,8 @@ body,
 .forma-scoped-stage {
   position: relative;
   background-color: var(--forma-bg);
+  background-image: var(--forma-canvas-pattern);
+  background-size: var(--forma-canvas-pattern-size);
   color: var(--forma-fg);
   font-family: var(--forma-font-body);
 }

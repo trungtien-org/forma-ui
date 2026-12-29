@@ -13,7 +13,7 @@ import { cn } from "../lib/cn";
 import { useForma } from "../provider/FormaProvider";
 
 export const buttonVariants = cva(
-  "forma-interactive inline-flex items-center justify-center gap-2 font-semibold uppercase tracking-[0.06em] whitespace-nowrap select-none disabled:opacity-45 disabled:pointer-events-none",
+  "forma-btn forma-interactive inline-flex items-center justify-center gap-2 font-semibold uppercase tracking-[0.06em] whitespace-nowrap select-none disabled:opacity-45 disabled:pointer-events-none",
   {
     variants: {
       variant: {
@@ -77,6 +77,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       <button
         ref={ref}
         type={type}
+        data-forma-icon-btn={size === "icon" ? "true" : undefined}
         className={cn(buttonVariants({ variant, size }), className)}
         onClick={handleClick}
         {...props}

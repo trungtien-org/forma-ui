@@ -51,14 +51,15 @@ export function ThemeSpecimenBar({
   return (
     <div
       className={cn(
-        "forma-frame flex flex-wrap items-center justify-between gap-2 bg-[var(--forma-surface)] px-3 py-2",
+        "forma-specimen-bar forma-frame flex flex-wrap items-center justify-between gap-2 bg-[var(--forma-surface)] px-3 py-2",
         className,
       )}
     >
-      <div className="flex flex-wrap items-center gap-1" role="group" aria-label="Graphic movement">
+      <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Graphic movement">
         {FORMA_THEMES.map((id, idx) => {
           const meta = FORMA_THEME_META[id];
           const active = theme === id;
+          const isTui = theme === "tui";
           return (
             <button
               key={id}
@@ -69,13 +70,30 @@ export function ThemeSpecimenBar({
               }}
               aria-pressed={active}
               className={cn(
-                "forma-mono inline-flex cursor-pointer items-center gap-1.5 border px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.08em] transition-colors",
+                "forma-mono inline-flex cursor-pointer items-center gap-1.5 border-[var(--forma-border-width)] px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.08em] transition-all",
                 active
                   ? "bg-[var(--forma-accent)] text-[var(--forma-accent-fg)] border-[var(--forma-border)]"
-                  : "bg-[var(--forma-surface-alt)] text-[var(--forma-fg)] border-[var(--forma-border-subtle)] hover:border-[var(--forma-border)]",
+                  : "bg-[var(--forma-surface)] text-[var(--forma-fg)] border-[var(--forma-border-subtle)] hover:border-[var(--forma-border)] hover:bg-[var(--forma-surface-alt)]",
               )}
             >
-              <span className="opacity-65">0{idx + 1}</span>
+              <span
+                aria-hidden="true"
+                className="inline-block h-2 w-2 shrink-0 border border-current/40"
+                style={{
+                  backgroundColor:
+                    id === "swiss"
+                      ? "#e1251b"
+                      : id === "bauhaus"
+                        ? "#1d4ed8"
+                        : id === "brutal"
+                          ? "#ffe500"
+                          : id === "tui"
+                            ? "#22e584"
+                            : "#ff4d00",
+                  borderRadius: id === "bauhaus" || id === "poster" ? "9999px" : "0px",
+                }}
+              />
+              <span className="opacity-70">{isTui ? `[F${idx + 1}]` : `0${idx + 1}`}</span>
               <span>{locale === "vi" ? meta.nameVi : meta.name}</span>
             </button>
           );

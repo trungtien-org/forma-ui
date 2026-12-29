@@ -50,7 +50,14 @@ function readInitialParams(): {
     rawTheme && FORMA_THEMES.includes(rawTheme as FormaTheme)
       ? (rawTheme as FormaTheme)
       : "swiss";
-  const mode: FormaMode = rawMode === "dark" ? "dark" : "light";
+  const mode: FormaMode =
+    rawMode === "dark"
+      ? "dark"
+      : rawMode === "light"
+        ? "light"
+        : theme === "tui"
+          ? "dark"
+          : "light";
   const locale: Locale = rawLang === "vi" ? "vi" : "en";
   const validSections: NavSection[] = [
     "overview",
@@ -158,9 +165,9 @@ function FormaShell({
   );
 
   return (
-    <div className="min-h-screen flex flex-col bg-[var(--forma-bg)] text-[var(--forma-fg)]">
+    <div className="forma-app-shell min-h-screen flex flex-col">
       {/* Top Architectural Bar */}
-      <header className="sticky top-0 z-40 border-b-[var(--forma-border-width)] border-[var(--forma-border)] bg-[var(--forma-surface)]">
+      <header className="forma-topbar sticky top-0 z-40 border-b-[var(--forma-border-width)] border-[var(--forma-border)] bg-[var(--forma-surface)]">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 py-3 flex flex-col gap-3">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <button
