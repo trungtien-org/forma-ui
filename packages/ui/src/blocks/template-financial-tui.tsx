@@ -119,13 +119,13 @@ export function TemplateFinancialTui({
           >
             <div className="grid grid-cols-2 gap-3 forma-mono text-xs mb-3">
               <div className="forma-panel p-2.5">
-                <div className="text-[10px] text-[var(--forma-muted)]">LOAD</div>
+                <div className="text-[11px] text-[var(--forma-muted)]">LOAD</div>
                 <div className="text-lg font-bold text-[var(--forma-fg)]">
                   {selected.priceOrCpu}
                 </div>
               </div>
               <div className="forma-panel p-2.5">
-                <div className="text-[10px] text-[var(--forma-muted)]">P99 LATENCY</div>
+                <div className="text-[11px] text-[var(--forma-muted)]">P99 LATENCY</div>
                 <div className="text-lg font-bold text-[var(--forma-accent)]">
                   {selected.latencyMs} ms
                 </div>

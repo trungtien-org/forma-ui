@@ -137,7 +137,7 @@ export function Calendar({
         {weekdays.map((wd) => (
           <div
             key={wd}
-            className="forma-mono bg-[var(--forma-surface-alt)] py-1.5 text-center text-[10px] font-bold tracking-[0.1em] text-[var(--forma-muted)]"
+            className="forma-mono bg-[var(--forma-surface-alt)] py-1.5 text-center text-[11px] font-bold tracking-[0.1em] text-[var(--forma-muted)]"
           >
             {wd}
           </div>

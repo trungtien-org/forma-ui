@@ -119,7 +119,7 @@ export function HoldButton({
         ) : holding ? (
           <>
             <span>{holdingLabel}</span>
-            <span className="forma-tabular text-[10px]">
+            <span className="forma-tabular text-[11px]">
               {Math.round(progress)}%
             </span>
           </>

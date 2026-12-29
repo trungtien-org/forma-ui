@@ -72,7 +72,7 @@ export function AppShell({
               playSound("keyClick");
               setCollapsed((c) => !c);
             }}
-            className="forma-interactive bg-[var(--forma-surface)] px-2 py-0.5 text-[10px] font-bold"
+            className="forma-interactive bg-[var(--forma-surface)] px-2 py-0.5 text-[11px] font-bold"
           >
             {collapsed ? "»" : "«"}
           </button>
@@ -80,7 +80,7 @@ export function AppShell({
             {brand}
           </span>
         </div>
-        <span className="text-[10px] font-bold text-[var(--forma-accent)]">
+        <span className="text-[11px] font-bold text-[var(--forma-accent)]">
           ACTIVE: {activeItem?.code} / {activeItem?.label.toUpperCase()}
         </span>
       </header>
@@ -123,7 +123,7 @@ export function AppShell({
         >
           {children ?? (
             <div className="flex flex-col gap-2">
-              <div className="forma-mono text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--forma-accent)]">
+              <div className="forma-mono text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--forma-accent)]">
                 VIEWPORT · {activeItem?.code}
               </div>
               <div className="forma-display text-lg font-bold text-[var(--forma-fg)]">
@@ -137,7 +137,7 @@ export function AppShell({
         </div>
       </div>
 
-      <footer className="forma-mono flex items-center justify-between border-t border-[var(--forma-border)] bg-[var(--forma-fg)] px-3 py-1 text-[10px] font-bold text-[var(--forma-bg)]">
+      <footer className="forma-mono flex items-center justify-between border-t border-[var(--forma-border)] bg-[var(--forma-fg)] px-3 py-1 text-[11px] font-bold text-[var(--forma-bg)]">
         <span>SHELL :: {currentNav.toUpperCase()}</span>
         <span>{statusRight}</span>
       </footer>

@@ -75,7 +75,7 @@ export function PalettePicker({
                 <div className="forma-mono text-xs font-bold uppercase">
                   {pal.name}
                 </div>
-                <div className="forma-mono text-[9px] opacity-75">{pal.origin}</div>
+                <div className="forma-mono text-[11px] opacity-75">{pal.origin}</div>
               </div>
               <div className="flex border border-black/30">
                 {pal.swatches.map((hex) => (
@@ -100,7 +100,7 @@ export function PalettePicker({
               className="flex flex-col border border-[var(--forma-border)]"
             >
               <span className="h-7 w-full" style={{ backgroundColor: hex }} />
-              <span className="bg-[var(--forma-surface-alt)] px-1.5 py-1 text-center text-[10px] font-bold">
+              <span className="bg-[var(--forma-surface-alt)] px-1.5 py-1 text-center text-[11px] font-bold">
                 {hex}
               </span>
             </div>

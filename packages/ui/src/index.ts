@@ -111,7 +111,8 @@ export * from "./blocks/folder-deck";
 export * from "./blocks/floating-dock";
 export * from "./blocks/window-frame";
 
-// 3 Interactive Full-App Templates
+// 4 Interactive Full-App Templates
 export * from "./blocks/template-agency-portfolio";
 export * from "./blocks/template-ops-splitflap";
 export * from "./blocks/template-financial-tui";
+export * from "./blocks/template-tui-portfolio";

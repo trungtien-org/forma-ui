@@ -74,7 +74,7 @@ export function ProjectChecklist({
         </div>
         <div className="mt-2 h-1.5 w-full bg-[var(--forma-bg)] border border-[var(--forma-border-subtle)]">
           <div
-            className="h-full bg-[var(--forma-accent)] transition-all"
+            className="h-full bg-[var(--forma-accent)] transition-[transform,opacity,background-color,color,border-color,box-shadow]"
             style={{ width: `${pct}%` }}
           />
         </div>
@@ -91,7 +91,7 @@ export function ProjectChecklist({
               <div className="flex items-center gap-2.5 min-w-0">
                 <span
                   className={cn(
-                    "forma-mono flex h-4 w-4 shrink-0 items-center justify-center border border-[var(--forma-border)] text-[10px] font-bold",
+                    "forma-mono flex h-4 w-4 shrink-0 items-center justify-center border border-[var(--forma-border)] text-[11px] font-bold",
                     item.done
                       ? "bg-[var(--forma-fg)] text-[var(--forma-bg)]"
                       : "bg-[var(--forma-surface)]",
@@ -99,7 +99,7 @@ export function ProjectChecklist({
                 >
                   {item.done ? "✓" : ""}
                 </span>
-                <span className="forma-mono text-[10px] font-bold text-[var(--forma-muted)]">
+                <span className="forma-mono text-[11px] font-bold text-[var(--forma-muted)]">
                   {String(idx + 1).padStart(2, "0")}
                 </span>
                 <span
@@ -114,7 +114,7 @@ export function ProjectChecklist({
                 </span>
               </div>
               {item.tag ? (
-                <span className="forma-mono shrink-0 border border-[var(--forma-border-subtle)] px-1.5 py-0.5 text-[9px] font-bold uppercase text-[var(--forma-muted)]">
+                <span className="forma-mono shrink-0 border border-[var(--forma-border-subtle)] px-1.5 py-0.5 text-[11px] font-bold uppercase text-[var(--forma-muted)]">
                   {item.tag}
                 </span>
               ) : null}
@@ -132,11 +132,11 @@ export function ProjectChecklist({
           value={draft}
           onChange={(e) => setDraft(e.target.value)}
           placeholder="Add verification item…"
-          className="forma-mono flex-1 bg-transparent px-3 py-2 text-xs text-[var(--forma-fg)] placeholder:text-[var(--forma-muted)] outline-none"
+          className="forma-mono flex-1 bg-transparent px-3 py-2 text-xs text-[var(--forma-fg)] placeholder:text-[var(--forma-muted)] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--forma-focus-ring)]"
         />
         <button
           type="submit"
-          className="forma-mono cursor-pointer border-l border-[var(--forma-border)] bg-[var(--forma-fg)] px-3 text-[10px] font-bold uppercase text-[var(--forma-bg)]"
+          className="forma-mono cursor-pointer border-l border-[var(--forma-border)] bg-[var(--forma-fg)] px-3 text-[11px] font-bold uppercase text-[var(--forma-bg)]"
         >
           + ADD
         </button>

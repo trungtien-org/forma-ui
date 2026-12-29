@@ -94,7 +94,7 @@ export function KanbanBoard({
           value={draft}
           onChange={(e) => setDraft(e.target.value)}
           placeholder="Add new task to 01 SPECIFICATION…"
-          className="forma-inset forma-mono h-8 min-w-[200px] flex-1 bg-[var(--forma-surface)] px-3 text-xs text-[var(--forma-fg)] placeholder:text-[var(--forma-muted)] outline-none"
+          className="forma-inset forma-mono h-8 min-w-[200px] flex-1 bg-[var(--forma-surface)] px-3 text-xs text-[var(--forma-fg)] placeholder:text-[var(--forma-muted)] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--forma-focus-ring)]"
         />
         <button
           type="submit"
@@ -114,7 +114,7 @@ export function KanbanBoard({
             >
               <div className="forma-mono flex items-center justify-between border-b border-[var(--forma-border)] bg-[var(--forma-surface)] px-3 py-2">
                 <div className="flex items-center gap-2">
-                  <span className="bg-[var(--forma-fg)] px-1.5 py-0.5 text-[10px] font-bold text-[var(--forma-bg)]">
+                  <span className="bg-[var(--forma-fg)] px-1.5 py-0.5 text-[11px] font-bold text-[var(--forma-bg)]">
                     {col.index}
                   </span>
                   <span className="text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--forma-fg)]">
@@ -128,7 +128,7 @@ export function KanbanBoard({
 
               <div className="flex flex-col gap-2.5 p-2.5">
                 {colCards.length === 0 ? (
-                  <div className="forma-mono border border-dashed border-[var(--forma-border-subtle)] py-6 text-center text-[10px] uppercase text-[var(--forma-muted)]">
+                  <div className="forma-mono border border-dashed border-[var(--forma-border-subtle)] py-6 text-center text-[11px] uppercase text-[var(--forma-muted)]">
                     EMPTY LANE
                   </div>
                 ) : (
@@ -137,7 +137,7 @@ export function KanbanBoard({
                       key={card.id}
                       className="forma-frame flex flex-col gap-2 bg-[var(--forma-surface)] p-3"
                     >
-                      <div className="forma-mono flex items-center justify-between text-[10px]">
+                      <div className="forma-mono flex items-center justify-between text-[11px]">
                         <span className="font-bold text-[var(--forma-accent)]">
                           {card.code}
                         </span>
@@ -154,7 +154,7 @@ export function KanbanBoard({
                           disabled={colIdx === 0}
                           aria-label={`Move ${card.code} left`}
                           onClick={() => moveCard(card.id, -1)}
-                          className="forma-interactive forma-mono px-2 py-0.5 text-[10px] font-bold bg-[var(--forma-surface-alt)] disabled:opacity-30"
+                          className="forma-interactive forma-mono px-2 py-0.5 text-[11px] font-bold bg-[var(--forma-surface-alt)] disabled:opacity-30"
                         >
                           ←
                         </button>
@@ -163,7 +163,7 @@ export function KanbanBoard({
                           disabled={colIdx === columns.length - 1}
                           aria-label={`Move ${card.code} right`}
                           onClick={() => moveCard(card.id, 1)}
-                          className="forma-interactive forma-mono px-2 py-0.5 text-[10px] font-bold bg-[var(--forma-surface-alt)] disabled:opacity-30"
+                          className="forma-interactive forma-mono px-2 py-0.5 text-[11px] font-bold bg-[var(--forma-surface-alt)] disabled:opacity-30"
                         >
                           →
                         </button>

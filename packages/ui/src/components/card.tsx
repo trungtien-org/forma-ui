@@ -27,7 +27,7 @@ export const Card = React.forwardRef<HTMLDivElement, CardProps>(
       {...props}
     >
       {index ? (
-        <span className="forma-mono absolute top-0 right-0 px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.12em] bg-[var(--forma-fg)] text-[var(--forma-bg)]">
+        <span className="forma-mono absolute top-0 right-0 px-2 py-0.5 text-[11px] font-bold uppercase tracking-[0.12em] bg-[var(--forma-fg)] text-[var(--forma-bg)]">
           {index}
         </span>
       ) : null}

@@ -76,7 +76,7 @@ export function NotificationCenter({
       <div className="forma-mono flex flex-wrap items-center justify-between gap-2 border-b border-[var(--forma-border)] bg-[var(--forma-surface-alt)] px-4 py-2.5">
         <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.1em]">
           <span>NOTIFICATIONS</span>
-          <span className="forma-tabular bg-[var(--forma-accent)] px-1.5 py-0.5 text-[10px] text-[var(--forma-accent-fg)]">
+          <span className="forma-tabular bg-[var(--forma-accent)] px-1.5 py-0.5 text-[11px] text-[var(--forma-accent-fg)]">
             {unreadCount} UNREAD
           </span>
         </div>
@@ -85,7 +85,7 @@ export function NotificationCenter({
             type="button"
             onClick={() => setOnlyUnread((v) => !v)}
             className={cn(
-              "cursor-pointer border border-[var(--forma-border)] px-2 py-0.5 text-[10px] font-bold uppercase",
+              "cursor-pointer border border-[var(--forma-border)] px-2 py-0.5 text-[11px] font-bold uppercase",
               onlyUnread
                 ? "bg-[var(--forma-fg)] text-[var(--forma-bg)]"
                 : "bg-[var(--forma-surface)] text-[var(--forma-fg)]",
@@ -96,7 +96,7 @@ export function NotificationCenter({
           <button
             type="button"
             onClick={markAllRead}
-            className="cursor-pointer border border-[var(--forma-border)] bg-[var(--forma-surface)] px-2 py-0.5 text-[10px] font-bold uppercase text-[var(--forma-fg)] hover:bg-[var(--forma-fg)] hover:text-[var(--forma-bg)]"
+            className="cursor-pointer border border-[var(--forma-border)] bg-[var(--forma-surface)] px-2 py-0.5 text-[11px] font-bold uppercase text-[var(--forma-fg)] hover:bg-[var(--forma-fg)] hover:text-[var(--forma-bg)]"
           >
             MARK ALL ✓
           </button>
@@ -133,12 +133,12 @@ export function NotificationCenter({
                 <p className="text-xs text-[var(--forma-muted)]">{item.detail}</p>
               </div>
               <div className="forma-mono flex flex-col items-end gap-1 shrink-0">
-                <span className="text-[10px] text-[var(--forma-muted)]">{item.time}</span>
+                <span className="text-[11px] text-[var(--forma-muted)]">{item.time}</span>
                 {!item.read ? (
                   <button
                     type="button"
                     onClick={() => markRead(item.id)}
-                    className="cursor-pointer text-[10px] font-bold text-[var(--forma-accent)] hover:underline"
+                    className="cursor-pointer text-[11px] font-bold text-[var(--forma-accent)] hover:underline"
                   >
                     ACK
                   </button>

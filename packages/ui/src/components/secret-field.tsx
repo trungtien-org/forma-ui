@@ -61,7 +61,7 @@ export function SecretField({
             if (value === undefined) setInternal(e.target.value);
             onChange?.(e);
           }}
-          className="forma-mono min-w-0 flex-1 bg-transparent px-3 text-xs font-medium text-[var(--forma-fg)] outline-none"
+          className="forma-mono min-w-0 flex-1 bg-transparent px-3 text-xs font-medium text-[var(--forma-fg)] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--forma-focus-ring)]"
           {...props}
         />
         <button
@@ -71,7 +71,7 @@ export function SecretField({
             setRevealed((r) => !r);
           }}
           aria-label={revealed ? "Hide secret" : "Reveal secret"}
-          className="forma-mono cursor-pointer border-l border-[var(--forma-border)] bg-[var(--forma-surface-alt)] px-2.5 text-[10px] font-bold uppercase tracking-[0.08em] text-[var(--forma-fg)] hover:bg-[var(--forma-fg)] hover:text-[var(--forma-bg)]"
+          className="forma-mono cursor-pointer border-l border-[var(--forma-border)] bg-[var(--forma-surface-alt)] px-2.5 text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--forma-fg)] hover:bg-[var(--forma-fg)] hover:text-[var(--forma-bg)]"
         >
           {revealed ? "HIDE" : "SHOW"}
         </button>
@@ -79,7 +79,7 @@ export function SecretField({
           <button
             type="button"
             onClick={handleCopy}
-            className="forma-mono cursor-pointer border-l border-[var(--forma-border)] bg-[var(--forma-fg)] px-2.5 text-[10px] font-bold uppercase tracking-[0.08em] text-[var(--forma-bg)] hover:bg-[var(--forma-accent)] hover:text-[var(--forma-accent-fg)]"
+            className="forma-mono cursor-pointer border-l border-[var(--forma-border)] bg-[var(--forma-fg)] px-2.5 text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--forma-bg)] hover:bg-[var(--forma-accent)] hover:text-[var(--forma-accent-fg)]"
           >
             {copied ? "COPIED ✓" : "COPY"}
           </button>

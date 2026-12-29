@@ -1,7 +1,7 @@
 {
   "name": "forma-ui-monorepo",
   "private": true,
-  "version": "2.0.0",
+  "version": "2.2.0",
   "description": "Forma UI — Swiss Graphic, Bauhaus, Neo-Brutal, High-Density TUI & Kinetic Poster component library for React 19 & Tailwind CSS v4",
   "engines": {
     "node": ">=22"
@@ -14,7 +14,7 @@
     "dev": "npm run dev --workspace=apps/web",
     "typecheck": "npm run typecheck --workspace=packages/ui && npm run typecheck --workspace=packages/cli && npm run typecheck --workspace=apps/web",
     "test": "npm run test --workspace=packages/ui && npm run test --workspace=packages/cli && npm run verify:coverage",
-    "build": "npm run build --workspace=packages/ui && npm run build --workspace=packages/cli && npm run build:registry && npm run build --workspace=apps/web",
+    "build": "npm run build --workspace=packages/ui && npm run build:registry && npm run build --workspace=packages/cli && npm run build --workspace=apps/web",
     "build:registry": "node scripts/build-registry.mjs && node scripts/verify-showcase-coverage.mjs",
     "verify:coverage": "node scripts/verify-showcase-coverage.mjs"
   },

@@ -6,6 +6,7 @@ import {
   FormaProvider,
   GlobeLangIcon,
   Kbd,
+  Kinetic404,
   SwissCrossIcon,
   ThemeSpecimenBar,
   TuiStatusBar,
@@ -13,8 +14,15 @@ import {
   type FormaMode,
   type FormaTheme,
   type TuiCommandItem,
-} from "forma-ui";
-import { COPY, type Locale, type NavSection } from "./i18n";
+} from "@trungtien-org/forma-ui";
+import { APP_VERSION, COPY, type Locale, type NavSection } from "./i18n";
+import {
+  buildHref,
+  parseRoute,
+  type AppRoute,
+  type RouteQueryState,
+} from "./router";
+import { ALL_SHOWCASE_ITEMS } from "./data/showcase-catalog";
 import { OverviewSection } from "./sections/OverviewSection";
 import { ComponentsSection } from "./sections/ComponentsSection";
 import { BlocksSection } from "./sections/BlocksSection";
@@ -22,20 +30,27 @@ import { StudiosSection } from "./sections/StudiosSection";
 import { TemplatesSection } from "./sections/TemplatesSection";
 import { IconsSection } from "./sections/IconsSection";
 import { SkillsMcpSection } from "./sections/SkillsMcpSection";
+import { ReleasesSection } from "./sections/ReleasesSection";
+import { ComponentDetailPage } from "./sections/ComponentDetailPage";
 
-function readInitialParams(): {
+const GITHUB_REPO_URL = "https://github.com/trungtien-org/forma-ui";
+const REGISTRY_JSON_URL = "https://trungtien-org.github.io/forma-ui/r/registry.json";
+const LLMS_TXT_URL = "https://trungtien-org.github.io/forma-ui/llms.txt";
+
+function readInitialBootstrap(): {
   theme: FormaTheme;
   mode: FormaMode;
   locale: Locale;
-  section: NavSection;
+  route: AppRoute;
   grid: boolean;
+  templateTab?: "agency" | "ops" | "tui" | "portfolio";
 } {
   if (typeof window === "undefined") {
     return {
       theme: "swiss",
       mode: "light",
       locale: "en",
-      section: "overview",
+      route: { page: "overview" },
       grid: false,
     };
   }
@@ -43,8 +58,8 @@ function readInitialParams(): {
   const rawTheme = params.get("theme");
   const rawMode = params.get("mode");
   const rawLang = params.get("lang");
-  const rawSection = params.get("section");
   const rawGrid = params.get("grid");
+  const rawTemplate = params.get("template");
 
   const theme: FormaTheme =
     rawTheme && FORMA_THEMES.includes(rawTheme as FormaTheme)
@@ -59,39 +74,57 @@ function readInitialParams(): {
           ? "dark"
           : "light";
   const locale: Locale = rawLang === "vi" ? "vi" : "en";
-  const validSections: NavSection[] = [
-    "overview",
-    "components",
-    "blocks",
-    "studios",
-    "templates",
-    "icons",
-    "skills",
-  ];
-  const section: NavSection =
-    rawSection && validSections.includes(rawSection as NavSection)
-      ? (rawSection as NavSection)
-      : "overview";
+  const route = parseRoute(window.location.pathname, window.location.search);
+  const templateTab =
+    rawTemplate === "agency" ||
+    rawTemplate === "ops" ||
+    rawTemplate === "tui" ||
+    rawTemplate === "portfolio"
+      ? rawTemplate
+      : undefined;
 
   return {
     theme,
     mode,
     locale,
-    section,
+    route,
     grid: rawGrid === "true",
+    templateTab,
   };
+}
+
+function getPageTitle(route: AppRoute, locale: Locale): string {
+  const brand = `Forma UI v${APP_VERSION}`;
+  if (route.page === "doc") {
+    const item = ALL_SHOWCASE_ITEMS.find((i) => i.slug === route.slug);
+    if (item) return `${item.title} — ${brand}`;
+    return `404 — ${brand}`;
+  }
+  if (route.page === "not-found") {
+    return locale === "vi" ? `404 Không tìm thấy — ${brand}` : `404 Not Found — ${brand}`;
+  }
+  const navLabel = COPY[locale].nav[route.page];
+  if (route.page === "overview") {
+    return locale === "vi"
+      ? `${brand} — Hệ thống Thiết kế Đồ họa Swiss, Bauhaus, Brutal, TUI & Poster`
+      : `${brand} — Swiss Graphic, Bauhaus, Brutal, TUI & Kinetic Poster System`;
+  }
+  return `${navLabel} — ${brand}`;
 }
 
 function FormaShell({
   initialLocale,
-  initialSection,
+  initialRoute,
+  initialTemplateTab,
 }: {
   initialLocale: Locale;
-  initialSection: NavSection;
+  initialRoute: AppRoute;
+  initialTemplateTab?: "agency" | "ops" | "tui" | "portfolio";
 }) {
   const [locale, setLocale] = React.useState<Locale>(initialLocale);
-  const [section, setSection] = React.useState<NavSection>(initialSection);
+  const [route, setRoute] = React.useState<AppRoute>(initialRoute);
   const [paletteOpen, setPaletteOpen] = React.useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
 
   const {
     theme,
@@ -103,17 +136,100 @@ function FormaShell({
     toggleSound,
   } = useForma();
 
+  const queryState: RouteQueryState = React.useMemo(
+    () => ({ theme, mode, locale, grid: gridOverlay }),
+    [theme, mode, locale, gridOverlay],
+  );
+
+  // Sync <html lang>, document.title, and meta description whenever route or locale changes
+  React.useEffect(() => {
+    if (typeof document === "undefined") return;
+    document.documentElement.lang = locale;
+    document.title = getPageTitle(route, locale);
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) {
+      metaDesc.setAttribute(
+        "content",
+        locale === "vi"
+          ? "Forma UI v2.2: Hệ thống thiết kế React 19 + Tailwind CSS v4 với 5 trường phái đồ họa (Swiss, Bauhaus, Brutal, TUI, Poster), 105 mục chuẩn shadcn, bảng lật Split-Flap và đồng hồ SBB."
+          : "Forma UI v2.2: Open-source React 19 + Tailwind CSS v4 design system spanning 5 graphic movements (Swiss, Bauhaus, Brutal, TUI, Kinetic Poster) with 105 shadcn-ready items.",
+      );
+    }
+  }, [locale, route]);
+
+  // Sync URL query params (theme, mode, lang, grid) via replaceState without breaking 404 pathname
+  const mountedRef = React.useRef(false);
+  React.useEffect(() => {
+    if (typeof window === "undefined") return;
+    if (!mountedRef.current) {
+      mountedRef.current = true;
+      return;
+    }
+    if (route.page === "not-found") return;
+    const nextHref = buildHref(route, queryState);
+    if (window.location.pathname + window.location.search !== nextHref) {
+      window.history.replaceState(null, "", nextHref);
+    }
+  }, [route, queryState]);
+
+  // Listen to browser back / forward navigation
+  React.useEffect(() => {
+    const onPopState = () => {
+      setRoute(parseRoute(window.location.pathname, window.location.search));
+      setMobileMenuOpen(false);
+    };
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, []);
+
+  const navigate = React.useCallback(
+    (nextRoute: AppRoute) => {
+      setRoute(nextRoute);
+      setMobileMenuOpen(false);
+      if (typeof window !== "undefined") {
+        const href = buildHref(nextRoute, queryState);
+        window.history.pushState(null, "", href);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    },
+    [queryState],
+  );
+
+  const navigateSection = React.useCallback(
+    (section: NavSection) => navigate({ page: section }),
+    [navigate],
+  );
+
+  const navigateDoc = React.useCallback(
+    (slug: string) => navigate({ page: "doc", slug }),
+    [navigate],
+  );
+
+  const getSectionHref = React.useCallback(
+    (section: NavSection) => buildHref({ page: section }, queryState),
+    [queryState],
+  );
+
+  const getDocHref = React.useCallback(
+    (slug: string) => buildHref({ page: "doc", slug }, queryState),
+    [queryState],
+  );
+
   const t = COPY[locale];
 
-  const navItems: Array<{ id: NavSection; label: string }> = [
-    { id: "overview", label: t.nav.overview },
-    { id: "components", label: t.nav.components },
-    { id: "blocks", label: t.nav.blocks },
-    { id: "studios", label: t.nav.studios },
-    { id: "templates", label: t.nav.templates },
-    { id: "icons", label: t.nav.icons },
-    { id: "skills", label: t.nav.skills },
-  ];
+  const navItems: Array<{ id: NavSection; label: string }> = React.useMemo(
+    () => [
+      { id: "overview", label: t.nav.overview },
+      { id: "components", label: t.nav.components },
+      { id: "blocks", label: t.nav.blocks },
+      { id: "studios", label: t.nav.studios },
+      { id: "templates", label: t.nav.templates },
+      { id: "icons", label: t.nav.icons },
+      { id: "skills", label: t.nav.skills },
+      { id: "releases", label: t.nav.releases },
+    ],
+    [t],
+  );
 
   const commands: TuiCommandItem[] = React.useMemo(
     () => [
@@ -155,25 +271,52 @@ function FormaShell({
         id: `nav-${nav.id}`,
         label: `Jump to ${nav.label}`,
         group: "NAV",
-        onSelect: () => {
-          setSection(nav.id);
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        },
+        onSelect: () => navigateSection(nav.id),
+      })),
+      ...ALL_SHOWCASE_ITEMS.slice(0, 20).map((item) => ({
+        id: `doc-${item.slug}`,
+        label: `Docs: ${item.title} (${item.slug})`,
+        group: "DOCS",
+        onSelect: () => navigateDoc(item.slug),
       })),
     ],
-    [mode, gridOverlay, locale, setTheme, toggleMode, toggleGridOverlay, toggleSound, navItems],
+    [
+      mode,
+      gridOverlay,
+      locale,
+      setTheme,
+      toggleMode,
+      toggleGridOverlay,
+      toggleSound,
+      navItems,
+      navigateSection,
+      navigateDoc,
+    ],
   );
+
+  const activeNavSection: NavSection | null =
+    route.page === "doc" || route.page === "not-found" ? null : route.page;
+
+  const contextLabel =
+    route.page === "doc"
+      ? `docs/${route.slug}`
+      : route.page === "not-found"
+        ? `404:${route.pathname}`
+        : route.page;
 
   return (
     <div className="forma-app-shell min-h-screen flex flex-col">
-      {/* Top Architectural Bar */}
+      {/* Top Architectural Bar — Compact 56px single-row on mobile (< lg), full architectural bar on desktop */}
       <header className="forma-topbar sticky top-0 z-40 border-b-[var(--forma-border-width)] border-[var(--forma-border)] bg-[var(--forma-surface)]">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 py-3 flex flex-col gap-3">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <button
-              type="button"
-              onClick={() => setSection("overview")}
-              className="inline-flex items-center gap-2.5 cursor-pointer text-left"
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 py-2.5 lg:py-3 flex flex-col gap-3">
+          <div className="flex items-center justify-between gap-3">
+            <a
+              href={getSectionHref("overview")}
+              onClick={(e) => {
+                e.preventDefault();
+                navigateSection("overview");
+              }}
+              className="inline-flex items-center gap-2.5 text-left shrink-0"
             >
               <span className="flex h-8 w-8 items-center justify-center bg-[var(--forma-accent)] text-[var(--forma-accent-fg)] border border-[var(--forma-border)]">
                 <SwissCrossIcon size={18} />
@@ -182,37 +325,38 @@ function FormaShell({
                 <span className="forma-display text-base font-bold leading-none tracking-[-0.02em] text-[var(--forma-fg)]">
                   FORMA-UI
                 </span>
-                <span className="forma-mono text-[9px] font-semibold uppercase tracking-[0.12em] text-[var(--forma-muted)] hidden sm:inline">
+                <span className="forma-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-[var(--forma-muted)] hidden xl:inline">
                   {t.brandSub}
                 </span>
               </span>
-            </button>
+            </a>
 
+            {/* Desktop Primary Navigation */}
             <nav
               aria-label="Primary navigation"
-              className="flex flex-wrap items-center gap-1"
+              className="hidden lg:flex flex-wrap items-center gap-1"
             >
               {navItems.map((item) => (
-                <button
+                <a
                   key={item.id}
-                  type="button"
-                  onClick={() => {
-                    setSection(item.id);
-                    window.scrollTo({ top: 0, behavior: "smooth" });
+                  href={getSectionHref(item.id)}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigateSection(item.id);
                   }}
-                  aria-current={section === item.id ? "page" : undefined}
+                  aria-current={activeNavSection === item.id ? "page" : undefined}
                   className={
-                    section === item.id
-                      ? "forma-mono cursor-pointer bg-[var(--forma-fg)] text-[var(--forma-bg)] px-2.5 py-1.5 text-xs font-bold uppercase tracking-[0.06em]"
-                      : "forma-mono cursor-pointer px-2.5 py-1.5 text-xs font-semibold uppercase tracking-[0.06em] text-[var(--forma-muted)] hover:text-[var(--forma-fg)] hover:bg-[var(--forma-surface-alt)]"
+                    activeNavSection === item.id
+                      ? "forma-mono whitespace-nowrap bg-[var(--forma-fg)] text-[var(--forma-bg)] px-2 py-1.5 text-xs font-bold uppercase tracking-[0.05em]"
+                      : "forma-mono whitespace-nowrap px-2 py-1.5 text-xs font-semibold uppercase tracking-[0.05em] text-[var(--forma-muted)] hover:text-[var(--forma-fg)] hover:bg-[var(--forma-surface-alt)]"
                   }
                 >
                   {item.label}
-                </button>
+                </a>
               ))}
             </nav>
 
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 shrink-0">
               <button
                 type="button"
                 onClick={() => setLocale((l) => (l === "en" ? "vi" : "en"))}
@@ -220,7 +364,7 @@ function FormaShell({
                 className="forma-interactive forma-mono inline-flex items-center gap-1.5 bg-[var(--forma-surface-alt)] px-2.5 py-1.5 text-xs font-bold uppercase text-[var(--forma-fg)]"
               >
                 <GlobeLangIcon size={14} />
-                <span>{locale === "en" ? "EN → VI" : "VI → EN"}</span>
+                <span>{locale === "en" ? "EN→VI" : "VI→EN"}</span>
               </button>
 
               <button
@@ -232,50 +376,178 @@ function FormaShell({
                 <span>CMD</span>
                 <Kbd>⌘K</Kbd>
               </button>
+
+              {/* Mobile Menu & Theme Drawer Trigger (< lg) */}
+              <button
+                type="button"
+                aria-expanded={mobileMenuOpen}
+                aria-controls="forma-mobile-drawer"
+                onClick={() => setMobileMenuOpen((v) => !v)}
+                className="forma-interactive forma-mono inline-flex lg:hidden items-center gap-1.5 bg-[var(--forma-fg)] px-2.5 py-1.5 text-xs font-bold uppercase text-[var(--forma-bg)]"
+              >
+                <span>{mobileMenuOpen ? "×" : "≡"}</span>
+                <span>{mobileMenuOpen ? (locale === "vi" ? "ĐÓNG" : "CLOSE") : "MENU"}</span>
+              </button>
             </div>
           </div>
 
-          <ThemeSpecimenBar locale={locale} />
+          {/* Desktop Theme Specimen Bar */}
+          <div className="hidden lg:block">
+            <ThemeSpecimenBar locale={locale} />
+          </div>
+
+          {/* Mobile Collapsible Navigation & Theme Panel */}
+          {mobileMenuOpen ? (
+            <div
+              id="forma-mobile-drawer"
+              className="lg:hidden flex flex-col gap-3 border-t border-[var(--forma-border)] pt-3 max-h-[75vh] overflow-y-auto"
+            >
+              <nav aria-label="Mobile navigation" className="grid grid-cols-2 gap-1.5">
+                {navItems.map((item) => (
+                  <a
+                    key={item.id}
+                    href={getSectionHref(item.id)}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigateSection(item.id);
+                    }}
+                    aria-current={activeNavSection === item.id ? "page" : undefined}
+                    className={
+                      activeNavSection === item.id
+                        ? "forma-mono border border-[var(--forma-border)] bg-[var(--forma-fg)] text-[var(--forma-bg)] px-2.5 py-2 text-xs font-bold uppercase"
+                        : "forma-mono border border-[var(--forma-border-subtle)] bg-[var(--forma-surface-alt)] text-[var(--forma-fg)] px-2.5 py-2 text-xs font-semibold uppercase"
+                    }
+                  >
+                    {item.label}
+                  </a>
+                ))}
+              </nav>
+              <ThemeSpecimenBar locale={locale} compact />
+            </div>
+          ) : null}
         </div>
       </header>
 
       {/* Main Content */}
       <main className="mx-auto w-full max-w-[1440px] flex-1 px-4 sm:px-6 py-8 sm:py-10">
-        {section === "overview" ? (
+        {route.page === "overview" ? (
           <OverviewSection
             locale={locale}
-            onNavigate={(next) => {
-              setSection(next);
-              window.scrollTo({ top: 0, behavior: "smooth" });
-            }}
+            onNavigate={navigateSection}
             onOpenPalette={() => setPaletteOpen(true)}
           />
-        ) : section === "components" ? (
-          <ComponentsSection locale={locale} />
-        ) : section === "blocks" ? (
-          <BlocksSection locale={locale} />
-        ) : section === "studios" ? (
+        ) : route.page === "components" ? (
+          <ComponentsSection
+            locale={locale}
+            onOpenDoc={navigateDoc}
+            getDocHref={getDocHref}
+          />
+        ) : route.page === "blocks" ? (
+          <BlocksSection
+            locale={locale}
+            onOpenDoc={navigateDoc}
+            getDocHref={getDocHref}
+          />
+        ) : route.page === "doc" ? (
+          <ComponentDetailPage
+            slug={route.slug}
+            locale={locale}
+            onNavigateSection={navigateSection}
+            onNavigateDoc={navigateDoc}
+            getSectionHref={getSectionHref}
+            getDocHref={getDocHref}
+          />
+        ) : route.page === "studios" ? (
           <StudiosSection locale={locale} />
-        ) : section === "templates" ? (
-          <TemplatesSection locale={locale} />
-        ) : section === "icons" ? (
+        ) : route.page === "templates" ? (
+          <TemplatesSection locale={locale} initialTemplate={initialTemplateTab} />
+        ) : route.page === "icons" ? (
           <IconsSection locale={locale} />
-        ) : (
+        ) : route.page === "skills" ? (
           <SkillsMcpSection locale={locale} />
+        ) : route.page === "releases" ? (
+          <ReleasesSection locale={locale} />
+        ) : (
+          <div className="max-w-3xl mx-auto flex flex-col gap-4">
+            <Kinetic404 onGoHome={() => navigateSection("overview")} />
+            <div className="forma-mono text-center text-xs text-[var(--forma-muted)]">
+              <a
+                href={getSectionHref("overview")}
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigateSection("overview");
+                }}
+                className="font-bold text-[var(--forma-accent)] hover:underline"
+              >
+                {locale === "vi"
+                  ? "← Quay lại trang chủ Forma UI"
+                  : "← Return to Forma UI Index"}
+              </a>
+            </div>
+          </div>
         )}
       </main>
 
-      {/* Persistent Architectural Status Footer */}
-      <footer className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 pb-6">
+      {/* Persistent Architectural Footer with Real External & Internal Links */}
+      <footer className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 pb-6 flex flex-col gap-3">
+        <div className="forma-frame bg-[var(--forma-surface)] px-4 py-3 flex flex-wrap items-center justify-between gap-3 forma-mono text-xs">
+          <div className="flex flex-wrap items-center gap-3 text-[var(--forma-muted)]">
+            <span className="font-bold text-[var(--forma-fg)]">
+              @trungtien-org/forma-ui v{APP_VERSION}
+            </span>
+            <span>·</span>
+            <span>MIT License</span>
+          </div>
+          <nav
+            aria-label="Footer links"
+            className="flex flex-wrap items-center gap-4 font-bold uppercase text-[11px]"
+          >
+            <a
+              href={GITHUB_REPO_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="text-[var(--forma-fg)] hover:text-[var(--forma-accent)] hover:underline"
+            >
+              GitHub ↗
+            </a>
+            <a
+              href={REGISTRY_JSON_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="text-[var(--forma-fg)] hover:text-[var(--forma-accent)] hover:underline"
+            >
+              Registry JSON ↗
+            </a>
+            <a
+              href={LLMS_TXT_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="text-[var(--forma-fg)] hover:text-[var(--forma-accent)] hover:underline"
+            >
+              llms.txt ↗
+            </a>
+            <a
+              href={getSectionHref("releases")}
+              onClick={(e) => {
+                e.preventDefault();
+                navigateSection("releases");
+              }}
+              className="text-[var(--forma-fg)] hover:text-[var(--forma-accent)] hover:underline"
+            >
+              {locale === "vi" ? "Phát hành" : "Releases"}
+            </a>
+          </nav>
+        </div>
+
         <TuiStatusBar
           modeLabel={theme.toUpperCase()}
-          context={`forma-ui :: ${mode} :: ${locale.toUpperCase()} :: ${section}`}
+          context={`forma-ui v${APP_VERSION} :: ${mode} :: ${locale.toUpperCase()} :: ${contextLabel}`}
           hints={[
             { keys: "⌘K", label: locale === "vi" ? "Lệnh" : "Palette" },
             { keys: "GRID", label: gridOverlay ? "ON" : "OFF" },
             { keys: "MIT", label: "trungtien-org/forma-ui" },
           ]}
-          rightTelemetry="104/104 LIVE · REACT 19 · TAILWIND V4"
+          rightTelemetry="105/105 LIVE · REACT 19 · TAILWIND V4"
         />
       </footer>
 
@@ -294,7 +566,7 @@ function FormaShell({
 }
 
 export function App() {
-  const init = React.useMemo(() => readInitialParams(), []);
+  const init = React.useMemo(() => readInitialBootstrap(), []);
   return (
     <FormaProvider
       defaultTheme={init.theme}
@@ -302,7 +574,11 @@ export function App() {
       defaultGridOverlay={init.grid}
       defaultDensity="balanced"
     >
-      <FormaShell initialLocale={init.locale} initialSection={init.section} />
+      <FormaShell
+        initialLocale={init.locale}
+        initialRoute={init.route}
+        initialTemplateTab={init.templateTab}
+      />
     </FormaProvider>
   );
 }

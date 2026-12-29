@@ -93,7 +93,7 @@ export function OtpInput({
               refs.current[focusIdx]?.focus();
             }}
             className={cn(
-              "forma-inset forma-mono forma-tabular h-11 w-10 bg-[var(--forma-surface)] text-center text-base font-bold text-[var(--forma-fg)] outline-none focus:border-[var(--forma-accent)] focus:ring-2 focus:ring-[var(--forma-accent)]",
+              "forma-inset forma-mono forma-tabular h-11 w-10 bg-[var(--forma-surface)] text-center text-base font-bold text-[var(--forma-fg)] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--forma-focus-ring)] focus:border-[var(--forma-accent)] focus:ring-2 focus:ring-[var(--forma-accent)]",
               ch && "bg-[var(--forma-surface-alt)]",
             )}
           />

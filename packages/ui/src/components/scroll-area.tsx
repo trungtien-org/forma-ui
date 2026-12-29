@@ -34,7 +34,7 @@ export function ScrollArea({
       </BaseScrollArea.Viewport>
       <BaseScrollArea.Scrollbar
         orientation="vertical"
-        className="flex w-2 touch-none select-none bg-[var(--forma-surface-alt)] border-l border-[var(--forma-border-subtle)] p-[1px]"
+        className="flex w-2 touch-none select-none bg-[var(--forma-surface-alt)] border-l border-[var(--forma-border-subtle)] p-0.5"
       >
         <BaseScrollArea.Thumb className="relative flex-1 bg-[var(--forma-border)]" />
       </BaseScrollArea.Scrollbar>

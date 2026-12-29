@@ -62,7 +62,7 @@ export function DataTickerBar({
             {item.delta ? (
               <span
                 className={cn(
-                  "px-1 py-0.5 text-[10px] font-bold",
+                  "px-1 py-0.5 text-[11px] font-bold",
                   item.tone === "up" && "bg-[var(--forma-success)] text-white",
                   item.tone === "down" && "bg-[var(--forma-danger)] text-white",
                   (!item.tone || item.tone === "neutral") &&

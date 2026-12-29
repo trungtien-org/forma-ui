@@ -94,7 +94,7 @@ export function ExecutionTrace({
                   className={cn("absolute inset-y-0", kindColor(span.kind))}
                 />
               </div>
-              <span className="col-span-2 text-right forma-tabular text-[10px] font-bold text-[var(--forma-muted)]">
+              <span className="col-span-2 text-right forma-tabular text-[11px] font-bold text-[var(--forma-muted)]">
                 {span.durationMs}ms
               </span>
             </button>
@@ -104,7 +104,7 @@ export function ExecutionTrace({
 
       {selected ? (
         <div className="forma-mono border-t border-[var(--forma-border)] bg-[var(--forma-bg)] px-4 py-2.5 text-xs">
-          <div className="mb-1 flex items-center justify-between text-[10px] text-[var(--forma-accent)] font-bold uppercase">
+          <div className="mb-1 flex items-center justify-between text-[11px] text-[var(--forma-accent)] font-bold uppercase">
             <span>SPAN PAYLOAD · {selected.step}</span>
             <span>
               {selected.kind.toUpperCase()} · {selected.tokens} TOKENS

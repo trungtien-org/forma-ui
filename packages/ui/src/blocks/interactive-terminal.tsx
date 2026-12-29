@@ -34,7 +34,7 @@ export function InteractiveTerminal({
     useForma();
   const [input, setInput] = React.useState("");
   const [lines, setLines] = React.useState<TerminalLine[]>([
-    { id: "l1", kind: "accent", text: "FORMA-UI SHELL v2.0 — type 'help' for live commands." },
+    { id: "l1", kind: "accent", text: "FORMA-UI SHELL v2.2 — type 'help' for live commands." },
     { id: "l2", kind: "output", text: "Try: status | theme bauhaus | mode | grid | clear" },
   ]);
 
@@ -116,20 +116,20 @@ export function InteractiveTerminal({
   return (
     <div
       className={cn(
-        "forma-frame flex flex-col bg-[#0a0c0e] text-[#e6edf3] border-[var(--forma-border)]",
+        "forma-frame flex flex-col bg-[var(--forma-term-bg)] text-[var(--forma-term-fg)] border-[var(--forma-border)]",
         className,
       )}
       {...props}
     >
-      <div className="forma-mono flex items-center justify-between border-b border-[#2a323c] bg-[#12161c] px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.12em]">
-        <span className="text-[#f59e0b]">┌─[ {title} ]─┐</span>
+      <div className="forma-mono flex flex-wrap items-center justify-between gap-2 border-b border-[var(--forma-term-border)] bg-[var(--forma-term-header)] px-3 py-2 text-[11px] font-bold uppercase tracking-[0.1em]">
+        <span className="text-[var(--forma-term-accent)]">┌─[ {title} ]─┐</span>
         <div className="flex items-center gap-1.5">
           {(["status", "grid", "mode"] as const).map((quick) => (
             <button
               key={quick}
               type="button"
               onClick={() => runCommand(quick)}
-              className="cursor-pointer border border-[#334155] px-1.5 py-0.5 text-[9px] text-[#cbd5e1] hover:border-[#f59e0b] hover:text-[#f59e0b]"
+              className="cursor-pointer border border-[var(--forma-term-border)] px-2 py-0.5 text-[11px] text-[var(--forma-term-fg)] hover:border-[var(--forma-term-accent)] hover:text-[var(--forma-term-accent)]"
             >
               {quick}
             </button>
@@ -143,10 +143,10 @@ export function InteractiveTerminal({
             key={line.id}
             className={cn(
               "break-words",
-              line.kind === "input" && "text-[#94a3b8]",
-              line.kind === "output" && "text-[#e2e8f0]",
-              line.kind === "accent" && "text-[#10b981] font-semibold",
-              line.kind === "error" && "text-[#ef4444]",
+              line.kind === "input" && "text-[var(--forma-term-muted)]",
+              line.kind === "output" && "text-[var(--forma-term-fg)]",
+              line.kind === "accent" && "text-[var(--forma-term-ok)] font-semibold",
+              line.kind === "error" && "text-[var(--forma-term-err)]",
             )}
           >
             {line.text}
@@ -160,16 +160,16 @@ export function InteractiveTerminal({
           runCommand(input);
           setInput("");
         }}
-        className="forma-mono flex items-center gap-2 border-t border-[#2a323c] bg-[#0f1318] px-3 py-2 text-xs"
+        className="forma-mono flex items-center gap-2 border-t border-[var(--forma-term-border)] bg-[var(--forma-term-input-bg)] px-3 py-2 text-xs"
       >
-        <span className="text-[#f59e0b] font-bold shrink-0">{promptLabel}</span>
+        <span className="text-[var(--forma-term-accent)] font-bold shrink-0">{promptLabel}</span>
         <input
           type="text"
           aria-label="Terminal command input"
           value={input}
           onChange={(e) => setInput(e.target.value)}
           placeholder="Type 'help' or 'theme brutal'…"
-          className="min-w-0 flex-1 bg-transparent text-[#f8fafc] placeholder:text-[#64748b] outline-none"
+          className="min-w-0 flex-1 bg-transparent text-[var(--forma-term-fg)] placeholder:text-[var(--forma-term-muted)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--forma-term-accent)]"
         />
       </form>
     </div>

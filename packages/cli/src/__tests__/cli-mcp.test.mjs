@@ -1,17 +1,20 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { spawn } from "node:child_process";
+import fs from "node:fs";
 import path from "node:path";
+import { execFileSync, spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, "../../../..");
 const CLI_ENTRY = path.resolve(__dirname, "../../dist/index.js");
+const REGISTRY_DIR = path.join(REPO_ROOT, "apps", "web", "public", "r");
+const EXPECTED_BASE_URL = "https://trungtien-org.github.io/forma-ui/r/";
 
-function runMcpRequests(requests) {
+function runMcpRequests(requests, cwd = REPO_ROOT) {
   return new Promise((resolve, reject) => {
     const child = spawn(process.execPath, [CLI_ENTRY, "mcp"], {
-      cwd: REPO_ROOT,
+      cwd,
       stdio: ["pipe", "pipe", "pipe"],
     });
 
@@ -53,7 +56,7 @@ function runMcpRequests(requests) {
   });
 }
 
-test("forma-ui MCP server initializes, lists tools, and executes tools", async () => {
+test("forma-ui MCP server initializes v2.2.0, lists tools, and executes tools in repo", async () => {
   const responses = await runMcpRequests([
     { jsonrpc: "2.0", id: 1, method: "initialize", params: {} },
     { jsonrpc: "2.0", id: 2, method: "tools/list", params: {} },
@@ -81,6 +84,7 @@ test("forma-ui MCP server initializes, lists tools, and executes tools", async (
   ]);
 
   assert.equal(responses[0].result.serverInfo.name, "forma-ui-mcp");
+  assert.equal(responses[0].result.serverInfo.version, "2.2.0");
   assert.ok(responses[1].result.tools.length >= 8);
 
   const themesPayload = JSON.parse(responses[2].result.content[0].text);
@@ -93,4 +97,109 @@ test("forma-ui MCP server initializes, lists tools, and executes tools", async (
 
   const skillsPayload = JSON.parse(responses[4].result.content[0].text);
   assert.ok(skillsPayload.total >= 8);
+});
+
+test("CLI & MCP run 100% standalone outside monorepo (cwd=/tmp)", async () => {
+  const listOut = execFileSync(process.execPath, [CLI_ENTRY, "list"], {
+    cwd: "/tmp",
+    encoding: "utf8",
+  });
+  assert.match(listOut, /Forma UI Registry v2\.2\.0 \(105 items\)/);
+  assert.match(listOut, /template-tui-portfolio/);
+
+  const skillOut = execFileSync(process.execPath, [CLI_ENTRY, "skill", "list"], {
+    cwd: "/tmp",
+    encoding: "utf8",
+  });
+  assert.match(skillOut, /8 total/);
+
+  const responses = await runMcpRequests(
+    [
+      { jsonrpc: "2.0", id: 1, method: "initialize", params: {} },
+      {
+        jsonrpc: "2.0",
+        id: 2,
+        method: "tools/call",
+        params: { name: "list_components", arguments: {} },
+      },
+      {
+        jsonrpc: "2.0",
+        id: 3,
+        method: "tools/call",
+        params: { name: "list_skills", arguments: {} },
+      },
+      {
+        jsonrpc: "2.0",
+        id: 4,
+        method: "tools/call",
+        params: {
+          name: "get_component",
+          arguments: { name: "template-tui-portfolio" },
+        },
+      },
+    ],
+    "/tmp",
+  );
+
+  const compPayload = JSON.parse(responses[1].result.content[0].text);
+  assert.equal(compPayload.count, 105);
+
+  const skillsPayload = JSON.parse(responses[2].result.content[0].text);
+  assert.equal(skillsPayload.total, 8);
+
+  const portfolioItem = JSON.parse(responses[3].result.content[0].text);
+  assert.equal(portfolioItem.name, "template-tui-portfolio");
+  assert.ok(Array.isArray(portfolioItem.files) && portfolioItem.files.length > 0);
+});
+
+test("Registry integrity: 0 relative TS/TSX imports, 100% full-URL registryDependencies, sitemap synced", () => {
+  const index = JSON.parse(
+    fs.readFileSync(path.join(REGISTRY_DIR, "registry.json"), "utf8"),
+  );
+  assert.equal(index.version, "2.2.0");
+  assert.equal(index.items.length, 105);
+
+  const itemNames = new Set(index.items.map((i) => i.name));
+  const relativeImportRe = /(?:from|import)\s+["']\.\.?\//;
+
+  for (const meta of index.items) {
+    const filePath = path.join(REGISTRY_DIR, `${meta.name}.json`);
+    assert.ok(fs.existsSync(filePath), `Missing item JSON: ${meta.name}.json`);
+    const item = JSON.parse(fs.readFileSync(filePath, "utf8"));
+
+    assert.ok(
+      Array.isArray(item.files) && item.files.length > 0,
+      `${meta.name} must contain files`,
+    );
+
+    for (const dep of item.registryDependencies ?? []) {
+      assert.ok(
+        dep.startsWith(EXPECTED_BASE_URL) && dep.endsWith(".json"),
+        `${meta.name} has non-full-URL registryDependency: ${dep}`,
+      );
+      const depSlug = dep.slice(EXPECTED_BASE_URL.length, -".json".length);
+      assert.ok(
+        itemNames.has(depSlug),
+        `${meta.name} depends on unknown registry item: ${depSlug}`,
+      );
+    }
+
+    for (const file of item.files) {
+      if (file.path.endsWith(".ts") || file.path.endsWith(".tsx")) {
+        assert.equal(
+          relativeImportRe.test(file.content),
+          false,
+          `${meta.name} (${file.path}) still contains a relative import`,
+        );
+      }
+    }
+  }
+
+  const sitemap = fs.readFileSync(
+    path.join(REPO_ROOT, "apps", "web", "public", "sitemap.xml"),
+    "utf8",
+  );
+  assert.ok(sitemap.includes("/docs/split-flap-board"));
+  assert.ok(sitemap.includes("/docs/template-tui-portfolio"));
+  assert.ok(sitemap.includes("/releases"));
 });

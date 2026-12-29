@@ -8,13 +8,13 @@
     "@base-ui/react"
   ],
   "registryDependencies": [
-    "forma-provider"
+    "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
   ],
   "files": [
     {
-      "path": "forma-ui/components/tooltip.tsx",
+      "path": "ui/forma/tooltip.tsx",
       "type": "registry:ui",
-      "content": "/**\n * @registry\n * name=\"tooltip\"\n * type=\"ui\"\n * title=\"Tooltip\"\n * description=\"Crisp technical tooltip built on @base-ui/react/tooltip.\"\n * dependencies=\"@base-ui/react\"\n * registryDependencies=\"forma-provider\"\n */\nimport * as React from \"react\";\nimport { Tooltip as BaseTooltip } from \"@base-ui/react/tooltip\";\nimport { cn } from \"../lib/cn\";\n\nexport const TooltipProvider = BaseTooltip.Provider;\n\nexport interface TooltipProps {\n  content: React.ReactNode;\n  children: React.ReactElement;\n  className?: string;\n}\n\nexport function Tooltip({ content, children, className }: TooltipProps) {\n  return (\n    <BaseTooltip.Root>\n      <BaseTooltip.Trigger render={children} />\n      <BaseTooltip.Portal>\n        <BaseTooltip.Positioner sideOffset={6} className=\"z-50\">\n          <BaseTooltip.Popup\n            className={cn(\n              \"forma-mono bg-[var(--forma-fg)] text-[var(--forma-bg)] px-2.5 py-1 text-[11px] font-medium border border-[var(--forma-border)]\",\n              className,\n            )}\n          >\n            {content}\n          </BaseTooltip.Popup>\n        </BaseTooltip.Positioner>\n      </BaseTooltip.Portal>\n    </BaseTooltip.Root>\n  );\n}\n"
+      "content": "/**\n * @registry\n * name=\"tooltip\"\n * type=\"ui\"\n * title=\"Tooltip\"\n * description=\"Crisp technical tooltip built on @base-ui/react/tooltip.\"\n * dependencies=\"@base-ui/react\"\n * registryDependencies=\"forma-provider\"\n */\nimport * as React from \"react\";\nimport { Tooltip as BaseTooltip } from \"@base-ui/react/tooltip\";\nimport { cn } from \"@/lib/forma/cn\";\n\nexport const TooltipProvider = BaseTooltip.Provider;\n\nexport interface TooltipProps {\n  content: React.ReactNode;\n  children: React.ReactElement;\n  className?: string;\n}\n\nexport function Tooltip({ content, children, className }: TooltipProps) {\n  return (\n    <BaseTooltip.Root>\n      <BaseTooltip.Trigger render={children} />\n      <BaseTooltip.Portal>\n        <BaseTooltip.Positioner sideOffset={6} className=\"z-50\">\n          <BaseTooltip.Popup\n            className={cn(\n              \"forma-mono bg-[var(--forma-fg)] text-[var(--forma-bg)] px-2.5 py-1 text-[11px] font-medium border border-[var(--forma-border)]\",\n              className,\n            )}\n          >\n            {content}\n          </BaseTooltip.Popup>\n        </BaseTooltip.Positioner>\n      </BaseTooltip.Portal>\n    </BaseTooltip.Root>\n  );\n}\n"
     }
   ]
 }

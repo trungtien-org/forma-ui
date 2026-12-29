@@ -84,7 +84,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       >
         {children}
         {shortcut ? (
-          <span className="forma-mono ml-1 px-1 py-0.5 text-[10px] leading-none border border-current/40 opacity-80">
+          <span className="forma-mono ml-1 px-1 py-0.5 text-[11px] leading-none border border-current/40 opacity-80">
             {shortcut}
           </span>
         ) : null}

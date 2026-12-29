@@ -88,7 +88,7 @@ export function PricingTable({
                 setBilling(b);
               }}
               className={cn(
-                "forma-mono cursor-pointer px-3 py-1 text-[10px] font-bold uppercase",
+                "forma-mono cursor-pointer px-3 py-1 text-[11px] font-bold uppercase",
                 billing === b
                   ? "bg-[var(--forma-fg)] text-[var(--forma-bg)]"
                   : "bg-[var(--forma-surface)] text-[var(--forma-fg)]",
@@ -113,7 +113,7 @@ export function PricingTable({
               )}
             >
               <div className="flex flex-col gap-3">
-                <div className="forma-mono flex items-center justify-between text-[10px] font-bold">
+                <div className="forma-mono flex items-center justify-between text-[11px] font-bold">
                   <span className="text-[var(--forma-muted)]">TIER {tier.index}</span>
                   {tier.featured ? (
                     <span className="bg-[var(--forma-accent)] px-1.5 py-0.5 text-[var(--forma-accent-fg)]">

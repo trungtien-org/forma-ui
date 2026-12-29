@@ -54,7 +54,7 @@ export const InputGroupControl = React.forwardRef<
   <input
     ref={ref}
     className={cn(
-      "min-w-0 flex-1 bg-transparent px-3 text-sm text-[var(--forma-fg)] placeholder:text-[var(--forma-muted)] outline-none",
+      "min-w-0 flex-1 bg-transparent px-3 text-sm text-[var(--forma-fg)] placeholder:text-[var(--forma-muted)] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--forma-focus-ring)]",
       className,
     )}
     {...props}

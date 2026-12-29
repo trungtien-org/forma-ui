@@ -75,7 +75,7 @@ export function Leaderboard({
                     <div className="forma-mono truncate text-xs font-bold text-[var(--forma-fg)]">
                       {entry.name}
                     </div>
-                    <div className="forma-mono text-[10px] text-[var(--forma-muted)]">
+                    <div className="forma-mono text-[11px] text-[var(--forma-muted)]">
                       {entry.meta}
                     </div>
                   </div>
@@ -84,7 +84,7 @@ export function Leaderboard({
                   {entry.delta ? (
                     <span
                       className={cn(
-                        "text-[10px] font-bold",
+                        "text-[11px] font-bold",
                         isNeg
                           ? "text-[var(--forma-danger)]"
                           : "text-[var(--forma-success)]",
@@ -96,7 +96,7 @@ export function Leaderboard({
                   <span className="text-sm font-bold text-[var(--forma-fg)]">
                     {entry.score}
                   </span>
-                  <span className="text-[10px] text-[var(--forma-muted)]">{unit}</span>
+                  <span className="text-[11px] text-[var(--forma-muted)]">{unit}</span>
                 </div>
               </div>
               <div className="h-1.5 w-full bg-[var(--forma-surface-alt)]">

@@ -49,7 +49,7 @@ export function AuthCard({
       {...props}
     >
       <div className="border-b border-[var(--forma-border)] bg-[var(--forma-surface-alt)] px-5 py-4">
-        <div className="forma-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--forma-accent)]">
+        <div className="forma-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--forma-accent)]">
           GATE · 01 / IDENTITY
         </div>
         <h3 className="forma-display mt-1 text-xl font-bold text-[var(--forma-fg)]">
@@ -81,7 +81,7 @@ export function AuthCard({
 
       <form onSubmit={submit} className="flex flex-col gap-4 p-5">
         <label className="flex flex-col gap-1.5">
-          <span className="forma-mono text-[10px] font-bold uppercase tracking-[0.1em] text-[var(--forma-muted)]">
+          <span className="forma-mono text-[11px] font-bold uppercase tracking-[0.1em] text-[var(--forma-muted)]">
             WORK EMAIL
           </span>
           <input
@@ -89,24 +89,24 @@ export function AuthCard({
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="forma-inset forma-mono h-10 bg-[var(--forma-surface)] px-3 text-xs text-[var(--forma-fg)] outline-none"
+            className="forma-inset forma-mono h-10 bg-[var(--forma-surface)] px-3 text-xs text-[var(--forma-fg)] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--forma-focus-ring)]"
           />
         </label>
 
         {authMode === "password" ? (
           <label className="flex flex-col gap-1.5">
-            <span className="forma-mono text-[10px] font-bold uppercase tracking-[0.1em] text-[var(--forma-muted)]">
+            <span className="forma-mono text-[11px] font-bold uppercase tracking-[0.1em] text-[var(--forma-muted)]">
               PASSKEY / PASSWORD
             </span>
             <input
               type="password"
               defaultValue="swiss-grid-1958"
-              className="forma-inset forma-mono h-10 bg-[var(--forma-surface)] px-3 text-xs text-[var(--forma-fg)] outline-none"
+              className="forma-inset forma-mono h-10 bg-[var(--forma-surface)] px-3 text-xs text-[var(--forma-fg)] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--forma-focus-ring)]"
             />
           </label>
         ) : (
           <div className="flex flex-col gap-1.5">
-            <span className="forma-mono text-[10px] font-bold uppercase tracking-[0.1em] text-[var(--forma-muted)]">
+            <span className="forma-mono text-[11px] font-bold uppercase tracking-[0.1em] text-[var(--forma-muted)]">
               ONE-TIME CODE
             </span>
             <OtpInput value={otp} onChange={setOtp} />
@@ -121,7 +121,7 @@ export function AuthCard({
         </button>
 
         {status ? (
-          <div className="forma-mono border border-[var(--forma-success)] bg-[var(--forma-surface-alt)] px-3 py-2 text-[10px] font-bold text-[var(--forma-success)]">
+          <div className="forma-mono border border-[var(--forma-success)] bg-[var(--forma-surface-alt)] px-3 py-2 text-[11px] font-bold text-[var(--forma-success)]">
             ✓ {status}
           </div>
         ) : null}

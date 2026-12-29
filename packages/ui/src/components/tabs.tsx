@@ -64,5 +64,5 @@ export function TabsContent({
   className,
   ...props
 }: React.ComponentPropsWithoutRef<typeof BaseTabs.Panel>) {
-  return <BaseTabs.Panel className={cn("outline-none", className)} {...props} />;
+  return <BaseTabs.Panel className={cn("outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--forma-focus-ring)]", className)} {...props} />;
 }

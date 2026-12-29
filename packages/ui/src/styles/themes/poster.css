@@ -1,6 +1,6 @@
 /* Movement 05 — KINETIC EXHIBITION POSTER (Kunsthalle Basel · Contemporary Editorial)
  * Dramatic museum exhibition tension: Vermilion #FF4D00 & Cobalt Blue #0038FF bands,
- * oversized UPPERCASE ultra-tight Display typography (tracking -0.045em),
+ * oversized UPPERCASE Display typography (with Vietnamese diacritic-safe tracking override),
  * 2px bold frames, exhibition circular/tilted sticker badges & kinetic skew/slide hover.
  */
 
@@ -9,7 +9,7 @@
   --forma-radius: 0px;
   --forma-border-width: 2px;
   --forma-shadow: none;
-  --forma-shadow-hover: inset 0 -5px 0 0 #ff4d00;
+  --forma-shadow-hover: inset 0 -4px 0 0 #ff4d00;
   --forma-shadow-active: none;
   --forma-press-x: 0px;
   --forma-press-y: 1px;
@@ -18,7 +18,7 @@
   --forma-surface: #ffffff;
   --forma-surface-alt: #ececf8;
   --forma-fg: #07070b;
-  --forma-muted: #454558;
+  --forma-muted: #424256;
   --forma-border: #07070b;
   --forma-border-subtle: rgba(0, 56, 255, 0.24);
   --forma-border-strong: #0038ff;
@@ -29,11 +29,24 @@
   --forma-secondary-fg: #ffffff;
   --forma-tertiary: #07070b;
   --forma-tertiary-fg: #f8f7f2;
+  --forma-focus-ring: #0038ff;
 
   --forma-success: #0f766e;
   --forma-warning: #d97706;
   --forma-danger: #ff2a00;
   --forma-info: #0038ff;
+
+  /* Kunsthalle Cobalt & Vermilion Split-Flap chassis */
+  --forma-flap-chassis-bg: #0028c7;
+  --forma-flap-chassis-border: #07070b;
+  --forma-flap-cell-bg: #070b1f;
+  --forma-flap-cell-top: #0e1638;
+  --forma-flap-cell-bottom: #050817;
+  --forma-flap-cell-border: #3d63ff;
+  --forma-flap-fg: #ffffff;
+  --forma-flap-muted: #dbe4ff;
+  --forma-flap-accent: #ff4d00;
+  --forma-flap-rivet: #ff4d00;
 
   --forma-grid-line: rgba(0, 56, 255, 0.22);
   --forma-grid-baseline: rgba(255, 77, 0, 0.08);
@@ -47,8 +60,8 @@
   --forma-canvas-pattern-size: auto;
 
   --forma-display-transform: uppercase;
-  --forma-display-tracking: -0.045em;
-  --forma-display-leading: 1.02;
+  --forma-display-tracking: -0.035em;
+  --forma-display-leading: 1.04;
   --forma-display-weight: 800;
 }
 
@@ -56,7 +69,7 @@
   --forma-radius: 0px;
   --forma-border-width: 2px;
   --forma-shadow: none;
-  --forma-shadow-hover: inset 0 -5px 0 0 #ff4d00;
+  --forma-shadow-hover: inset 0 -4px 0 0 #ff4d00;
   --forma-shadow-active: none;
   --forma-press-x: 0px;
   --forma-press-y: 1px;
@@ -65,7 +78,7 @@
   --forma-surface: #0b1026;
   --forma-surface-alt: #121a3d;
   --forma-fg: #ffffff;
-  --forma-muted: #a6b2d8;
+  --forma-muted: #b4c0e2;
   --forma-border: #3d63ff;
   --forma-border-subtle: rgba(61, 99, 255, 0.35);
   --forma-border-strong: #ff4d00;
@@ -76,11 +89,23 @@
   --forma-secondary-fg: #ffffff;
   --forma-tertiary: #ffffff;
   --forma-tertiary-fg: #050714;
+  --forma-focus-ring: #ff6a2b;
 
   --forma-success: #2dd4bf;
   --forma-warning: #fbbf24;
   --forma-danger: #ff4d00;
   --forma-info: #60a5fa;
+
+  --forma-flap-chassis-bg: #0c1438;
+  --forma-flap-chassis-border: #ff4d00;
+  --forma-flap-cell-bg: #06091a;
+  --forma-flap-cell-top: #0d1433;
+  --forma-flap-cell-bottom: #040612;
+  --forma-flap-cell-border: #3d63ff;
+  --forma-flap-fg: #ffffff;
+  --forma-flap-muted: #b4c0e2;
+  --forma-flap-accent: #ff4d00;
+  --forma-flap-rivet: #ff4d00;
 
   --forma-grid-line: rgba(255, 77, 0, 0.24);
   --forma-grid-baseline: rgba(0, 56, 255, 0.12);
@@ -94,9 +119,50 @@
   --forma-canvas-pattern-size: auto;
 
   --forma-display-transform: uppercase;
-  --forma-display-tracking: -0.045em;
-  --forma-display-leading: 1.02;
+  --forma-display-tracking: -0.035em;
+  --forma-display-leading: 1.04;
   --forma-display-weight: 800;
+}
+
+/* Vietnamese diacritic clearance for Poster uppercase headlines */
+html[lang="vi"][data-forma-theme="poster"],
+[lang="vi"] [data-forma-theme="poster"],
+[data-forma-theme="poster"]:lang(vi) {
+  --forma-display-tracking: -0.015em;
+  --forma-display-leading: 1.1;
+}
+
+/* Exhibition Poster Full-Bleed Band Hero Structure */
+[data-forma-theme="poster"] .forma-hero-stage {
+  border: 2px solid var(--forma-border);
+  border-top: 8px solid #ff4d00;
+  background-color: var(--forma-surface);
+  padding: 28px;
+}
+
+@media (min-width: 1024px) {
+  [data-forma-theme="poster"] .forma-hero-copy {
+    grid-column: span 12 / span 12;
+    border-bottom: 2px solid #0038ff;
+    padding-bottom: 24px;
+  }
+
+  [data-forma-theme="poster"] .forma-hero-visual {
+    grid-column: span 12 / span 12;
+  }
+}
+
+[data-forma-theme="poster"] .forma-section-head {
+  background-color: #0038ff;
+  color: #ffffff;
+  border: 2px solid var(--forma-border);
+  border-left: 8px solid #ff4d00;
+  padding: 16px 20px;
+}
+
+[data-forma-theme="poster"] .forma-section-head h2,
+[data-forma-theme="poster"] .forma-section-head p {
+  color: #ffffff;
 }
 
 /* Monumental Exhibition Poster ribbon & high-contrast Cobalt/Vermilion header blocks */
@@ -120,7 +186,7 @@
 }
 
 [data-forma-theme="poster"] .forma-showcase-header p {
-  opacity: 0.88;
+  opacity: 0.9;
 }
 
 [data-forma-theme="poster"] .forma-topbar {
@@ -139,13 +205,12 @@
 /* Museum exhibition sticker pill badges with kinetic slant */
 [data-forma-theme="poster"] .forma-badge {
   border-radius: 9999px;
-  padding-inline: 10px;
+  padding-inline: 12px;
   font-weight: 800;
   letter-spacing: 0.1em;
   transform: rotate(-1.5deg);
 }
 
-/* Kinetic poster hover motion: skew + lift + vermilion/cobalt slash */
 [data-forma-theme="poster"] .forma-btn {
   border-width: 2px;
   font-weight: 800;
@@ -164,7 +229,7 @@
 
 [data-forma-theme="poster"] .forma-input {
   border: 2px solid var(--forma-border);
-  border-left: 5px solid #0038ff;
+  border-left: 4px solid #0038ff;
 }
 
 [data-forma-theme="poster"] .forma-kinetic-accent {

@@ -85,7 +85,7 @@ export function SwissChart({
         <div className="forma-mono flex items-center gap-2 text-xs font-bold uppercase tracking-[0.08em]">
           <span>{title}</span>
           {active ? (
-            <span className="forma-tabular bg-[var(--forma-accent)] px-1.5 py-0.5 text-[10px] text-[var(--forma-accent-fg)]">
+            <span className="forma-tabular bg-[var(--forma-accent)] px-1.5 py-0.5 text-[11px] text-[var(--forma-accent-fg)]">
               [{active.label}] {active.value} {unit}
             </span>
           ) : null}
@@ -100,7 +100,7 @@ export function SwissChart({
                 setChartType(t);
               }}
               className={cn(
-                "forma-mono cursor-pointer px-2 py-0.5 text-[10px] font-bold uppercase",
+                "forma-mono cursor-pointer px-2 py-0.5 text-[11px] font-bold uppercase",
                 chartType === t
                   ? "bg-[var(--forma-fg)] text-[var(--forma-bg)]"
                   : "bg-[var(--forma-surface)] text-[var(--forma-fg)]",

@@ -51,7 +51,7 @@ export function WeatherGridCard({
       className={cn("forma-frame flex flex-col bg-[var(--forma-surface)]", className)}
       {...props}
     >
-      <div className="forma-mono flex items-center justify-between border-b border-[var(--forma-border)] bg-[var(--forma-surface-alt)] px-4 py-2 text-[10px] font-bold uppercase tracking-[0.12em]">
+      <div className="forma-mono flex items-center justify-between border-b border-[var(--forma-border)] bg-[var(--forma-surface-alt)] px-4 py-2 text-[11px] font-bold uppercase tracking-[0.12em]">
         <span>METEO · {station}</span>
         <button
           type="button"
@@ -59,7 +59,7 @@ export function WeatherGridCard({
             playSound("keyClick");
             setUnit((u) => (u === "C" ? "F" : "C"));
           }}
-          className="cursor-pointer border border-[var(--forma-border)] bg-[var(--forma-surface)] px-2 py-0.5 text-[10px] font-bold text-[var(--forma-fg)]"
+          className="cursor-pointer border border-[var(--forma-border)] bg-[var(--forma-surface)] px-2 py-0.5 text-[11px] font-bold text-[var(--forma-fg)]"
         >
           °{unit} ⇄ °{unit === "C" ? "F" : "C"}
         </button>
@@ -73,7 +73,7 @@ export function WeatherGridCard({
           <div className="forma-mono text-xs font-bold uppercase tracking-[0.08em] text-[var(--forma-accent)]">
             {condition}
           </div>
-          <div className="forma-mono forma-tabular mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[10px] text-[var(--forma-muted)]">
+          <div className="forma-mono forma-tabular mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-[var(--forma-muted)]">
             <span>QNH {pressureHpa} hPa</span>
             <span>RH {humidityPct}%</span>
             <span>WIND {windKmh} km/h</span>
@@ -105,7 +105,7 @@ export function WeatherGridCard({
               <polygon points="42,18 37,27 47,27" fill="var(--forma-accent)" />
             </g>
           </svg>
-          <span className="forma-mono forma-tabular text-[9px] font-bold text-[var(--forma-muted)]">
+          <span className="forma-mono forma-tabular text-[11px] font-bold text-[var(--forma-muted)]">
             AZIMUTH {windDeg}°
           </span>
         </div>
@@ -114,7 +114,7 @@ export function WeatherGridCard({
       <div className="grid grid-cols-4 border-t border-[var(--forma-border)] divide-x divide-[var(--forma-border-subtle)] bg-[var(--forma-surface-alt)]">
         {HOURLY_C.map((h) => (
           <div key={h.hr} className="forma-mono forma-tabular flex flex-col items-center py-2">
-            <span className="text-[10px] text-[var(--forma-muted)]">{h.hr}</span>
+            <span className="text-[11px] text-[var(--forma-muted)]">{h.hr}</span>
             <span className="text-xs font-bold text-[var(--forma-fg)]">
               {convert(h.c)}°
             </span>

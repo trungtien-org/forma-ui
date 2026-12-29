@@ -1,10 +1,12 @@
 #!/usr/bin/env node
 /**
- * Forma UI Registry & llms.txt Generator
+ * Forma UI Registry, llms.txt & sitemap.xml Generator
  *
  * Scans packages/ui/src/components/*.tsx and packages/ui/src/blocks/*.tsx for @registry
- * JSDoc pragmas, combines them with core base items (forma-styles, forma-provider,
- * forma-icons), and emits shadcn-compatible JSON files plus llms.txt into apps/web/public/.
+ * JSDoc pragmas, rewrites all relative TS/TSX imports to standard shadcn aliases
+ * (@/lib/forma/*, @/components/ui/forma/*), resolves all registryDependencies to full URLs,
+ * infers all external npm dependencies, and emits shadcn-compatible JSON files plus
+ * llms.txt & sitemap.xml into apps/web/public/.
  */
 
 import fs from "node:fs";
@@ -18,6 +20,11 @@ const UI_SRC = path.join(ROOT, "packages", "ui", "src");
 const PUBLIC_DIR = path.join(ROOT, "apps", "web", "public");
 const REGISTRY_DIR = path.join(PUBLIC_DIR, "r");
 
+const ROOT_PKG = JSON.parse(
+  fs.readFileSync(path.join(ROOT, "package.json"), "utf8"),
+);
+const VERSION = ROOT_PKG.version || "2.2.0";
+
 const ITEM_SCHEMA = "https://ui.shadcn.com/schema/registry-item.json";
 const REGISTRY_SCHEMA = "https://ui.shadcn.com/schema/registry.json";
 
@@ -25,6 +32,13 @@ const DEFAULT_BASE_URL = (
   process.env.FORMA_REGISTRY_BASE_URL ||
   "https://trungtien-org.github.io/forma-ui"
 ).replace(/\/+$/, "");
+
+const KNOWN_NPM_DEPS = new Map([
+  ["@base-ui/react", "@base-ui/react"],
+  ["class-variance-authority", "class-variance-authority"],
+  ["clsx", "clsx"],
+  ["tailwind-merge", "tailwind-merge"],
+]);
 
 function parseRegistryPragma(source) {
   const blockMatch = source.match(/\/\*\*[\s\S]*?@registry([\s\S]*?)\*\//);
@@ -64,12 +78,6 @@ function toRegistryType(rawType) {
   }
 }
 
-function toFileType(relPath, fallback) {
-  if (relPath.endsWith(".css")) return "registry:file";
-  if (relPath.startsWith("lib/")) return "registry:lib";
-  return fallback;
-}
-
 function readUiFile(relPath) {
   const fullPath = path.join(UI_SRC, relPath);
   return fs.readFileSync(fullPath, "utf8");
@@ -89,6 +97,109 @@ function countFormaIcons() {
 
 const FORMA_ICON_COUNT = countFormaIcons();
 
+/**
+ * Map any source file relative to packages/ui/src/ to its shadcn alias import specifier.
+ */
+function resolveToShadcnAlias(fromRelPath, specifier) {
+  if (!specifier.startsWith(".")) return specifier;
+
+  const fromDir = path.posix.dirname(fromRelPath.replace(/\\/g, "/"));
+  const resolved = path.posix
+    .normalize(path.posix.join(fromDir, specifier))
+    .replace(/\.(ts|tsx)$/, "");
+
+  if (resolved.startsWith("lib/")) {
+    return `@/lib/forma/${resolved.slice("lib/".length)}`;
+  }
+  if (resolved === "provider/FormaProvider") {
+    return "@/components/ui/forma/FormaProvider";
+  }
+  if (resolved === "icons" || resolved === "icons/index") {
+    return "@/components/ui/forma/icons";
+  }
+  if (resolved.startsWith("icons/")) {
+    return `@/components/ui/forma/${resolved}`;
+  }
+  if (resolved.startsWith("components/")) {
+    return `@/components/ui/forma/${resolved.slice("components/".length)}`;
+  }
+  if (resolved.startsWith("blocks/")) {
+    return `@/components/ui/forma/${resolved.slice("blocks/".length)}`;
+  }
+  if (resolved.startsWith("styles/")) {
+    return `@/styles/forma/${resolved.slice("styles/".length)}`;
+  }
+  return specifier;
+}
+
+/**
+ * Rewrite all relative ES import/export specifiers inside a TS/TSX file to shadcn @/ aliases.
+ */
+function rewriteTsImports(source, relPath) {
+  return source.replace(
+    /((?:from|import)\s+)(["'])(\.[^"']+)\2/g,
+    (_full, prefix, quote, spec) => {
+      const next = resolveToShadcnAlias(relPath, spec);
+      return `${prefix}${quote}${next}${quote}`;
+    },
+  );
+}
+
+/**
+ * Infer required npm packages from ES import statements in a source file.
+ */
+function inferNpmDependencies(source, declared = []) {
+  const deps = new Set(declared);
+  const importRe = /(?:from|import)\s+["']([^."'][^"']*)["']/g;
+  let match;
+  while ((match = importRe.exec(source)) !== null) {
+    const spec = match[1];
+    for (const [prefix, pkgName] of KNOWN_NPM_DEPS.entries()) {
+      if (spec === prefix || spec.startsWith(`${prefix}/`)) {
+        deps.add(pkgName);
+      }
+    }
+  }
+  return Array.from(deps).sort();
+}
+
+function toFullRegistryDepUrl(dep) {
+  if (/^https?:\/\//i.test(dep)) return dep;
+  const clean = dep.replace(/\.json$/i, "");
+  return `${DEFAULT_BASE_URL}/r/${clean}.json`;
+}
+
+function inferRegistryDeps(source, relPath, declared) {
+  const slugs = new Set(declared);
+  const importRe = /(?:from|import)\s+["'](\.[^"']+)["']/g;
+  const fromDir = path.posix.dirname(relPath.replace(/\\/g, "/"));
+  let match;
+  while ((match = importRe.exec(source)) !== null) {
+    const spec = match[1];
+    const resolved = path.posix
+      .normalize(path.posix.join(fromDir, spec))
+      .replace(/\.(ts|tsx)$/, "");
+
+    if (resolved.startsWith("lib/") || resolved.startsWith("provider/")) {
+      slugs.add("forma-provider");
+    } else if (resolved === "icons" || resolved.startsWith("icons/")) {
+      slugs.add("forma-icons");
+    } else if (resolved.startsWith("components/")) {
+      const name = resolved.slice("components/".length).split("/")[0];
+      if (name && name !== "index") slugs.add(name);
+    } else if (resolved.startsWith("blocks/")) {
+      const name = resolved.slice("blocks/".length).split("/")[0];
+      if (name && name !== "index") slugs.add(name);
+    }
+  }
+
+  // Never depend on self
+  const ownName = path.posix.basename(relPath).replace(/\.(ts|tsx)$/, "");
+  slugs.delete(ownName);
+
+  return Array.from(slugs).sort().map(toFullRegistryDepUrl);
+}
+
 function collectBaseItems() {
   const themeNames = ["swiss", "bauhaus", "brutal", "tui", "poster"];
   const styleFiles = [
@@ -96,27 +207,46 @@ function collectBaseItems() {
     ...themeNames.map((t) => `styles/themes/${t}.css`),
     "styles/index.css",
   ].map((relPath) => ({
-    path: `forma-ui/${relPath}`,
+    path: `styles/forma/${relPath.slice("styles/".length)}`,
     type: "registry:file",
-    target: `src/${relPath}`,
+    target: `src/styles/forma/${relPath.slice("styles/".length)}`,
     content: readUiFile(relPath),
   }));
 
-  const providerFiles = [
-    "lib/types.ts",
-    "lib/cn.ts",
-    "lib/sound.ts",
-    "provider/FormaProvider.tsx",
-  ].map((relPath) => ({
-    path: `forma-ui/${relPath}`,
-    type: toFileType(relPath, "registry:ui"),
-    content: readUiFile(relPath),
+  const providerRelFiles = [
+    { rel: "lib/types.ts", outPath: "lib/forma/types.ts", type: "registry:lib" },
+    { rel: "lib/cn.ts", outPath: "lib/forma/cn.ts", type: "registry:lib" },
+    { rel: "lib/sound.ts", outPath: "lib/forma/sound.ts", type: "registry:lib" },
+    {
+      rel: "provider/FormaProvider.tsx",
+      outPath: "ui/forma/FormaProvider.tsx",
+      type: "registry:ui",
+    },
+  ];
+
+  const providerFiles = providerRelFiles.map(({ rel, outPath, type }) => ({
+    path: outPath,
+    type,
+    content: rewriteTsImports(readUiFile(rel), rel),
   }));
 
-  const iconFiles = ["icons/FormaIcon.tsx", "icons/index.ts"].map((relPath) => ({
-    path: `forma-ui/${relPath}`,
-    type: "registry:ui",
-    content: readUiFile(relPath),
+  const iconRelFiles = [
+    {
+      rel: "icons/FormaIcon.tsx",
+      outPath: "ui/forma/icons/FormaIcon.tsx",
+      type: "registry:ui",
+    },
+    {
+      rel: "icons/index.ts",
+      outPath: "ui/forma/icons/index.ts",
+      type: "registry:ui",
+    },
+  ];
+
+  const iconFiles = iconRelFiles.map(({ rel, outPath, type }) => ({
+    path: outPath,
+    type,
+    content: rewriteTsImports(readUiFile(rel), rel),
   }));
 
   return [
@@ -126,7 +256,7 @@ function collectBaseItems() {
       type: "registry:style",
       title: "Forma Styles & 5 Graphic Movements",
       description:
-        "Core --forma-* CSS tokens, Swiss 12-column exposed grid overlay, density modifiers, and all 5 graphic movements (swiss, bauhaus, brutal, tui, poster) in Light & Dark modes.",
+        "Core --forma-* CSS tokens, Swiss 12-column exposed grid overlay, density modifiers, focus-visible rings, OS reduced-motion support, and all 5 graphic movements (swiss, bauhaus, brutal, tui, poster) in Light & Dark modes.",
       dependencies: [],
       registryDependencies: [],
       files: styleFiles,
@@ -137,9 +267,9 @@ function collectBaseItems() {
       type: "registry:ui",
       title: "FormaProvider & Mechanical Acoustics",
       description:
-        "Context provider managing theme, mode, density, 12-column Swiss grid overlay, reduced motion, scoped stages (target='self'), and SSR-safe Web Audio split-flap/TUI acoustics.",
+        "Context provider managing theme, mode, density, 12-column Swiss grid overlay, OS prefers-reduced-motion sync, scoped stages (target='self'), and SSR-safe Web Audio split-flap/TUI acoustics.",
       dependencies: ["clsx", "tailwind-merge"],
-      registryDependencies: ["forma-styles"],
+      registryDependencies: [toFullRegistryDepUrl("forma-styles")],
       files: providerFiles,
     },
     {
@@ -153,31 +283,6 @@ function collectBaseItems() {
       files: iconFiles,
     },
   ];
-}
-
-function inferRegistryDeps(content, declared) {
-  const deps = new Set(declared);
-  const importRe = /(?:from|import)\s+["'](\.[^"']+)["']/g;
-  let match;
-  while ((match = importRe.exec(content)) !== null) {
-    const spec = match[1];
-    if (spec.startsWith("../lib/") || spec.startsWith("../provider/")) {
-      deps.add("forma-provider");
-    } else if (spec.startsWith("../icons")) {
-      deps.add("forma-icons");
-    } else if (spec.startsWith("../components/")) {
-      const target = spec.slice("../components/".length).split("/")[0];
-      if (target && target !== "index") {
-        deps.add(target.replace(/\.(ts|tsx)$/, ""));
-      }
-    } else if (spec.startsWith("./")) {
-      const target = spec.slice(2).split("/")[0].replace(/\.(ts|tsx)$/, "");
-      if (target && target !== "index") {
-        deps.add(target);
-      }
-    }
-  }
-  return Array.from(deps);
 }
 
 function scanDirectoryItems(subdir, defaultType) {
@@ -197,32 +302,40 @@ function scanDirectoryItems(subdir, defaultType) {
 
   const items = [];
   for (const file of entries) {
+    const relPath = `${subdir}/${file}`;
     const fullPath = path.join(dir, file);
-    const content = fs.readFileSync(fullPath, "utf8");
-    const pragma = parseRegistryPragma(content);
+    const rawContent = fs.readFileSync(fullPath, "utf8");
+    const pragma = parseRegistryPragma(rawContent);
     if (!pragma) {
-      console.warn(`[build-registry] Skipping ${subdir}/${file}: missing @registry pragma`);
+      console.warn(`[build-registry] Skipping ${relPath}: missing @registry pragma`);
       continue;
     }
 
     const type = toRegistryType(pragma.type || defaultType);
+    const dependencies = inferNpmDependencies(
+      rawContent,
+      splitCsv(pragma.dependencies),
+    );
     const registryDependencies = inferRegistryDeps(
-      content,
+      rawContent,
+      relPath,
       splitCsv(pragma.registryDependencies),
     );
+    const rewrittenContent = rewriteTsImports(rawContent, relPath);
+
     items.push({
       $schema: ITEM_SCHEMA,
       name: pragma.name,
       type,
       title: pragma.title || pragma.name,
       description: pragma.description || "",
-      dependencies: splitCsv(pragma.dependencies),
+      dependencies,
       registryDependencies,
       files: [
         {
-          path: `forma-ui/${subdir}/${file}`,
-          type,
-          content,
+          path: `ui/forma/${file}`,
+          type: "registry:ui",
+          content: rewrittenContent,
         },
       ],
     });
@@ -247,46 +360,42 @@ function generateLlmsTxt(items) {
     return list
       .map(
         (item) =>
-          `- **${item.title}** (\`${item.name}\`): ${item.description} — Registry: \`${DEFAULT_BASE_URL}/r/${item.name}.json\``,
+          `- **${item.title}** (\`${item.name}\`): ${item.description} — Docs: \`${DEFAULT_BASE_URL}/docs/${item.name}\` · Registry: \`${DEFAULT_BASE_URL}/r/${item.name}.json\``,
       )
       .join("\n");
   };
 
-  return `# Forma UI
+  return `# Forma UI (v${VERSION})
 
 > Swiss Graphic, Bauhaus, Neo-Brutal, High-Density TUI & Kinetic Poster component library for React 19 & Tailwind CSS v4. One unified non-pixel API switching across 5 iconic visual movements (\`swiss\`, \`bauhaus\`, \`brutal\`, \`tui\`, \`poster\`) × Light/Dark, featuring Solari/Vestaboard SplitFlapBoard, Hans Hilfiker 58.5s+1.5s SBB SwissRailwayClock, exposed 12-column SwissGridSystem, ${FORMA_ICON_COUNT} geometric SVG icons, and first-class English/Vietnamese grotesque typography.
 
 ## Installation
 
-### Option 1: Standalone npm package
-\`\`\`bash
-npm install forma-ui
-\`\`\`
-
-\`\`\`tsx
-import { FormaProvider, SplitFlapBoard, SwissRailwayClock, Button } from "forma-ui";
-import "forma-ui/styles.css";
-
-export function App() {
-  return (
-    <FormaProvider defaultTheme="swiss" defaultMode="light">
-      <SplitFlapBoard lines={["■ IC3  ZURICH  14:07", "● SE1  SAIGON  19:30"]} />
-    </FormaProvider>
-  );
-}
-\`\`\`
-
-### Option 2: Forma UI CLI & stdio MCP Server
-\`\`\`bash
-npx @forma-ui/cli init
-npx @forma-ui/cli add forma-provider split-flap-board swiss-railway-clock
-npx @forma-ui/cli skill list
-npx @forma-ui/cli mcp
-\`\`\`
-
-### Option 3: shadcn-compatible Registry JSON
+### Option 1 (Recommended — Works Immediately): shadcn Registry JSON
+Every item (${items.length} total) ships with rewritten \`@/lib/forma/*\` and \`@/components/ui/forma/*\` imports and full-URL \`registryDependencies\`:
 \`\`\`bash
 npx shadcn@latest add ${DEFAULT_BASE_URL}/r/forma-provider.json
+npx shadcn@latest add ${DEFAULT_BASE_URL}/r/button.json
+npx shadcn@latest add ${DEFAULT_BASE_URL}/r/split-flap-board.json
+\`\`\`
+
+Import the generated stylesheet once in your app entry CSS:
+\`\`\`css
+@import "./styles/forma/index.css";
+\`\`\`
+
+### Option 2: Standalone Package & CLI via GitHub / Local Tarball
+> **Note:** \`@trungtien-org/forma-ui\` and \`@trungtien-org/forma-ui-cli\` (v${VERSION}) are currently distributed via GitHub / local build and have **not** been published to npmjs.org yet. Do not run \`npm install forma-ui\` (that unscoped name belongs to an unrelated third-party package).
+
+\`\`\`bash
+git clone https://github.com/trungtien-org/forma-ui.git
+cd forma-ui && npm install && npm run build
+
+# Run standalone CLI / MCP server from any directory:
+node packages/cli/dist/index.js list
+node packages/cli/dist/index.js add forma-provider split-flap-board swiss-railway-clock
+node packages/cli/dist/index.js skill list
+node packages/cli/dist/index.js mcp
 \`\`\`
 
 ## Movements & Attributes
@@ -294,25 +403,54 @@ npx shadcn@latest add ${DEFAULT_BASE_URL}/r/forma-provider.json
 - \`data-forma-mode\`: \`"light"\` | \`"dark"\`
 - \`data-forma-density\`: \`"compact"\` | \`"balanced"\` | \`"exhibition"\`
 - \`data-forma-grid\`: \`"true"\` | \`"false"\`
+- \`data-forma-reduced-motion\`: \`"true"\` | \`"false"\` (automatically synced with OS \`prefers-reduced-motion\`)
 
 ## Bilingual Typography Stack (EN / VI)
 - Display: \`"Space Grotesk", "Be Vietnam Pro", sans-serif\`
 - Body: \`"Be Vietnam Pro", "Inter", sans-serif\`
 - Monospace / TUI: \`"IBM Plex Mono", "JetBrains Mono", monospace\`
 
-## Foundation Registry Items
+## Foundation Registry Items (${baseItems.length})
 ${formatList(baseItems)}
 
 ## Base Components (${uiItems.length})
 ${formatList(uiItems)}
 
-## Signature Graphic, Kinetic & TUI Blocks (${blockItems.length})
+## Signature Graphic, Kinetic, TUI Blocks & Templates (${blockItems.length})
 ${formatList(blockItems)}
 
-## Full Registry Index
+## Full Registry Index & Documentation
+- Homepage: \`${DEFAULT_BASE_URL}/\`
+- Releases: \`${DEFAULT_BASE_URL}/releases\`
 - Registry JSON: \`${DEFAULT_BASE_URL}/r/registry.json\`
 - LLMs guide: \`${DEFAULT_BASE_URL}/llms.txt\`
 `;
+}
+
+function generateSitemapXml(items) {
+  const staticRoutes = [
+    "/",
+    "/components",
+    "/blocks",
+    "/studios",
+    "/templates",
+    "/icons",
+    "/skills",
+    "/releases",
+  ];
+  const docRoutes = items.map((item) => `/docs/${item.name}`);
+  const allUrls = [...staticRoutes, ...docRoutes];
+  const today = "2026-12-29";
+
+  const entries = allUrls
+    .map((route) => {
+      const loc = `${DEFAULT_BASE_URL}${route === "/" ? "/" : route}`;
+      const priority = route === "/" ? "1.0" : route.startsWith("/docs/") ? "0.7" : "0.8";
+      return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${today}</lastmod>\n    <priority>${priority}</priority>\n  </url>`;
+    })
+    .join("\n");
+
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries}\n</urlset>\n`;
 }
 
 function main() {
@@ -332,6 +470,7 @@ function main() {
   const registryIndex = {
     $schema: REGISTRY_SCHEMA,
     name: "forma-ui",
+    version: VERSION,
     homepage: DEFAULT_BASE_URL,
     items: allItems.map(({ $schema: _s, files, ...meta }) => ({
       ...meta,
@@ -355,8 +494,14 @@ function main() {
     "utf8",
   );
 
+  fs.writeFileSync(
+    path.join(PUBLIC_DIR, "sitemap.xml"),
+    generateSitemapXml(allItems),
+    "utf8",
+  );
+
   console.log(
-    `[build-registry] Generated ${allItems.length} registry items (${baseItems.length} base, ${componentItems.length} ui, ${blockItems.length} blocks), registry.json, and llms.txt`,
+    `[build-registry] v${VERSION}: Generated ${allItems.length} registry items (${baseItems.length} base, ${componentItems.length} ui, ${blockItems.length} blocks), registry.json, llms.txt, and sitemap.xml`,
   );
 }
 

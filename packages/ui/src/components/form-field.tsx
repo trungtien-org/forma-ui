@@ -48,7 +48,7 @@ export function FormField({
         {error ? (
           <span
             role="alert"
-            className="forma-mono text-[10px] font-bold uppercase tracking-[0.06em] text-[var(--forma-danger)]"
+            className="forma-mono text-[11px] font-bold uppercase tracking-[0.06em] text-[var(--forma-danger)]"
           >
             ERR · {error}
           </span>

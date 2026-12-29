@@ -8,13 +8,13 @@
     "@base-ui/react"
   ],
   "registryDependencies": [
-    "forma-provider"
+    "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
   ],
   "files": [
     {
-      "path": "forma-ui/components/collapsible.tsx",
+      "path": "ui/forma/collapsible.tsx",
       "type": "registry:ui",
-      "content": "/**\n * @registry\n * name=\"collapsible\"\n * type=\"ui\"\n * title=\"Collapsible\"\n * description=\"Expandable geometric disclosure panel built on @base-ui/react/collapsible.\"\n * dependencies=\"@base-ui/react\"\n * registryDependencies=\"forma-provider\"\n */\nimport * as React from \"react\";\nimport { Collapsible as BaseCollapsible } from \"@base-ui/react/collapsible\";\nimport { cn } from \"../lib/cn\";\n\nexport const Collapsible = BaseCollapsible.Root;\n\nexport function CollapsibleTrigger({\n  className,\n  children,\n  ...props\n}: React.ComponentPropsWithoutRef<typeof BaseCollapsible.Trigger>) {\n  return (\n    <BaseCollapsible.Trigger\n      className={cn(\n        \"forma-interactive flex w-full items-center justify-between gap-3 bg-[var(--forma-surface)] px-3.5 py-2.5 text-xs font-semibold uppercase tracking-[0.08em] text-[var(--forma-fg)]\",\n        className,\n      )}\n      {...props}\n    >\n      {children}\n    </BaseCollapsible.Trigger>\n  );\n}\n\nexport function CollapsibleContent({\n  className,\n  ...props\n}: React.ComponentPropsWithoutRef<typeof BaseCollapsible.Panel>) {\n  return (\n    <BaseCollapsible.Panel\n      className={cn(\n        \"mt-2 forma-surface p-3.5 text-sm text-[var(--forma-muted)]\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n"
+      "content": "/**\n * @registry\n * name=\"collapsible\"\n * type=\"ui\"\n * title=\"Collapsible\"\n * description=\"Expandable geometric disclosure panel built on @base-ui/react/collapsible.\"\n * dependencies=\"@base-ui/react\"\n * registryDependencies=\"forma-provider\"\n */\nimport * as React from \"react\";\nimport { Collapsible as BaseCollapsible } from \"@base-ui/react/collapsible\";\nimport { cn } from \"@/lib/forma/cn\";\n\nexport const Collapsible = BaseCollapsible.Root;\n\nexport function CollapsibleTrigger({\n  className,\n  children,\n  ...props\n}: React.ComponentPropsWithoutRef<typeof BaseCollapsible.Trigger>) {\n  return (\n    <BaseCollapsible.Trigger\n      className={cn(\n        \"forma-interactive flex w-full items-center justify-between gap-3 bg-[var(--forma-surface)] px-3.5 py-2.5 text-xs font-semibold uppercase tracking-[0.08em] text-[var(--forma-fg)]\",\n        className,\n      )}\n      {...props}\n    >\n      {children}\n    </BaseCollapsible.Trigger>\n  );\n}\n\nexport function CollapsibleContent({\n  className,\n  ...props\n}: React.ComponentPropsWithoutRef<typeof BaseCollapsible.Panel>) {\n  return (\n    <BaseCollapsible.Panel\n      className={cn(\n        \"mt-2 forma-surface p-3.5 text-sm text-[var(--forma-muted)]\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n"
     }
   ]
 }

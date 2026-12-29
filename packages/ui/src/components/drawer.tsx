@@ -43,7 +43,7 @@ export function DrawerContent({
       <BaseDialog.Backdrop className="fixed inset-0 z-50 bg-black/55" />
       <BaseDialog.Popup
         className={cn(
-          "fixed z-50 flex flex-col border-[var(--forma-border)] bg-[var(--forma-surface)] text-[var(--forma-fg)] outline-none",
+          "fixed z-50 flex flex-col border-[var(--forma-border)] bg-[var(--forma-surface)] text-[var(--forma-fg)] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--forma-focus-ring)]",
           positionClass,
           className,
         )}
@@ -51,7 +51,7 @@ export function DrawerContent({
       >
         <div className="flex items-center justify-between gap-3 border-b border-[var(--forma-border)] bg-[var(--forma-surface-alt)] px-5 py-3">
           <div className="flex items-center gap-2.5">
-            <span className="forma-mono px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.12em] bg-[var(--forma-fg)] text-[var(--forma-bg)]">
+            <span className="forma-mono px-1.5 py-0.5 text-[11px] font-bold uppercase tracking-[0.12em] bg-[var(--forma-fg)] text-[var(--forma-bg)]">
               {code}
             </span>
             {title ? (

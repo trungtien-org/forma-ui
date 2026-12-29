@@ -1,6 +1,6 @@
 /* Movement 04 — HIGH-DENSITY TERMINAL UI (Bloomberg · Lazygit · Ratatui · Textual)
  * Deep obsidian console #0A0E14, 100% IBM Plex Mono, phosphor green #22E584 & amber #FFB000,
- * box-drawing chrome ┌─[ PANEL ]─┐, inverted-video active states, [KEY] bracket controls & ultra-tight padding.
+ * box-drawing chrome ┌─[ PANEL ]─┐, inverted-video active states, [KEY] bracket controls & compact grid.
  */
 
 [data-forma-theme="tui"],
@@ -17,7 +17,7 @@
   --forma-surface: #0e141c;
   --forma-surface-alt: #131c26;
   --forma-fg: #d7f5e5;
-  --forma-muted: #6c879e;
+  --forma-muted: #8aa3b8;
   --forma-border: #2a4354;
   --forma-border-subtle: #1d2f3d;
   --forma-border-strong: #22e584;
@@ -28,11 +28,24 @@
   --forma-secondary-fg: #060a0e;
   --forma-tertiary: #38bdf8;
   --forma-tertiary-fg: #060a0e;
+  --forma-focus-ring: #ffb000;
 
   --forma-success: #22e584;
   --forma-warning: #ffb000;
   --forma-danger: #ff4d6a;
   --forma-info: #38bdf8;
+
+  /* Phosphor CRT Split-Flap chassis */
+  --forma-flap-chassis-bg: #070b10;
+  --forma-flap-chassis-border: #22e584;
+  --forma-flap-cell-bg: #0d151e;
+  --forma-flap-cell-top: #121d29;
+  --forma-flap-cell-bottom: #0a1017;
+  --forma-flap-cell-border: #22443a;
+  --forma-flap-fg: #22e584;
+  --forma-flap-muted: #8aa3b8;
+  --forma-flap-accent: #ffb000;
+  --forma-flap-rivet: #22e584;
 
   --forma-grid-line: rgba(34, 229, 132, 0.16);
   --forma-grid-baseline: rgba(56, 189, 248, 0.06);
@@ -45,17 +58,17 @@
   --forma-font-body: "IBM Plex Mono", "Be Vietnam Pro", ui-monospace, monospace;
   --forma-display-transform: uppercase;
   --forma-display-tracking: 0.02em;
-  --forma-display-leading: 1.18;
+  --forma-display-leading: 1.2;
   --forma-display-weight: 700;
 
-  /* Compact console density */
-  --forma-pad-x: 10px;
+  /* Compact console density (4px grid) */
+  --forma-pad-x: 12px;
   --forma-pad-y: 8px;
-  --forma-gap: 10px;
+  --forma-gap: 12px;
   --forma-control-h: 32px;
 }
 
-/* TUI Light: Authentic retro phosphor-paper / ANSI console (still unmistakably terminal!) */
+/* TUI Light: Authentic retro phosphor-paper / ANSI console */
 [data-forma-theme="tui"][data-forma-mode="light"] {
   --forma-radius: 0px;
   --forma-border-width: 1px;
@@ -69,7 +82,7 @@
   --forma-surface: #e8f0ea;
   --forma-surface-alt: #cfdcd2;
   --forma-fg: #071d12;
-  --forma-muted: #335243;
+  --forma-muted: #2a4739;
   --forma-border: #17412d;
   --forma-border-subtle: rgba(23, 65, 45, 0.35);
   --forma-border-strong: #065f46;
@@ -80,11 +93,23 @@
   --forma-secondary-fg: #ffffff;
   --forma-tertiary: #0369a1;
   --forma-tertiary-fg: #ffffff;
+  --forma-focus-ring: #b45309;
 
   --forma-success: #047857;
   --forma-warning: #b45309;
   --forma-danger: #be123c;
   --forma-info: #0369a1;
+
+  --forma-flap-chassis-bg: #11241b;
+  --forma-flap-chassis-border: #17412d;
+  --forma-flap-cell-bg: #173024;
+  --forma-flap-cell-top: #1d3c2d;
+  --forma-flap-cell-bottom: #12261d;
+  --forma-flap-cell-border: #2c5b44;
+  --forma-flap-fg: #d7f5e5;
+  --forma-flap-muted: #98b8a7;
+  --forma-flap-accent: #fbbf24;
+  --forma-flap-rivet: #34d399;
 
   --forma-grid-line: rgba(6, 95, 70, 0.16);
   --forma-grid-baseline: rgba(7, 29, 18, 0.06);
@@ -97,12 +122,12 @@
   --forma-font-body: "IBM Plex Mono", "Be Vietnam Pro", ui-monospace, monospace;
   --forma-display-transform: uppercase;
   --forma-display-tracking: 0.02em;
-  --forma-display-leading: 1.18;
+  --forma-display-leading: 1.2;
   --forma-display-weight: 700;
 
-  --forma-pad-x: 10px;
+  --forma-pad-x: 12px;
   --forma-pad-y: 8px;
-  --forma-gap: 10px;
+  --forma-gap: 12px;
   --forma-control-h: 32px;
 }
 
@@ -112,23 +137,51 @@
   font-family: var(--forma-font-mono);
 }
 
+/* TUI Full-Pane Hero Layout */
+[data-forma-theme="tui"] .forma-hero-stage {
+  border: 1px solid var(--forma-border-strong);
+  background-color: var(--forma-surface);
+  padding: 16px;
+  position: relative;
+}
+
+[data-forma-theme="tui"] .forma-hero-stage::before {
+  content: "┌─[ FORMA-UI::TTY0 // INTERACTIVE SESSION ]────────────────────────────[⌘K]─┐";
+  grid-column: 1 / -1;
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--forma-accent);
+  border-bottom: 1px dashed var(--forma-border);
+  padding-bottom: 8px;
+}
+
+[data-forma-theme="tui"] .forma-section-head {
+  border: 1px solid var(--forma-border);
+  border-left: 4px solid var(--forma-accent);
+  background-color: var(--forma-surface);
+  padding: 12px 16px;
+}
+
 /* Box-drawing double-rule terminal pane framing */
 [data-forma-theme="tui"] .forma-frame,
 [data-forma-theme="tui"] .forma-card,
 [data-forma-theme="tui"] .forma-showcase-card {
   border: 1px solid var(--forma-border);
   box-shadow: inset 0 0 0 1px var(--forma-border-subtle);
-  border-radius: 0px;
+  border-radius: var(--forma-radius);
 }
 
-/* Embedded box-drawing title chrome ┌─[ TUI PANEL ]─┐ on showcase & cards */
+/* Embedded box-drawing title chrome ┌─[ TUI PANEL ]─┐ on showcase cards */
 [data-forma-theme="tui"] .forma-showcase-card::before {
   content: "┌─[ TUI::PANE ]─────────────────────────────────────────────[F1]─┐";
   display: block;
   overflow: hidden;
   white-space: nowrap;
-  padding: 2px 8px;
-  font-size: 10px;
+  padding: 4px 8px;
+  font-size: 11px;
   line-height: 1.4;
   letter-spacing: 0.04em;
   color: var(--forma-accent);
@@ -145,8 +198,8 @@
 
 /* Inverted-video terminal hover & [BRACKET] button chrome */
 [data-forma-theme="tui"] .forma-btn:not([data-forma-icon-btn="true"]) {
-  padding-inline: 10px;
-  gap: 5px;
+  padding-inline: 12px;
+  gap: 4px;
   letter-spacing: 0.03em;
 }
 
@@ -172,8 +225,8 @@
 /* Terminal [TAG] bracket badges */
 [data-forma-theme="tui"] .forma-badge {
   border-style: dashed;
-  padding-inline: 6px;
-  font-size: 10px;
+  padding-inline: 8px;
+  font-size: 11px;
   letter-spacing: 0.06em;
 }
 

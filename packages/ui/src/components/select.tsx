@@ -75,7 +75,7 @@ export function Select({
               <BaseSelect.Item
                 key={option.value}
                 value={option.value}
-                className="flex cursor-pointer items-center justify-between gap-3 px-2.5 py-2 text-sm text-[var(--forma-fg)] outline-none data-[highlighted]:bg-[var(--forma-accent)] data-[highlighted]:text-[var(--forma-accent-fg)]"
+                className="flex cursor-pointer items-center justify-between gap-3 px-2.5 py-2 text-sm text-[var(--forma-fg)] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--forma-focus-ring)] data-[highlighted]:bg-[var(--forma-accent)] data-[highlighted]:text-[var(--forma-accent-fg)]"
               >
                 <span className="flex items-center gap-2 min-w-0">
                   <BaseSelect.ItemIndicator className="w-4 shrink-0">

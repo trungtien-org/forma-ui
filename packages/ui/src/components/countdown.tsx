@@ -78,8 +78,8 @@ export function Countdown({
         <React.Fragment key={u.key}>
           <div
             className={cn(
-              "forma-frame relative flex flex-col items-center justify-center bg-[#0c0d10] text-[#f5f3ec] border-[var(--forma-border)]",
-              compact ? "min-w-[44px] px-2 py-1.5" : "min-w-[64px] px-3 py-2.5",
+              "forma-frame relative flex flex-col items-center justify-center bg-[var(--forma-flap-chassis-bg)] text-[var(--forma-flap-fg)] border-[var(--forma-border)]",
+              compact ? "min-w-[48px] px-2 py-1.5" : "min-w-[68px] px-3 py-2.5",
             )}
           >
             <span
@@ -94,7 +94,7 @@ export function Countdown({
             >
               {String(u.value).padStart(2, "0")}
             </span>
-            <span className="forma-mono mt-1 text-[9px] font-semibold uppercase tracking-[0.14em] text-[#a3a39b]">
+            <span className="forma-mono mt-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--forma-flap-muted)]">
               {u.label}
             </span>
           </div>

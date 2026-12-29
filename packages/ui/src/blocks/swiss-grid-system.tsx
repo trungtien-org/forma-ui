@@ -41,10 +41,10 @@ export function SwissGridSystem({
     >
       {showRuler ? (
         <div className="border-b border-[var(--forma-border)] bg-[var(--forma-surface-alt)] px-3 py-1.5 flex items-center justify-between gap-2">
-          <span className="forma-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--forma-fg)]">
+          <span className="forma-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--forma-fg)]">
             {code}
           </span>
-          <div className="hidden sm:flex items-center gap-2 forma-mono text-[10px] text-[var(--forma-muted)]">
+          <div className="hidden sm:flex items-center gap-2 forma-mono text-[11px] text-[var(--forma-muted)]">
             {colIndices.map((idx) => (
               <span key={idx}>{idx}</span>
             ))}

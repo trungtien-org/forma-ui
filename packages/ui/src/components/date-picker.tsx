@@ -62,7 +62,7 @@ export function DatePicker({
           <span className={selected ? "text-[var(--forma-fg)]" : "text-[var(--forma-muted)]"}>
             {selected ? formatIso(selected) : placeholder}
           </span>
-          <span className="text-[10px] font-bold uppercase tracking-[0.08em] text-[var(--forma-accent)]">
+          <span className="text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--forma-accent)]">
             CAL ▾
           </span>
         </PopoverTrigger>
@@ -73,7 +73,7 @@ export function DatePicker({
               <button
                 type="button"
                 onClick={() => handleSelect(new Date())}
-                className="forma-mono cursor-pointer text-[10px] font-bold uppercase text-[var(--forma-accent)] hover:underline"
+                className="forma-mono cursor-pointer text-[11px] font-bold uppercase text-[var(--forma-accent)] hover:underline"
               >
                 TODAY
               </button>
@@ -85,7 +85,7 @@ export function DatePicker({
                     onChange?.(null);
                     setOpen(false);
                   }}
-                  className="forma-mono cursor-pointer text-[10px] font-bold uppercase text-[var(--forma-muted)] hover:text-[var(--forma-fg)]"
+                  className="forma-mono cursor-pointer text-[11px] font-bold uppercase text-[var(--forma-muted)] hover:text-[var(--forma-fg)]"
                 >
                   CLEAR ×
                 </button>

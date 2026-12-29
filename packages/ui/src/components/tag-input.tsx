@@ -90,7 +90,7 @@ export function TagInput({
         }}
         placeholder={tags.length < maxTags ? placeholder : "MAX TAGS"}
         disabled={tags.length >= maxTags}
-        className="forma-mono min-w-[110px] flex-1 bg-transparent text-xs text-[var(--forma-fg)] placeholder:text-[var(--forma-muted)] outline-none"
+        className="forma-mono min-w-[110px] flex-1 bg-transparent text-xs text-[var(--forma-fg)] placeholder:text-[var(--forma-muted)] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--forma-focus-ring)]"
       />
     </div>
   );

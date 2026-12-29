@@ -1,6 +1,6 @@
 {
-  "version": "1.0.0",
-  "updated": "2026-12-28",
+  "version": "2.2.0",
+  "updated": "2026-12-29",
   "repo": "trungtien-org/forma-ui",
   "total": 8,
   "counts": {
@@ -39,7 +39,7 @@
       "path": "skills/forma-swiss-grid/SKILL.md",
       "script": "skills/forma-swiss-grid/scripts/din-grid.mjs",
       "scriptCommand": "node .agents/skills/forma-swiss-grid/scripts/din-grid.mjs --width 1440 --columns 12",
-      "installCommand": "npx @forma-ui/cli skill add swiss-grid",
+      "installCommand": "node packages/cli/dist/index.js skill add swiss-grid",
       "tags": ["swiss", "grid", "din", "muller-brockmann", "hairline"]
     },
     {
@@ -56,7 +56,7 @@
       "path": "skills/forma-bauhaus-geometry/SKILL.md",
       "script": null,
       "scriptCommand": null,
-      "installCommand": "npx @forma-ui/cli skill add bauhaus-geometry",
+      "installCommand": "node packages/cli/dist/index.js skill add bauhaus-geometry",
       "tags": ["bauhaus", "kandinsky", "bayer", "geometry", "primary-colors"]
     },
     {
@@ -73,7 +73,7 @@
       "path": "skills/forma-neo-brutal-surface/SKILL.md",
       "script": null,
       "scriptCommand": null,
-      "installCommand": "npx @forma-ui/cli skill add neo-brutal-surface",
+      "installCommand": "node packages/cli/dist/index.js skill add neo-brutal-surface",
       "tags": ["brutal", "neubrutalism", "hard-shadow", "contrast"]
     },
     {
@@ -90,7 +90,7 @@
       "path": "skills/forma-high-density-tui/SKILL.md",
       "script": null,
       "scriptCommand": null,
-      "installCommand": "npx @forma-ui/cli skill add high-density-tui",
+      "installCommand": "node packages/cli/dist/index.js skill add high-density-tui",
       "tags": ["tui", "terminal", "bloomberg", "lazygit", "keyboard"]
     },
     {
@@ -107,7 +107,7 @@
       "path": "skills/forma-split-flap-mechanics/SKILL.md",
       "script": "skills/forma-split-flap-mechanics/scripts/flap-matrix.mjs",
       "scriptCommand": "node .agents/skills/forma-split-flap-mechanics/scripts/flap-matrix.mjs --cols 22 --rows 5 --text \"■ IC3 ZURICH 14:07|● SE1 SAIGON 19:30\"",
-      "installCommand": "npx @forma-ui/cli skill add split-flap-mechanics",
+      "installCommand": "node packages/cli/dist/index.js skill add split-flap-mechanics",
       "tags": ["split-flap", "vestaboard", "solari", "sbb-clock", "web-audio"]
     },
     {
@@ -124,7 +124,7 @@
       "path": "skills/forma-kinetic-typography/SKILL.md",
       "script": null,
       "scriptCommand": null,
-      "installCommand": "npx @forma-ui/cli skill add kinetic-typography",
+      "installCommand": "node packages/cli/dist/index.js skill add kinetic-typography",
       "tags": ["kinetic", "poster", "typography", "a11y", "motion"]
     },
     {
@@ -141,7 +141,7 @@
       "path": "skills/forma-bilingual-vietnamese/SKILL.md",
       "script": null,
       "scriptCommand": null,
-      "installCommand": "npx @forma-ui/cli skill add bilingual-vietnamese",
+      "installCommand": "node packages/cli/dist/index.js skill add bilingual-vietnamese",
       "tags": ["vietnamese", "diacritics", "grotesque", "be-vietnam-pro", "bilingual"]
     },
     {
@@ -149,8 +149,8 @@
       "slug": "mcp-registry",
       "title": "Forma Registry Authoring & MCP Integration",
       "titleVi": "Tác giả Registry & Tích hợp MCP Server",
-      "summary": "Author @registry JSDoc pragmas, rebuild /r/*.json + llms.txt, and wire @forma-ui/cli mcp into AI coding agents.",
-      "summaryVi": "Viết pragma @registry, biên dịch /r/*.json + llms.txt và kết nối @forma-ui/cli mcp cho AI coding agents.",
+      "summary": "Author @registry JSDoc pragmas, rebuild /r/*.json + llms.txt, and wire @trungtien-org/forma-ui-cli mcp into AI coding agents.",
+      "summaryVi": "Viết pragma @registry, biên dịch /r/*.json + llms.txt và kết nối @trungtien-org/forma-ui-cli mcp cho AI coding agents.",
       "category": "ecosystem",
       "kind": "executable",
       "featured": false,
@@ -158,7 +158,7 @@
       "path": "skills/forma-mcp-registry/SKILL.md",
       "script": "skills/forma-mcp-registry/scripts/check-registry.mjs",
       "scriptCommand": "node .agents/skills/forma-mcp-registry/scripts/check-registry.mjs",
-      "installCommand": "npx @forma-ui/cli skill add mcp-registry",
+      "installCommand": "node packages/cli/dist/index.js skill add mcp-registry",
       "tags": ["mcp", "registry", "shadcn", "cli", "llms-txt"]
     }
   ]

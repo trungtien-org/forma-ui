@@ -70,7 +70,7 @@ export function ThemeSpecimenBar({
               }}
               aria-pressed={active}
               className={cn(
-                "forma-mono inline-flex cursor-pointer items-center gap-1.5 border-[var(--forma-border-width)] px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.08em] transition-all",
+                "forma-mono inline-flex cursor-pointer items-center gap-1.5 border-[var(--forma-border-width)] px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.08em] transition-[transform,opacity,background-color,color,border-color,box-shadow]",
                 active
                   ? "bg-[var(--forma-accent)] text-[var(--forma-accent-fg)] border-[var(--forma-border)]"
                   : "bg-[var(--forma-surface)] text-[var(--forma-fg)] border-[var(--forma-border-subtle)] hover:border-[var(--forma-border)] hover:bg-[var(--forma-surface-alt)]",
@@ -113,7 +113,7 @@ export function ThemeSpecimenBar({
                 }}
                 aria-pressed={density === d}
                 className={cn(
-                  "forma-mono cursor-pointer px-2 py-1 text-[10px] font-bold uppercase",
+                  "forma-mono cursor-pointer px-2 py-1 text-[11px] font-bold uppercase",
                   density === d
                     ? "bg-[var(--forma-fg)] text-[var(--forma-bg)]"
                     : "text-[var(--forma-muted)] hover:text-[var(--forma-fg)]",

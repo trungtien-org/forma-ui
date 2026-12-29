@@ -50,7 +50,7 @@ export function ControlCenter({
       </div>
 
       <div className="flex flex-col gap-1.5">
-        <span className="forma-mono text-[10px] font-bold uppercase tracking-[0.1em] text-[var(--forma-muted)]">
+        <span className="forma-mono text-[11px] font-bold uppercase tracking-[0.1em] text-[var(--forma-muted)]">
           01 · MOVEMENT
         </span>
         <div className="grid grid-cols-5 gap-1">
@@ -63,7 +63,7 @@ export function ControlCenter({
                 setTheme(id);
               }}
               className={cn(
-                "forma-mono cursor-pointer border border-[var(--forma-border)] py-1.5 text-[10px] font-bold uppercase",
+                "forma-mono cursor-pointer border border-[var(--forma-border)] py-1.5 text-[11px] font-bold uppercase",
                 theme === id
                   ? "bg-[var(--forma-accent)] text-[var(--forma-accent-fg)]"
                   : "bg-[var(--forma-surface-alt)] text-[var(--forma-fg)] hover:bg-[var(--forma-surface)]",
@@ -76,7 +76,7 @@ export function ControlCenter({
       </div>
 
       <div className="flex flex-col gap-1.5">
-        <span className="forma-mono text-[10px] font-bold uppercase tracking-[0.1em] text-[var(--forma-muted)]">
+        <span className="forma-mono text-[11px] font-bold uppercase tracking-[0.1em] text-[var(--forma-muted)]">
           02 · DENSITY RHYTHM
         </span>
         <div className="grid grid-cols-3 gap-1">
@@ -89,7 +89,7 @@ export function ControlCenter({
                 setDensity(d);
               }}
               className={cn(
-                "forma-mono cursor-pointer border border-[var(--forma-border)] py-1.5 text-[10px] font-bold uppercase",
+                "forma-mono cursor-pointer border border-[var(--forma-border)] py-1.5 text-[11px] font-bold uppercase",
                 density === d
                   ? "bg-[var(--forma-fg)] text-[var(--forma-bg)]"
                   : "bg-[var(--forma-surface-alt)] text-[var(--forma-fg)]",
@@ -108,7 +108,7 @@ export function ControlCenter({
             playSound("keyClick");
             toggleMode();
           }}
-          className="forma-interactive forma-mono bg-[var(--forma-surface-alt)] px-2 py-2 text-[10px] font-bold uppercase"
+          className="forma-interactive forma-mono bg-[var(--forma-surface-alt)] px-2 py-2 text-[11px] font-bold uppercase"
         >
           MODE: {mode.toUpperCase()}
         </button>
@@ -119,7 +119,7 @@ export function ControlCenter({
             toggleGridOverlay();
           }}
           className={cn(
-            "forma-interactive forma-mono px-2 py-2 text-[10px] font-bold uppercase",
+            "forma-interactive forma-mono px-2 py-2 text-[11px] font-bold uppercase",
             gridOverlay
               ? "bg-[var(--forma-accent)] text-[var(--forma-accent-fg)]"
               : "bg-[var(--forma-surface-alt)] text-[var(--forma-fg)]",
@@ -133,7 +133,7 @@ export function ControlCenter({
             toggleSound();
           }}
           className={cn(
-            "forma-interactive forma-mono px-2 py-2 text-[10px] font-bold uppercase",
+            "forma-interactive forma-mono px-2 py-2 text-[11px] font-bold uppercase",
             sound
               ? "bg-[var(--forma-fg)] text-[var(--forma-bg)]"
               : "bg-[var(--forma-surface-alt)] text-[var(--forma-fg)]",

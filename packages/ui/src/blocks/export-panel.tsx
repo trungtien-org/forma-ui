@@ -94,7 +94,7 @@ export function ExportPanel({
                 setFormat(fmt);
               }}
               className={cn(
-                "cursor-pointer px-2.5 py-0.5 text-[10px] font-bold uppercase",
+                "cursor-pointer px-2.5 py-0.5 text-[11px] font-bold uppercase",
                 format === fmt
                   ? "bg-[var(--forma-fg)] text-[var(--forma-bg)]"
                   : "bg-[var(--forma-surface)] text-[var(--forma-fg)]",
@@ -114,14 +114,14 @@ export function ExportPanel({
         <button
           type="button"
           onClick={handleCopy}
-          className="forma-interactive forma-mono bg-[var(--forma-surface)] px-3 py-1.5 text-[10px] font-bold uppercase text-[var(--forma-fg)]"
+          className="forma-interactive forma-mono bg-[var(--forma-surface)] px-3 py-1.5 text-[11px] font-bold uppercase text-[var(--forma-fg)]"
         >
           {copied ? "COPIED ✓" : "COPY SNIPPET"}
         </button>
         <button
           type="button"
           onClick={handleDownload}
-          className="forma-interactive forma-mono bg-[var(--forma-accent)] px-3 py-1.5 text-[10px] font-bold uppercase text-[var(--forma-accent-fg)]"
+          className="forma-interactive forma-mono bg-[var(--forma-accent)] px-3 py-1.5 text-[11px] font-bold uppercase text-[var(--forma-accent-fg)]"
         >
           DOWNLOAD .{format.toUpperCase()}
         </button>

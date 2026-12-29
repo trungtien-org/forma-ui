@@ -94,7 +94,7 @@ export function UptimeHeatmap({
       </div>
 
       <div
-        className="grid gap-[3px]"
+        className="grid gap-1"
         style={{ gridTemplateColumns: "repeat(30, minmax(0, 1fr))" }}
         role="list"
         aria-label="90-day uptime grid"

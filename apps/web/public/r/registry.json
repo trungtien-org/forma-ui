@@ -1,50 +1,51 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "forma-ui",
+  "version": "2.2.0",
   "homepage": "https://trungtien-org.github.io/forma-ui",
   "items": [
     {
       "name": "forma-styles",
       "type": "registry:style",
       "title": "Forma Styles & 5 Graphic Movements",
-      "description": "Core --forma-* CSS tokens, Swiss 12-column exposed grid overlay, density modifiers, and all 5 graphic movements (swiss, bauhaus, brutal, tui, poster) in Light & Dark modes.",
+      "description": "Core --forma-* CSS tokens, Swiss 12-column exposed grid overlay, density modifiers, focus-visible rings, OS reduced-motion support, and all 5 graphic movements (swiss, bauhaus, brutal, tui, poster) in Light & Dark modes.",
       "dependencies": [],
       "registryDependencies": [],
       "files": [
         {
-          "path": "forma-ui/styles/tokens.css",
+          "path": "styles/forma/tokens.css",
           "type": "registry:file",
-          "target": "src/styles/tokens.css"
+          "target": "src/styles/forma/tokens.css"
         },
         {
-          "path": "forma-ui/styles/themes/swiss.css",
+          "path": "styles/forma/themes/swiss.css",
           "type": "registry:file",
-          "target": "src/styles/themes/swiss.css"
+          "target": "src/styles/forma/themes/swiss.css"
         },
         {
-          "path": "forma-ui/styles/themes/bauhaus.css",
+          "path": "styles/forma/themes/bauhaus.css",
           "type": "registry:file",
-          "target": "src/styles/themes/bauhaus.css"
+          "target": "src/styles/forma/themes/bauhaus.css"
         },
         {
-          "path": "forma-ui/styles/themes/brutal.css",
+          "path": "styles/forma/themes/brutal.css",
           "type": "registry:file",
-          "target": "src/styles/themes/brutal.css"
+          "target": "src/styles/forma/themes/brutal.css"
         },
         {
-          "path": "forma-ui/styles/themes/tui.css",
+          "path": "styles/forma/themes/tui.css",
           "type": "registry:file",
-          "target": "src/styles/themes/tui.css"
+          "target": "src/styles/forma/themes/tui.css"
         },
         {
-          "path": "forma-ui/styles/themes/poster.css",
+          "path": "styles/forma/themes/poster.css",
           "type": "registry:file",
-          "target": "src/styles/themes/poster.css"
+          "target": "src/styles/forma/themes/poster.css"
         },
         {
-          "path": "forma-ui/styles/index.css",
+          "path": "styles/forma/index.css",
           "type": "registry:file",
-          "target": "src/styles/index.css"
+          "target": "src/styles/forma/index.css"
         }
       ]
     },
@@ -52,29 +53,29 @@
       "name": "forma-provider",
       "type": "registry:ui",
       "title": "FormaProvider & Mechanical Acoustics",
-      "description": "Context provider managing theme, mode, density, 12-column Swiss grid overlay, reduced motion, scoped stages (target='self'), and SSR-safe Web Audio split-flap/TUI acoustics.",
+      "description": "Context provider managing theme, mode, density, 12-column Swiss grid overlay, OS prefers-reduced-motion sync, scoped stages (target='self'), and SSR-safe Web Audio split-flap/TUI acoustics.",
       "dependencies": [
         "clsx",
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "forma-styles"
+        "https://trungtien-org.github.io/forma-ui/r/forma-styles.json"
       ],
       "files": [
         {
-          "path": "forma-ui/lib/types.ts",
+          "path": "lib/forma/types.ts",
           "type": "registry:lib"
         },
         {
-          "path": "forma-ui/lib/cn.ts",
+          "path": "lib/forma/cn.ts",
           "type": "registry:lib"
         },
         {
-          "path": "forma-ui/lib/sound.ts",
+          "path": "lib/forma/sound.ts",
           "type": "registry:lib"
         },
         {
-          "path": "forma-ui/provider/FormaProvider.tsx",
+          "path": "ui/forma/FormaProvider.tsx",
           "type": "registry:ui"
         }
       ]
@@ -88,11 +89,11 @@
       "registryDependencies": [],
       "files": [
         {
-          "path": "forma-ui/icons/FormaIcon.tsx",
+          "path": "ui/forma/icons/FormaIcon.tsx",
           "type": "registry:ui"
         },
         {
-          "path": "forma-ui/icons/index.ts",
+          "path": "ui/forma/icons/index.ts",
           "type": "registry:ui"
         }
       ]
@@ -106,11 +107,11 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "forma-provider"
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
       ],
       "files": [
         {
-          "path": "forma-ui/components/accordion.tsx",
+          "path": "ui/forma/accordion.tsx",
           "type": "registry:ui"
         }
       ]
@@ -122,12 +123,12 @@
       "description": "Stateful architectural action button transitioning cleanly through idle, loading, success, and error phases with mechanical acoustics.",
       "dependencies": [],
       "registryDependencies": [
-        "forma-provider",
-        "button"
+        "https://trungtien-org.github.io/forma-ui/r/button.json",
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
       ],
       "files": [
         {
-          "path": "forma-ui/components/action-button.tsx",
+          "path": "ui/forma/action-button.tsx",
           "type": "registry:ui"
         }
       ]
@@ -141,12 +142,12 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "forma-provider",
-        "button"
+        "https://trungtien-org.github.io/forma-ui/r/button.json",
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
       ],
       "files": [
         {
-          "path": "forma-ui/components/alert-dialog.tsx",
+          "path": "ui/forma/alert-dialog.tsx",
           "type": "registry:ui"
         }
       ]
@@ -160,11 +161,11 @@
         "class-variance-authority"
       ],
       "registryDependencies": [
-        "forma-provider"
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
       ],
       "files": [
         {
-          "path": "forma-ui/components/alert.tsx",
+          "path": "ui/forma/alert.tsx",
           "type": "registry:ui"
         }
       ]
@@ -176,11 +177,11 @@
       "description": "High-precision tabular-nums numeric counter with smooth stepped interpolation and optional unit/delta readout.",
       "dependencies": [],
       "registryDependencies": [
-        "forma-provider"
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
       ],
       "files": [
         {
-          "path": "forma-ui/components/animated-number.tsx",
+          "path": "ui/forma/animated-number.tsx",
           "type": "registry:ui"
         }
       ]
@@ -192,12 +193,12 @@
       "description": "Swiss exhibition-grade announcement ribbon with index code, live message, optional CTA action, and dismiss control.",
       "dependencies": [],
       "registryDependencies": [
-        "forma-provider",
-        "forma-icons"
+        "https://trungtien-org.github.io/forma-ui/r/forma-icons.json",
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
       ],
       "files": [
         {
-          "path": "forma-ui/components/announcement-bar.tsx",
+          "path": "ui/forma/announcement-bar.tsx",
           "type": "registry:ui"
         }
       ]
@@ -211,11 +212,11 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "forma-provider"
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
       ],
       "files": [
         {
-          "path": "forma-ui/components/avatar.tsx",
+          "path": "ui/forma/avatar.tsx",
           "type": "registry:ui"
         }
       ]
@@ -229,11 +230,11 @@
         "class-variance-authority"
       ],
       "registryDependencies": [
-        "forma-provider"
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
       ],
       "files": [
         {
-          "path": "forma-ui/components/badge.tsx",
+          "path": "ui/forma/badge.tsx",
           "type": "registry:ui"
         }
       ]
@@ -245,11 +246,11 @@
       "description": "Indexed Swiss path trail with monospace slash delimiters.",
       "dependencies": [],
       "registryDependencies": [
-        "forma-provider"
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
       ],
       "files": [
         {
-          "path": "forma-ui/components/breadcrumbs.tsx",
+          "path": "ui/forma/breadcrumbs.tsx",
           "type": "registry:ui"
         }
       ]
@@ -263,11 +264,11 @@
         "class-variance-authority"
       ],
       "registryDependencies": [
-        "forma-provider"
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
       ],
       "files": [
         {
-          "path": "forma-ui/components/button.tsx",
+          "path": "ui/forma/button.tsx",
           "type": "registry:ui"
         }
       ]
@@ -279,11 +280,11 @@
       "description": "Swiss mathematical grid calendar with tabular numerals, ISO month header, today marker, and keyboard-accessible date selection.",
       "dependencies": [],
       "registryDependencies": [
-        "forma-provider"
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
       ],
       "files": [
         {
-          "path": "forma-ui/components/calendar.tsx",
+          "path": "ui/forma/calendar.tsx",
           "type": "registry:ui"
         }
       ]
@@ -295,11 +296,11 @@
       "description": "Swiss architectural container with optional technical index rail, header rule, and footer.",
       "dependencies": [],
       "registryDependencies": [
-        "forma-provider"
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
       ],
       "files": [
         {
-          "path": "forma-ui/components/card.tsx",
+          "path": "ui/forma/card.tsx",
           "type": "registry:ui"
         }
       ]
@@ -311,11 +312,11 @@
       "description": "Exhibition poster slide deck with Swiss numeric index readout (01 / 04), keyboard navigation, and crisp progress bars.",
       "dependencies": [],
       "registryDependencies": [
-        "forma-provider"
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
       ],
       "files": [
         {
-          "path": "forma-ui/components/carousel.tsx",
+          "path": "ui/forma/carousel.tsx",
           "type": "registry:ui"
         }
       ]
@@ -329,12 +330,12 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "forma-provider",
-        "forma-icons"
+        "https://trungtien-org.github.io/forma-ui/r/forma-icons.json",
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
       ],
       "files": [
         {
-          "path": "forma-ui/components/checkbox.tsx",
+          "path": "ui/forma/checkbox.tsx",
           "type": "registry:ui"
         }
       ]
@@ -346,11 +347,11 @@
       "description": "Monospace code specimen with line numbers, language tag, and one-click clipboard copy.",
       "dependencies": [],
       "registryDependencies": [
-        "forma-provider"
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
       ],
       "files": [
         {
-          "path": "forma-ui/components/code-block.tsx",
+          "path": "ui/forma/code-block.tsx",
           "type": "registry:ui"
         }
       ]
@@ -364,11 +365,11 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "forma-provider"
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
       ],
       "files": [
         {
-          "path": "forma-ui/components/collapsible.tsx",
+          "path": "ui/forma/collapsible.tsx",
           "type": "registry:ui"
         }
       ]
@@ -380,11 +381,11 @@
       "description": "Keyboard-first searchable selector with live filtering, metadata codes, and Swiss tabular highlight.",
       "dependencies": [],
       "registryDependencies": [
-        "forma-provider"
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
       ],
       "files": [
         {
-          "path": "forma-ui/components/combobox.tsx",
+          "path": "ui/forma/combobox.tsx",
           "type": "registry:ui"
         }
       ]
@@ -398,11 +399,11 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "forma-provider"
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
       ],
       "files": [
         {
-          "path": "forma-ui/components/context-menu.tsx",
+          "path": "ui/forma/context-menu.tsx",
           "type": "registry:ui"
         }
       ]
@@ -414,11 +415,11 @@
       "description": "Four-block Solari-inspired architectural countdown timer with tabular digits, hairline split hinge, and completion callback.",
       "dependencies": [],
       "registryDependencies": [
-        "forma-provider"
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
       ],
       "files": [
         {
-          "path": "forma-ui/components/countdown.tsx",
+          "path": "ui/forma/countdown.tsx",
           "type": "registry:ui"
         }
       ]
@@ -432,13 +433,13 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "forma-provider",
-        "popover",
-        "calendar"
+        "https://trungtien-org.github.io/forma-ui/r/calendar.json",
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json",
+        "https://trungtien-org.github.io/forma-ui/r/popover.json"
       ],
       "files": [
         {
-          "path": "forma-ui/components/date-picker.tsx",
+          "path": "ui/forma/date-picker.tsx",
           "type": "registry:ui"
         }
       ]
@@ -452,12 +453,12 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "forma-provider",
-        "forma-icons"
+        "https://trungtien-org.github.io/forma-ui/r/forma-icons.json",
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
       ],
       "files": [
         {
-          "path": "forma-ui/components/dialog.tsx",
+          "path": "ui/forma/dialog.tsx",
           "type": "registry:ui"
         }
       ]
@@ -471,12 +472,12 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "forma-provider",
-        "forma-icons"
+        "https://trungtien-org.github.io/forma-ui/r/forma-icons.json",
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
       ],
       "files": [
         {
-          "path": "forma-ui/components/drawer.tsx",
+          "path": "ui/forma/drawer.tsx",
           "type": "registry:ui"
         }
       ]
@@ -490,11 +491,11 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "forma-provider"
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
       ],
       "files": [
         {
-          "path": "forma-ui/components/dropdown-menu.tsx",
+          "path": "ui/forma/dropdown-menu.tsx",
           "type": "registry:ui"
         }
       ]
@@ -506,11 +507,11 @@
       "description": "Coordinate-grid drag-and-drop intake zone with file type badges, byte formatting, and removable queue.",
       "dependencies": [],
       "registryDependencies": [
-        "forma-provider"
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
       ],
       "files": [
         {
-          "path": "forma-ui/components/file-dropzone.tsx",
+          "path": "ui/forma/file-dropzone.tsx",
           "type": "registry:ui"
         }
       ]
@@ -522,12 +523,12 @@
       "description": "Structured Swiss form field wrapper uniting indexed label, required glyph, helper metadata, and high-contrast error state.",
       "dependencies": [],
       "registryDependencies": [
-        "forma-provider",
-        "label"
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json",
+        "https://trungtien-org.github.io/forma-ui/r/label.json"
       ],
       "files": [
         {
-          "path": "forma-ui/components/form-field.tsx",
+          "path": "ui/forma/form-field.tsx",
           "type": "registry:ui"
         }
       ]
@@ -539,12 +540,12 @@
       "description": "Press-and-hold confirmation button with a sharp linear geometric fill gauge for irreversible or high-stakes actions.",
       "dependencies": [],
       "registryDependencies": [
-        "forma-provider",
-        "button"
+        "https://trungtien-org.github.io/forma-ui/r/button.json",
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
       ],
       "files": [
         {
-          "path": "forma-ui/components/hold-button.tsx",
+          "path": "ui/forma/hold-button.tsx",
           "type": "registry:ui"
         }
       ]
@@ -558,11 +559,11 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "forma-provider"
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
       ],
       "files": [
         {
-          "path": "forma-ui/components/hover-card.tsx",
+          "path": "ui/forma/hover-card.tsx",
           "type": "registry:ui"
         }
       ]
@@ -576,12 +577,12 @@
         "class-variance-authority"
       ],
       "registryDependencies": [
-        "button",
-        "forma-provider"
+        "https://trungtien-org.github.io/forma-ui/r/button.json",
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
       ],
       "files": [
         {
-          "path": "forma-ui/components/icon-button.tsx",
+          "path": "ui/forma/icon-button.tsx",
           "type": "registry:ui"
         }
       ]
@@ -593,11 +594,11 @@
       "description": "Composite input frame pairing monospace prefix and suffix addons seamlessly on a shared Swiss hairline border.",
       "dependencies": [],
       "registryDependencies": [
-        "forma-provider"
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
       ],
       "files": [
         {
-          "path": "forma-ui/components/input-group.tsx",
+          "path": "ui/forma/input-group.tsx",
           "type": "registry:ui"
         }
       ]
@@ -609,11 +610,11 @@
       "description": "High-contrast geometric text input with crisp focus ring and optional monospace mode.",
       "dependencies": [],
       "registryDependencies": [
-        "forma-provider"
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
       ],
       "files": [
         {
-          "path": "forma-ui/components/input.tsx",
+          "path": "ui/forma/input.tsx",
           "type": "registry:ui"
         }
       ]
@@ -625,11 +626,11 @@
       "description": "High-density TUI keyboard shortcut badge ([⌘K], [J/K], [ESC]).",
       "dependencies": [],
       "registryDependencies": [
-        "forma-provider"
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
       ],
       "files": [
         {
-          "path": "forma-ui/components/kbd.tsx",
+          "path": "ui/forma/kbd.tsx",
           "type": "registry:ui"
         }
       ]
@@ -641,11 +642,11 @@
       "description": "Typographic field label with optional Swiss index prefix.",
       "dependencies": [],
       "registryDependencies": [
-        "forma-provider"
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
       ],
       "files": [
         {
-          "path": "forma-ui/components/label.tsx",
+          "path": "ui/forma/label.tsx",
           "type": "registry:ui"
         }
       ]
@@ -657,11 +658,11 @@
       "description": "Six-cell aligned tabular verification code input with auto-advance, paste distribution, and backspace navigation.",
       "dependencies": [],
       "registryDependencies": [
-        "forma-provider"
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
       ],
       "files": [
         {
-          "path": "forma-ui/components/otp-input.tsx",
+          "path": "ui/forma/otp-input.tsx",
           "type": "registry:ui"
         }
       ]
@@ -673,11 +674,11 @@
       "description": "Tabular Swiss index pagination control.",
       "dependencies": [],
       "registryDependencies": [
-        "forma-provider"
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
       ],
       "files": [
         {
-          "path": "forma-ui/components/pagination.tsx",
+          "path": "ui/forma/pagination.tsx",
           "type": "registry:ui"
         }
       ]
@@ -691,11 +692,11 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "forma-provider"
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
       ],
       "files": [
         {
-          "path": "forma-ui/components/popover.tsx",
+          "path": "ui/forma/popover.tsx",
           "type": "registry:ui"
         }
       ]
@@ -709,11 +710,11 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "forma-provider"
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
       ],
       "files": [
         {
-          "path": "forma-ui/components/progress.tsx",
+          "path": "ui/forma/progress.tsx",
           "type": "registry:ui"
         }
       ]
@@ -727,11 +728,11 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "forma-provider"
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
       ],
       "files": [
         {
-          "path": "forma-ui/components/radio-group.tsx",
+          "path": "ui/forma/radio-group.tsx",
           "type": "registry:ui"
         }
       ]
@@ -743,11 +744,11 @@
       "description": "Pointer-draggable and keyboard-adjustable Swiss architectural split pane with live ratio telemetry.",
       "dependencies": [],
       "registryDependencies": [
-        "forma-provider"
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
       ],
       "files": [
         {
-          "path": "forma-ui/components/resizable.tsx",
+          "path": "ui/forma/resizable.tsx",
           "type": "registry:ui"
         }
       ]
@@ -761,11 +762,11 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "forma-provider"
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
       ],
       "files": [
         {
-          "path": "forma-ui/components/scroll-area.tsx",
+          "path": "ui/forma/scroll-area.tsx",
           "type": "registry:ui"
         }
       ]
@@ -777,11 +778,11 @@
       "description": "Masked cryptographic key and token field with instant reveal toggle and one-click clipboard copy.",
       "dependencies": [],
       "registryDependencies": [
-        "forma-provider"
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
       ],
       "files": [
         {
-          "path": "forma-ui/components/secret-field.tsx",
+          "path": "ui/forma/secret-field.tsx",
           "type": "registry:ui"
         }
       ]
@@ -795,12 +796,12 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "forma-provider",
-        "forma-icons"
+        "https://trungtien-org.github.io/forma-ui/r/forma-icons.json",
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
       ],
       "files": [
         {
-          "path": "forma-ui/components/select.tsx",
+          "path": "ui/forma/select.tsx",
           "type": "registry:ui"
         }
       ]
@@ -814,11 +815,11 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "forma-provider"
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
       ],
       "files": [
         {
-          "path": "forma-ui/components/separator.tsx",
+          "path": "ui/forma/separator.tsx",
           "type": "registry:ui"
         }
       ]
@@ -832,12 +833,12 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "forma-provider",
-        "forma-icons"
+        "https://trungtien-org.github.io/forma-ui/r/forma-icons.json",
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
       ],
       "files": [
         {
-          "path": "forma-ui/components/sheet.tsx",
+          "path": "ui/forma/sheet.tsx",
           "type": "registry:ui"
         }
       ]
@@ -849,11 +850,11 @@
       "description": "Geometric placeholder shimmer block aligned to Forma surfaces.",
       "dependencies": [],
       "registryDependencies": [
-        "forma-provider"
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
       ],
       "files": [
         {
-          "path": "forma-ui/components/skeleton.tsx",
+          "path": "ui/forma/skeleton.tsx",
           "type": "registry:ui"
         }
       ]
@@ -867,11 +868,11 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "forma-provider"
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
       ],
       "files": [
         {
-          "path": "forma-ui/components/slider.tsx",
+          "path": "ui/forma/slider.tsx",
           "type": "registry:ui"
         }
       ]
@@ -883,11 +884,11 @@
       "description": "Geometric Swiss mechanical activity indicator in ring, cross, or TUI-frame variants with zero soft glow.",
       "dependencies": [],
       "registryDependencies": [
-        "forma-provider"
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
       ],
       "files": [
         {
-          "path": "forma-ui/components/spinner.tsx",
+          "path": "ui/forma/spinner.tsx",
           "type": "registry:ui"
         }
       ]
@@ -901,11 +902,11 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "forma-provider"
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
       ],
       "files": [
         {
-          "path": "forma-ui/components/switch.tsx",
+          "path": "ui/forma/switch.tsx",
           "type": "registry:ui"
         }
       ]
@@ -919,11 +920,11 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "forma-provider"
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
       ],
       "files": [
         {
-          "path": "forma-ui/components/tabs.tsx",
+          "path": "ui/forma/tabs.tsx",
           "type": "registry:ui"
         }
       ]
@@ -935,11 +936,11 @@
       "description": "Keyboard-driven structured tag token editor with Enter/comma commit, duplicate guard, and backspace removal.",
       "dependencies": [],
       "registryDependencies": [
-        "forma-provider"
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
       ],
       "files": [
         {
-          "path": "forma-ui/components/tag-input.tsx",
+          "path": "ui/forma/tag-input.tsx",
           "type": "registry:ui"
         }
       ]
@@ -951,11 +952,11 @@
       "description": "Multi-line structured text input aligned to the Forma baseline grid.",
       "dependencies": [],
       "registryDependencies": [
-        "forma-provider"
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
       ],
       "files": [
         {
-          "path": "forma-ui/components/textarea.tsx",
+          "path": "ui/forma/textarea.tsx",
           "type": "registry:ui"
         }
       ]
@@ -967,12 +968,12 @@
       "description": "Live architectural notification stack with semantic status rails and dismiss controls.",
       "dependencies": [],
       "registryDependencies": [
-        "forma-provider",
-        "forma-icons"
+        "https://trungtien-org.github.io/forma-ui/r/forma-icons.json",
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
       ],
       "files": [
         {
-          "path": "forma-ui/components/toast.tsx",
+          "path": "ui/forma/toast.tsx",
           "type": "registry:ui"
         }
       ]
@@ -986,11 +987,11 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "forma-provider"
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
       ],
       "files": [
         {
-          "path": "forma-ui/components/toggle-group.tsx",
+          "path": "ui/forma/toggle-group.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1004,11 +1005,11 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "forma-provider"
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
       ],
       "files": [
         {
-          "path": "forma-ui/components/tooltip.tsx",
+          "path": "ui/forma/tooltip.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1020,12 +1021,12 @@
       "description": "Technical TUI/Swiss AI agent execution card displaying live status, collapsible thinking trace, tool calls, and stream output.",
       "dependencies": [],
       "registryDependencies": [
-        "forma-provider"
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
       ],
       "files": [
         {
-          "path": "forma-ui/blocks/ai-agent-card.tsx",
-          "type": "registry:block"
+          "path": "ui/forma/ai-agent-card.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -1036,12 +1037,12 @@
       "description": "12-column Swiss architectural application shell featuring a collapsible navigation rail, topbar, main canvas, and status footer.",
       "dependencies": [],
       "registryDependencies": [
-        "forma-provider"
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
       ],
       "files": [
         {
-          "path": "forma-ui/blocks/app-shell.tsx",
-          "type": "registry:block"
+          "path": "ui/forma/app-shell.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -1052,12 +1053,12 @@
       "description": "Bauhaus geometric acoustic player and mechanical Web Audio waveform deck with track presets and animated equalizer columns.",
       "dependencies": [],
       "registryDependencies": [
-        "forma-provider"
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
       ],
       "files": [
         {
-          "path": "forma-ui/blocks/audio-deck.tsx",
-          "type": "registry:block"
+          "path": "ui/forma/audio-deck.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -1068,13 +1069,13 @@
       "description": "High-contrast minimalist Swiss authentication card supporting password sign-in, 6-digit OTP verification, and SSO.",
       "dependencies": [],
       "registryDependencies": [
-        "forma-provider",
-        "otp-input"
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json",
+        "https://trungtien-org.github.io/forma-ui/r/otp-input.json"
       ],
       "files": [
         {
-          "path": "forma-ui/blocks/auth-card.tsx",
-          "type": "registry:block"
+          "path": "ui/forma/auth-card.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -1085,12 +1086,12 @@
       "description": "Kandinsky 1923 Color-Shape Triad (Yellow Triangle, Red Square, Blue Circle) interactive status matrix for Bauhaus and Swiss editorial dashboards.",
       "dependencies": [],
       "registryDependencies": [
-        "forma-provider"
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
       ],
       "files": [
         {
-          "path": "forma-ui/blocks/bauhaus-badge-matrix.tsx",
-          "type": "registry:block"
+          "path": "ui/forma/bauhaus-badge-matrix.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -1101,14 +1102,14 @@
       "description": "Keyboard-first high-density TUI command palette with fuzzy filtering, J/K navigation, group headers, and persistent keybind hint bar.",
       "dependencies": [],
       "registryDependencies": [
-        "forma-provider",
-        "kbd",
-        "forma-icons"
+        "https://trungtien-org.github.io/forma-ui/r/forma-icons.json",
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json",
+        "https://trungtien-org.github.io/forma-ui/r/kbd.json"
       ],
       "files": [
         {
-          "path": "forma-ui/blocks/command-palette-tui.tsx",
-          "type": "registry:block"
+          "path": "ui/forma/command-palette-tui.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -1119,12 +1120,12 @@
       "description": "Tactile Swiss control deck for live-switching graphic movements, Light/Dark polarity, 12-column grid overlay, density, and Web Audio acoustics.",
       "dependencies": [],
       "registryDependencies": [
-        "forma-provider"
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
       ],
       "files": [
         {
-          "path": "forma-ui/blocks/control-center.tsx",
-          "type": "registry:block"
+          "path": "ui/forma/control-center.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -1135,12 +1136,12 @@
       "description": "90-degree Manhattan orthogonal Swiss architecture topology diagram with selectable nodes and live edge telemetry.",
       "dependencies": [],
       "registryDependencies": [
-        "forma-provider"
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
       ],
       "files": [
         {
-          "path": "forma-ui/blocks/data-flow.tsx",
-          "type": "registry:block"
+          "path": "ui/forma/data-flow.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -1151,12 +1152,12 @@
       "description": "High-density Swiss/TUI data grid with live search, column sorting, multi-row selection, pagination, and J/K keyboard focus.",
       "dependencies": [],
       "registryDependencies": [
-        "forma-provider"
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
       ],
       "files": [
         {
-          "path": "forma-ui/blocks/data-table.tsx",
-          "type": "registry:block"
+          "path": "ui/forma/data-table.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -1167,12 +1168,12 @@
       "description": "Continuous kinetic telemetry and typographic marquee ribbon with hover-pause and tabular delta badges.",
       "dependencies": [],
       "registryDependencies": [
-        "forma-provider"
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
       ],
       "files": [
         {
-          "path": "forma-ui/blocks/data-ticker-bar.tsx",
-          "type": "registry:block"
+          "path": "ui/forma/data-ticker-bar.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -1183,13 +1184,13 @@
       "description": "Asymmetric Swiss/Exhibition poster card with oversized issue numeral, vertical coordinate strip, and geometric specimen block.",
       "dependencies": [],
       "registryDependencies": [
-        "forma-provider",
-        "badge"
+        "https://trungtien-org.github.io/forma-ui/r/badge.json",
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
       ],
       "files": [
         {
-          "path": "forma-ui/blocks/editorial-poster-card.tsx",
-          "type": "registry:block"
+          "path": "ui/forma/editorial-poster-card.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -1200,12 +1201,12 @@
       "description": "Bloomberg/TUI step-by-step agent execution waterfall showing millisecond spans, token metrics, and inspectable payloads.",
       "dependencies": [],
       "registryDependencies": [
-        "forma-provider"
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
       ],
       "files": [
         {
-          "path": "forma-ui/blocks/execution-trace.tsx",
-          "type": "registry:block"
+          "path": "ui/forma/execution-trace.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -1216,12 +1217,12 @@
       "description": "Multi-format architectural artifact exporter for SVG, JSON tokens, and CSS variables with live code preview and download.",
       "dependencies": [],
       "registryDependencies": [
-        "forma-provider"
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
       ],
       "files": [
         {
-          "path": "forma-ui/blocks/export-panel.tsx",
-          "type": "registry:block"
+          "path": "ui/forma/export-panel.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -1232,12 +1233,12 @@
       "description": "Architectural floating quick-command dock with keyboard shortcut hints, active state bar, and tactile feedback.",
       "dependencies": [],
       "registryDependencies": [
-        "forma-provider"
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
       ],
       "files": [
         {
-          "path": "forma-ui/blocks/floating-dock.tsx",
-          "type": "registry:block"
+          "path": "ui/forma/floating-dock.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -1248,12 +1249,12 @@
       "description": "Swiss precision Pomodoro chronometer pairing a geometric SVG progress ring, tabular MM:SS readout, and preset sprint controls.",
       "dependencies": [],
       "registryDependencies": [
-        "forma-provider"
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
       ],
       "files": [
         {
-          "path": "forma-ui/blocks/focus-timer.tsx",
-          "type": "registry:block"
+          "path": "ui/forma/focus-timer.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -1264,12 +1265,12 @@
       "description": "Numbered Swiss physical archive dossier tabs with crisp stacked folder index switching.",
       "dependencies": [],
       "registryDependencies": [
-        "forma-provider"
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
       ],
       "files": [
         {
-          "path": "forma-ui/blocks/folder-deck.tsx",
-          "type": "registry:block"
+          "path": "ui/forma/folder-deck.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -1280,12 +1281,12 @@
       "description": "Multi-room Swiss/TUI messaging workspace with live room switcher, slash command handling, and message composition.",
       "dependencies": [],
       "registryDependencies": [
-        "forma-provider"
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
       ],
       "files": [
         {
-          "path": "forma-ui/blocks/full-chat.tsx",
-          "type": "registry:block"
+          "path": "ui/forma/full-chat.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -1296,13 +1297,13 @@
       "description": "High-density Swiss/TUI sortable data table with fixed zero-padded index rail, tabular numeric alignment, live filter, and J/K keyboard row navigation.",
       "dependencies": [],
       "registryDependencies": [
-        "forma-provider",
-        "kbd"
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json",
+        "https://trungtien-org.github.io/forma-ui/r/kbd.json"
       ],
       "files": [
         {
-          "path": "forma-ui/blocks/index-table.tsx",
-          "type": "registry:block"
+          "path": "ui/forma/index-table.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -1313,12 +1314,12 @@
       "description": "Executable TUI command shell supporting live theme switching, grid inspection, system status, and custom command handlers.",
       "dependencies": [],
       "registryDependencies": [
-        "forma-provider"
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
       ],
       "files": [
         {
-          "path": "forma-ui/blocks/interactive-terminal.tsx",
-          "type": "registry:block"
+          "path": "ui/forma/interactive-terminal.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -1329,12 +1330,12 @@
       "description": "Numbered Swiss 01/02/03 editorial kanban board with live card transfers across columns and quick card creation.",
       "dependencies": [],
       "registryDependencies": [
-        "forma-provider"
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
       ],
       "files": [
         {
-          "path": "forma-ui/blocks/kanban-board.tsx",
-          "type": "registry:block"
+          "path": "ui/forma/kanban-board.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -1345,13 +1346,13 @@
       "description": "Interactive Swiss exhibition 404 screen powered by a live Solari SplitFlapBoard, diagnostic codes, and route recovery triggers.",
       "dependencies": [],
       "registryDependencies": [
-        "forma-provider",
-        "split-flap-board"
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json",
+        "https://trungtien-org.github.io/forma-ui/r/split-flap-board.json"
       ],
       "files": [
         {
-          "path": "forma-ui/blocks/kinetic-404.tsx",
-          "type": "registry:block"
+          "path": "ui/forma/kinetic-404.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -1362,12 +1363,12 @@
       "description": "Interactive kinetic display typography preserving Vietnamese stacked diacritics via word-level motion choreography (wave, shear, track-expand, split-invert).",
       "dependencies": [],
       "registryDependencies": [
-        "forma-provider"
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
       ],
       "files": [
         {
-          "path": "forma-ui/blocks/kinetic-headline.tsx",
-          "type": "registry:block"
+          "path": "ui/forma/kinetic-headline.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -1378,12 +1379,12 @@
       "description": "Ranked Swiss index standings table with geometric rank badges, delta indicators, and proportional magnitude tracks.",
       "dependencies": [],
       "registryDependencies": [
-        "forma-provider"
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
       ],
       "files": [
         {
-          "path": "forma-ui/blocks/leaderboard.tsx",
-          "type": "registry:block"
+          "path": "ui/forma/leaderboard.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -1394,12 +1395,12 @@
       "description": "Kunsthalle exhibition-inspired asymmetric Bento showcase grid with oversized Swiss display numerals and architectural callouts.",
       "dependencies": [],
       "registryDependencies": [
-        "forma-provider"
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
       ],
       "files": [
         {
-          "path": "forma-ui/blocks/marketing-showcase.tsx",
-          "type": "registry:block"
+          "path": "ui/forma/marketing-showcase.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -1410,12 +1411,12 @@
       "description": "Tabular Swiss KPI display with baseline rule, delta percentage badge, and crisp geometric SVG sparkline.",
       "dependencies": [],
       "registryDependencies": [
-        "forma-provider"
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
       ],
       "files": [
         {
-          "path": "forma-ui/blocks/metric-specimen.tsx",
-          "type": "registry:block"
+          "path": "ui/forma/metric-specimen.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -1426,12 +1427,12 @@
       "description": "Filterable Swiss operational notification hub with unread badge counter, severity tags, and mark-all-read control.",
       "dependencies": [],
       "registryDependencies": [
-        "forma-provider"
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
       ],
       "files": [
         {
-          "path": "forma-ui/blocks/notification-center.tsx",
-          "type": "registry:block"
+          "path": "ui/forma/notification-center.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -1442,12 +1443,12 @@
       "description": "Curated architectural swatch selector spanning Swiss Signal, Kandinsky Triad, Neo-Brutal High-Contrast, TUI Amber, and Kunsthalle Vermilion.",
       "dependencies": [],
       "registryDependencies": [
-        "forma-provider"
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
       ],
       "files": [
         {
-          "path": "forma-ui/blocks/palette-picker.tsx",
-          "type": "registry:block"
+          "path": "ui/forma/palette-picker.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -1458,12 +1459,12 @@
       "description": "Three-tier razor-sharp Swiss column pricing matrix with Monthly/Annual billing toggle, featured badge, and specification list.",
       "dependencies": [],
       "registryDependencies": [
-        "forma-provider"
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
       ],
       "files": [
         {
-          "path": "forma-ui/blocks/pricing-table.tsx",
-          "type": "registry:block"
+          "path": "ui/forma/pricing-table.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -1474,12 +1475,12 @@
       "description": "Numbered technical engineering checklist with live completion ratio bar, interactive toggle states, and inline item append.",
       "dependencies": [],
       "registryDependencies": [
-        "forma-provider"
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
       ],
       "files": [
         {
-          "path": "forma-ui/blocks/project-checklist.tsx",
-          "type": "registry:block"
+          "path": "ui/forma/project-checklist.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -1490,12 +1491,12 @@
       "description": "Indexed Swiss catalog of reusable AI prompts with category codes, instant filtering, and one-click clipboard copy.",
       "dependencies": [],
       "registryDependencies": [
-        "forma-provider"
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
       ],
       "files": [
         {
-          "path": "forma-ui/blocks/prompt-library.tsx",
-          "type": "registry:block"
+          "path": "ui/forma/prompt-library.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -1506,12 +1507,12 @@
       "description": "Multi-step numbered 01→04 Swiss architectural wizard with progress step bar, single-choice cards, and live summary receipt.",
       "dependencies": [],
       "registryDependencies": [
-        "forma-provider"
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
       ],
       "files": [
         {
-          "path": "forma-ui/blocks/questionnaire.tsx",
-          "type": "registry:block"
+          "path": "ui/forma/questionnaire.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -1519,15 +1520,15 @@
       "name": "split-flap-board",
       "type": "registry:block",
       "title": "SplitFlapBoard",
-      "description": "Authentic Solari di Udine / Vestaboard mechanical split-flap display with 3D top/bottom hinged character flips, color chips, wave/classic choreography, and Web Audio clack acoustics.",
+      "description": "Authentic Solari di Udine / Vestaboard mechanical split-flap display with 3D top/bottom hinged character flips, color chips, wave/classic choreography, movement-aware chassis tokens, and Web Audio clack acoustics.",
       "dependencies": [],
       "registryDependencies": [
-        "forma-provider"
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
       ],
       "files": [
         {
-          "path": "forma-ui/blocks/split-flap-board.tsx",
-          "type": "registry:block"
+          "path": "ui/forma/split-flap-board.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -1538,15 +1539,15 @@
       "description": "Interactive Live Split-Flap Departure & Status Studio with Zürich HB, Cloud Deploy, Hanoi-Saigon Express, and Exhibition presets plus live message composer and color chip painter.",
       "dependencies": [],
       "registryDependencies": [
-        "forma-provider",
-        "split-flap-board",
-        "button",
-        "badge"
+        "https://trungtien-org.github.io/forma-ui/r/badge.json",
+        "https://trungtien-org.github.io/forma-ui/r/button.json",
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json",
+        "https://trungtien-org.github.io/forma-ui/r/split-flap-board.json"
       ],
       "files": [
         {
-          "path": "forma-ui/blocks/split-flap-studio.tsx",
-          "type": "registry:block"
+          "path": "ui/forma/split-flap-studio.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -1557,12 +1558,12 @@
       "description": "Multi-segment Swiss architectural proportion bar with tabular percentage legend and bold numeric summary.",
       "dependencies": [],
       "registryDependencies": [
-        "forma-provider"
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
       ],
       "files": [
         {
-          "path": "forma-ui/blocks/stat-bar.tsx",
-          "type": "registry:block"
+          "path": "ui/forma/stat-bar.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -1573,12 +1574,12 @@
       "description": "Swiss information-design SVG chart supporting bar, line, and area modes with crisp gridlines and interactive point readout.",
       "dependencies": [],
       "registryDependencies": [
-        "forma-provider"
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
       ],
       "files": [
         {
-          "path": "forma-ui/blocks/swiss-chart.tsx",
-          "type": "registry:block"
+          "path": "ui/forma/swiss-chart.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -1589,12 +1590,12 @@
       "description": "Josef Müller-Brockmann exposed 12-column mathematical grid system with coordinate rulers, DIN √2 aspect guides, and architectural index markers.",
       "dependencies": [],
       "registryDependencies": [
-        "forma-provider"
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
       ],
       "files": [
         {
-          "path": "forma-ui/blocks/swiss-grid-system.tsx",
-          "type": "registry:block"
+          "path": "ui/forma/swiss-grid-system.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -1605,16 +1606,16 @@
       "description": "Interactive Swiss & Bauhaus Exhibition Poster Composer with live Müller-Brockmann 12-column grid, Kandinsky geometric overlays, DIN aspect ratio, and instant SVG export.",
       "dependencies": [],
       "registryDependencies": [
-        "forma-provider",
-        "button",
-        "input",
-        "switch",
-        "forma-icons"
+        "https://trungtien-org.github.io/forma-ui/r/button.json",
+        "https://trungtien-org.github.io/forma-ui/r/forma-icons.json",
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json",
+        "https://trungtien-org.github.io/forma-ui/r/input.json",
+        "https://trungtien-org.github.io/forma-ui/r/switch.json"
       ],
       "files": [
         {
-          "path": "forma-ui/blocks/swiss-poster-composer.tsx",
-          "type": "registry:block"
+          "path": "ui/forma/swiss-poster-composer.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -1625,12 +1626,12 @@
       "description": "Authentic Hans Hilfiker (1944/1953) SBB Swiss Federal Railways station clock with 58.5-second sweep, 1.5-second pause at 12:00, and synchronous minute-hand impulse jump.",
       "dependencies": [],
       "registryDependencies": [
-        "forma-provider"
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
       ],
       "files": [
         {
-          "path": "forma-ui/blocks/swiss-railway-clock.tsx",
-          "type": "registry:block"
+          "path": "ui/forma/swiss-railway-clock.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -1641,18 +1642,18 @@
       "description": "Full-app Swiss/Bauhaus Design Agency & Exhibition Portfolio template with interactive archive filtering, kinetic headline, Bauhaus triad metrics, and live studio clock.",
       "dependencies": [],
       "registryDependencies": [
-        "forma-provider",
-        "kinetic-headline",
-        "bauhaus-badge-matrix",
-        "editorial-poster-card",
-        "swiss-railway-clock",
-        "badge",
-        "button"
+        "https://trungtien-org.github.io/forma-ui/r/badge.json",
+        "https://trungtien-org.github.io/forma-ui/r/bauhaus-badge-matrix.json",
+        "https://trungtien-org.github.io/forma-ui/r/button.json",
+        "https://trungtien-org.github.io/forma-ui/r/editorial-poster-card.json",
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json",
+        "https://trungtien-org.github.io/forma-ui/r/kinetic-headline.json",
+        "https://trungtien-org.github.io/forma-ui/r/swiss-railway-clock.json"
       ],
       "files": [
         {
-          "path": "forma-ui/blocks/template-agency-portfolio.tsx",
-          "type": "registry:block"
+          "path": "ui/forma/template-agency-portfolio.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -1663,17 +1664,17 @@
       "description": "Full-app High-Density Financial & DevOps TUI Terminal template with keyboard-navigable IndexTable, multi-pane embedded TuiPanes, live log stream, and persistent TuiStatusBar.",
       "dependencies": [],
       "registryDependencies": [
-        "forma-provider",
-        "index-table",
-        "tui-pane",
-        "tui-status-bar",
-        "badge",
-        "button"
+        "https://trungtien-org.github.io/forma-ui/r/badge.json",
+        "https://trungtien-org.github.io/forma-ui/r/button.json",
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json",
+        "https://trungtien-org.github.io/forma-ui/r/index-table.json",
+        "https://trungtien-org.github.io/forma-ui/r/tui-pane.json",
+        "https://trungtien-org.github.io/forma-ui/r/tui-status-bar.json"
       ],
       "files": [
         {
-          "path": "forma-ui/blocks/template-financial-tui.tsx",
-          "type": "registry:block"
+          "path": "ui/forma/template-financial-tui.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -1684,18 +1685,38 @@
       "description": "Full-app Realtime Flight & Cloud Deploy Split-Flap Operations Board template with Vestaboard schedule, SBB clock (1x/6x cycle), live deploy triggers, and status ticker.",
       "dependencies": [],
       "registryDependencies": [
-        "forma-provider",
-        "split-flap-board",
-        "swiss-railway-clock",
-        "data-ticker-bar",
-        "metric-specimen",
-        "button",
-        "badge"
+        "https://trungtien-org.github.io/forma-ui/r/badge.json",
+        "https://trungtien-org.github.io/forma-ui/r/button.json",
+        "https://trungtien-org.github.io/forma-ui/r/data-ticker-bar.json",
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json",
+        "https://trungtien-org.github.io/forma-ui/r/metric-specimen.json",
+        "https://trungtien-org.github.io/forma-ui/r/split-flap-board.json",
+        "https://trungtien-org.github.io/forma-ui/r/swiss-railway-clock.json"
       ],
       "files": [
         {
-          "path": "forma-ui/blocks/template-ops-splitflap.tsx",
-          "type": "registry:block"
+          "path": "ui/forma/template-ops-splitflap.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "template-tui-portfolio",
+      "type": "registry:block",
+      "title": "TemplateTuiPortfolio",
+      "description": "Full-app Terminal Portfolio template with interactive command shell (whoami, projects, stack, timeline, contact), project inspector pane, keyboard quick-tabs, and persistent TUI status bar.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/forma-ui/r/badge.json",
+        "https://trungtien-org.github.io/forma-ui/r/button.json",
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json",
+        "https://trungtien-org.github.io/forma-ui/r/tui-pane.json",
+        "https://trungtien-org.github.io/forma-ui/r/tui-status-bar.json"
+      ],
+      "files": [
+        {
+          "path": "ui/forma/template-tui-portfolio.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -1706,13 +1727,13 @@
       "description": "Drop-in live control bar for switching Forma's 5 graphic movements, Light/Dark mode, exposed Swiss Grid overlay, density, and mechanical sound.",
       "dependencies": [],
       "registryDependencies": [
-        "forma-provider",
-        "forma-icons"
+        "https://trungtien-org.github.io/forma-ui/r/forma-icons.json",
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
       ],
       "files": [
         {
-          "path": "forma-ui/blocks/theme-specimen-bar.tsx",
-          "type": "registry:block"
+          "path": "ui/forma/theme-specimen-bar.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -1723,12 +1744,12 @@
       "description": "Swiss vertical grid-axis chronology with tabular ISO timestamps, status squares, and filterable operational milestones.",
       "dependencies": [],
       "registryDependencies": [
-        "forma-provider"
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
       ],
       "files": [
         {
-          "path": "forma-ui/blocks/timeline.tsx",
-          "type": "registry:block"
+          "path": "ui/forma/timeline.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -1739,12 +1760,12 @@
       "description": "High-density terminal panel with embedded top-border title (┌─[ TITLE ]─┐), focus border state, and shortcut badge.",
       "dependencies": [],
       "registryDependencies": [
-        "forma-provider"
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
       ],
       "files": [
         {
-          "path": "forma-ui/blocks/tui-pane.tsx",
-          "type": "registry:block"
+          "path": "ui/forma/tui-pane.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -1755,13 +1776,13 @@
       "description": "Persistent Ratatui/Lazygit-style terminal control bar with mode pill, pane breadcrumb, contextual keyboard hints, and live telemetry.",
       "dependencies": [],
       "registryDependencies": [
-        "forma-provider",
-        "kbd"
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json",
+        "https://trungtien-org.github.io/forma-ui/r/kbd.json"
       ],
       "files": [
         {
-          "path": "forma-ui/blocks/tui-status-bar.tsx",
-          "type": "registry:block"
+          "path": "ui/forma/tui-status-bar.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -1772,12 +1793,12 @@
       "description": "90-day crisp geometric operational availability matrix with hover/focus day inspection and SLA percentage readout.",
       "dependencies": [],
       "registryDependencies": [
-        "forma-provider"
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
       ],
       "files": [
         {
-          "path": "forma-ui/blocks/uptime-heatmap.tsx",
-          "type": "registry:block"
+          "path": "ui/forma/uptime-heatmap.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -1788,12 +1809,12 @@
       "description": "Swiss meteorological telemetry card featuring an SVG wind vector compass, barometric pressure, hourly strip, and °C/°F unit switcher.",
       "dependencies": [],
       "registryDependencies": [
-        "forma-provider"
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
       ],
       "files": [
         {
-          "path": "forma-ui/blocks/weather-grid-card.tsx",
-          "type": "registry:block"
+          "path": "ui/forma/weather-grid-card.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -1804,12 +1825,12 @@
       "description": "TUI and Neo-Brutal desktop window container with embedded header chrome, collapse/expand toggles, and status bar.",
       "dependencies": [],
       "registryDependencies": [
-        "forma-provider"
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
       ],
       "files": [
         {
-          "path": "forma-ui/blocks/window-frame.tsx",
-          "type": "registry:block"
+          "path": "ui/forma/window-frame.tsx",
+          "type": "registry:ui"
         }
       ]
     }

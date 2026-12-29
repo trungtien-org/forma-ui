@@ -85,7 +85,7 @@ export function FolderDeck({
 
       {active ? (
         <div className="forma-frame flex flex-col gap-3 bg-[var(--forma-surface)] p-5">
-          <div className="forma-mono flex items-center justify-between text-[10px] font-bold uppercase text-[var(--forma-muted)]">
+          <div className="forma-mono flex items-center justify-between text-[11px] font-bold uppercase text-[var(--forma-muted)]">
             <span>ARCHIVE FILE // {active.code}</span>
             <span className="text-[var(--forma-accent)]">{active.meta}</span>
           </div>

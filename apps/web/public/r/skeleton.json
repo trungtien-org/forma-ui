@@ -6,13 +6,13 @@
   "description": "Geometric placeholder shimmer block aligned to Forma surfaces.",
   "dependencies": [],
   "registryDependencies": [
-    "forma-provider"
+    "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
   ],
   "files": [
     {
-      "path": "forma-ui/components/skeleton.tsx",
+      "path": "ui/forma/skeleton.tsx",
       "type": "registry:ui",
-      "content": "/**\n * @registry\n * name=\"skeleton\"\n * type=\"ui\"\n * title=\"Skeleton\"\n * description=\"Geometric placeholder shimmer block aligned to Forma surfaces.\"\n * dependencies=\"\"\n * registryDependencies=\"forma-provider\"\n */\nimport * as React from \"react\";\nimport { cn } from \"../lib/cn\";\n\nexport function Skeleton({\n  className,\n  ...props\n}: React.HTMLAttributes<HTMLDivElement>) {\n  return (\n    <div\n      aria-hidden=\"true\"\n      className={cn(\n        \"forma-skeleton border border-[var(--forma-border-subtle)] rounded-[var(--forma-radius)]\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n"
+      "content": "/**\n * @registry\n * name=\"skeleton\"\n * type=\"ui\"\n * title=\"Skeleton\"\n * description=\"Geometric placeholder shimmer block aligned to Forma surfaces.\"\n * dependencies=\"\"\n * registryDependencies=\"forma-provider\"\n */\nimport * as React from \"react\";\nimport { cn } from \"@/lib/forma/cn\";\n\nexport function Skeleton({\n  className,\n  ...props\n}: React.HTMLAttributes<HTMLDivElement>) {\n  return (\n    <div\n      aria-hidden=\"true\"\n      className={cn(\n        \"forma-skeleton border border-[var(--forma-border-subtle)] rounded-[var(--forma-radius)]\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n"
     }
   ]
 }

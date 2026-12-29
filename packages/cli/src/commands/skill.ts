@@ -41,7 +41,7 @@ export interface SkillCommandOptions {
   print: boolean;
 }
 
-function getModuleDir(): string {
+export function getModuleDir(): string {
   try {
     return path.dirname(fileURLToPath(import.meta.url));
   } catch {
@@ -50,7 +50,21 @@ function getModuleDir(): string {
 }
 
 export function findSkillsRootDir(cwd: string = process.cwd()): string | null {
-  const roots = [cwd, getModuleDir()];
+  const modDir = getModuleDir();
+
+  // 1. Standalone bundled assets inside packages/cli/dist/assets/skills (works anywhere, e.g. /tmp)
+  const bundledCandidates = [
+    path.join(modDir, "assets", "skills"),
+    path.join(modDir, "..", "assets", "skills"),
+  ];
+  for (const candidate of bundledCandidates) {
+    if (fs.existsSync(path.join(candidate, "catalog.json"))) {
+      return candidate;
+    }
+  }
+
+  // 2. Monorepo / local workspace lookup
+  const roots = [cwd, modDir];
   const visited = new Set<string>();
 
   for (const start of roots) {
@@ -73,25 +87,49 @@ export function findSkillsRootDir(cwd: string = process.cwd()): string | null {
 }
 
 export function findLocalRegistryDir(cwd: string = process.cwd()): string | null {
-  const roots = [cwd, getModuleDir()];
-  const visited = new Set<string>();
+  const modDir = getModuleDir();
 
-  for (const start of roots) {
+  // 1. Monorepo apps/web/public/r when explicitly inside the repo
+  const cwdRoots = [cwd];
+  const visitedCwd = new Set<string>();
+  for (const start of cwdRoots) {
     let current = path.resolve(start);
-    for (let depth = 0; depth < 8; depth++) {
-      if (visited.has(current)) break;
-      visited.add(current);
-
+    for (let depth = 0; depth < 6; depth++) {
+      if (visitedCwd.has(current)) break;
+      visitedCwd.add(current);
       const candidate = path.join(current, "apps", "web", "public", "r");
       if (fs.existsSync(path.join(candidate, "registry.json"))) {
         return candidate;
       }
-
       const parent = path.dirname(current);
       if (parent === current) break;
       current = parent;
     }
   }
+
+  // 2. Standalone bundled assets inside packages/cli/dist/assets/r (works from /tmp or global install)
+  const bundledCandidates = [
+    path.join(modDir, "assets", "r"),
+    path.join(modDir, "..", "assets", "r"),
+  ];
+  for (const candidate of bundledCandidates) {
+    if (fs.existsSync(path.join(candidate, "registry.json"))) {
+      return candidate;
+    }
+  }
+
+  // 3. Fallback walk up from module dir
+  let current = path.resolve(modDir);
+  for (let depth = 0; depth < 8; depth++) {
+    const candidate = path.join(current, "apps", "web", "public", "r");
+    if (fs.existsSync(path.join(candidate, "registry.json"))) {
+      return candidate;
+    }
+    const parent = path.dirname(current);
+    if (parent === current) break;
+    current = parent;
+  }
+
   return null;
 }
 
@@ -115,8 +153,8 @@ export function loadSkillCatalog(cwd: string = process.cwd()): {
   return {
     skillsRoot: null,
     catalog: {
-      version: "1.0.0",
-      updated: "2026-12-28",
+      version: "2.2.0",
+      updated: "2026-12-29",
       repo: "trungtien-org/forma-ui",
       total: 0,
       counts: { executable: 0, playbook: 0 },
@@ -139,7 +177,12 @@ export function loadModularSkill(
   );
   if (!entry) return null;
 
-  const fullPath = path.resolve(skillsRoot, "..", entry.path);
+  // Support both monorepo paths ("skills/forma-*/SKILL.md") and bundled skillsRoot
+  const relFromSkills = entry.path.replace(/^skills[\\/]/, "");
+  const directPath = path.join(skillsRoot, relFromSkills);
+  const parentPath = path.resolve(skillsRoot, "..", entry.path);
+  const fullPath = fs.existsSync(directPath) ? directPath : parentPath;
+
   if (!fs.existsSync(fullPath)) return null;
   return {
     entry,
@@ -172,7 +215,9 @@ export async function handleSkillCommand(opts: SkillCommandOptions): Promise<voi
     for (const s of catalog.skills) {
       console.log(`  ${s.name.padEnd(28)} [${s.kind.padEnd(10)}]  ${s.title}`);
     }
-    console.log(`\nInstall: npx @forma-ui/cli skill add <slug> [--claude]\n`);
+    console.log(
+      `\nInstall: node packages/cli/dist/index.js skill add <slug> [--claude]\n`,
+    );
     return;
   }
 
@@ -190,7 +235,7 @@ export async function handleSkillCommand(opts: SkillCommandOptions): Promise<voi
 
   if (action === "add" || action === "install") {
     if (!skillsRoot) {
-      console.error("[forma-ui] Could not locate local skills/ catalog.");
+      console.error("[forma-ui] Could not locate bundled or local skills/ catalog.");
       process.exitCode = 1;
       return;
     }

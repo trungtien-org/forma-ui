@@ -48,7 +48,7 @@ export function TuiPane({
             ┌─[ {title} ]─┐
           </span>
         </div>
-        <div className="flex items-center gap-2 shrink-0 text-[10px] text-[var(--forma-muted)]">
+        <div className="flex items-center gap-2 shrink-0 text-[11px] text-[var(--forma-muted)]">
           {meta ? <span>{meta}</span> : null}
           {shortcut ? (
             <span className="border border-[var(--forma-border)] px-1 py-0.25 text-[var(--forma-fg)] font-bold">

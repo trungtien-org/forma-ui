@@ -1,5 +1,5 @@
 /* Movement 02 — BAUHAUS DESSAU 1925 (Wassily Kandinsky · Herbert Bayer · Walter Gropius)
- * Warm archival Dessau paper, structural 2.5px ink rules, Mondrian/Bauhaus asymmetric
+ * Warm archival Dessau paper, structural 2px ink rules, Mondrian/Bauhaus asymmetric
  * color-block geometry & Kandinsky primary triad (Red Square · Yellow Triangle · Blue Circle).
  * Deliberately ZERO black offset drop shadows on frames to stay completely distinct from Brutal.
  */
@@ -7,7 +7,7 @@
 [data-forma-theme="bauhaus"],
 [data-forma-theme="bauhaus"][data-forma-mode="light"] {
   --forma-radius: 0px;
-  --forma-border-width: 2.5px;
+  --forma-border-width: 2px;
   --forma-shadow: none;
   --forma-shadow-hover: inset 0 -4px 0 0 #1d4ed8;
   --forma-shadow-active: none;
@@ -18,9 +18,9 @@
   --forma-surface: #fbf5e6;
   --forma-surface-alt: #e8dab8;
   --forma-fg: #141210;
-  --forma-muted: #50493b;
+  --forma-muted: #4b4437;
   --forma-border: #141210;
-  --forma-border-subtle: rgba(20, 18, 16, 0.32);
+  --forma-border-subtle: rgba(20, 18, 16, 0.34);
   --forma-border-strong: #141210;
 
   /* Kandinsky Primary Triad: Red Square, Blue Circle, Yellow Triangle */
@@ -30,11 +30,24 @@
   --forma-secondary-fg: #ffffff;
   --forma-tertiary: #f2c200;
   --forma-tertiary-fg: #141210;
+  --forma-focus-ring: #1d4ed8;
 
   --forma-success: #15803d;
-  --forma-warning: #d97706;
+  --forma-warning: #b45309;
   --forma-danger: #d62828;
   --forma-info: #1d4ed8;
+
+  /* Bauhaus Dessau warm architectural Split-Flap chassis with Kandinsky primary accents */
+  --forma-flap-chassis-bg: #1e1914;
+  --forma-flap-chassis-border: #141210;
+  --forma-flap-cell-bg: #2a231c;
+  --forma-flap-cell-top: #342c23;
+  --forma-flap-cell-bottom: #211c16;
+  --forma-flap-cell-border: #4a3f33;
+  --forma-flap-fg: #fbf5e6;
+  --forma-flap-muted: #d6c8ab;
+  --forma-flap-accent: #f2c200;
+  --forma-flap-rivet: #d62828;
 
   --forma-grid-line: rgba(29, 78, 216, 0.16);
   --forma-grid-baseline: rgba(20, 18, 16, 0.07);
@@ -45,27 +58,27 @@
 
   --forma-display-transform: none;
   --forma-display-tracking: -0.02em;
-  --forma-display-leading: 1.1;
+  --forma-display-leading: 1.12;
   --forma-display-weight: 800;
 }
 
 [data-forma-theme="bauhaus"][data-forma-mode="dark"] {
   --forma-radius: 0px;
-  --forma-border-width: 2.5px;
+  --forma-border-width: 2px;
   --forma-shadow: none;
   --forma-shadow-hover: inset 0 -4px 0 0 #f2c200;
   --forma-shadow-active: none;
   --forma-press-x: 0px;
   --forma-press-y: 2px;
 
-  --forma-bg: #1a1713;
-  --forma-surface: #231f19;
-  --forma-surface-alt: #2e2920;
+  --forma-bg: #181511;
+  --forma-surface: #221e18;
+  --forma-surface-alt: #2d271f;
   --forma-fg: #f5ebd6;
-  --forma-muted: #b8ad96;
-  --forma-border: #f5ebd6;
-  --forma-border-subtle: rgba(245, 235, 214, 0.28);
-  --forma-border-strong: #ffffff;
+  --forma-muted: #c2b69e;
+  --forma-border: #e6dac2;
+  --forma-border-subtle: rgba(230, 218, 194, 0.28);
+  --forma-border-strong: #f5ebd6;
 
   --forma-accent: #e63939;
   --forma-accent-fg: #ffffff;
@@ -73,11 +86,23 @@
   --forma-secondary-fg: #ffffff;
   --forma-tertiary: #f2c200;
   --forma-tertiary-fg: #141210;
+  --forma-focus-ring: #f2c200;
 
   --forma-success: #22c55e;
   --forma-warning: #f2c200;
   --forma-danger: #ef4444;
   --forma-info: #60a5fa;
+
+  --forma-flap-chassis-bg: #14110e;
+  --forma-flap-chassis-border: #f2c200;
+  --forma-flap-cell-bg: #221d17;
+  --forma-flap-cell-top: #2c251d;
+  --forma-flap-cell-bottom: #191510;
+  --forma-flap-cell-border: #463c30;
+  --forma-flap-fg: #f5ebd6;
+  --forma-flap-muted: #c2b69e;
+  --forma-flap-accent: #f2c200;
+  --forma-flap-rivet: #2563eb;
 
   --forma-grid-line: rgba(242, 194, 0, 0.18);
   --forma-grid-baseline: rgba(245, 235, 214, 0.05);
@@ -88,15 +113,61 @@
 
   --forma-display-transform: none;
   --forma-display-tracking: -0.02em;
-  --forma-display-leading: 1.1;
+  --forma-display-leading: 1.12;
   --forma-display-weight: 800;
+}
+
+/* Bauhaus Constructivist Asymmetric Hero Composition: Visual block anchored left, copy anchored right with primary color structural rail */
+[data-forma-theme="bauhaus"] .forma-hero-stage {
+  border: 2px solid var(--forma-border);
+  background-color: var(--forma-surface);
+  padding: 24px;
+  position: relative;
+}
+
+[data-forma-theme="bauhaus"] .forma-hero-stage::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 8px;
+  background: linear-gradient(
+    90deg,
+    #d62828 0% 42%,
+    #141210 42% 43%,
+    #f2c200 43% 70%,
+    #141210 70% 71%,
+    #1d4ed8 71% 100%
+  );
+  border-bottom: 2px solid var(--forma-border);
+}
+
+@media (min-width: 1024px) {
+  [data-forma-theme="bauhaus"] .forma-hero-visual {
+    order: -1;
+    grid-column: span 6 / span 6;
+    border-right: 2px solid var(--forma-border);
+    padding-right: 20px;
+  }
+
+  [data-forma-theme="bauhaus"] .forma-hero-copy {
+    grid-column: span 6 / span 6;
+    padding-left: 8px;
+  }
+}
+
+/* Bauhaus Constructivist Split-Flap top primary stripe */
+[data-forma-theme="bauhaus"] .forma-splitflap-chassis {
+  border-top: 6px solid #d62828;
+  border-left: 6px solid #1d4ed8;
 }
 
 /* Bauhaus signature Kandinsky Primary Triad bar integrated into every card & showcase frame */
 [data-forma-theme="bauhaus"] .forma-card,
 [data-forma-theme="bauhaus"] .forma-showcase-card {
   position: relative;
-  border: 2.5px solid var(--forma-border);
+  border: 2px solid var(--forma-border);
   box-shadow: none;
 }
 
@@ -105,26 +176,33 @@
   content: "";
   display: block;
   width: 100%;
-  height: 7px;
+  height: 8px;
   flex-shrink: 0;
   background: linear-gradient(
     90deg,
     #d62828 0%,
     #d62828 38%,
     #141210 38%,
-    #141210 39.5%,
-    #f2c200 39.5%,
+    #141210 40%,
+    #f2c200 40%,
     #f2c200 72%,
     #141210 72%,
-    #141210 73.5%,
-    #1d4ed8 73.5%,
+    #141210 74%,
+    #1d4ed8 74%,
     #1d4ed8 100%
   );
   border-bottom: 2px solid var(--forma-border);
 }
 
+[data-forma-theme="bauhaus"] .forma-section-head {
+  border-left: 8px solid #1d4ed8;
+  border-bottom: 2px solid var(--forma-border);
+  background-color: var(--forma-surface-alt);
+  padding: 16px;
+}
+
 [data-forma-theme="bauhaus"] .forma-topbar {
-  border-bottom: 2.5px solid var(--forma-border);
+  border-bottom: 2px solid var(--forma-border);
   position: sticky;
 }
 
@@ -144,12 +222,11 @@
 
 [data-forma-theme="bauhaus"] .forma-showcase-header {
   background-color: var(--forma-surface-alt);
-  border-bottom: 2.5px solid var(--forma-border);
+  border-bottom: 2px solid var(--forma-border);
 }
 
-/* Geometric primary-color accent edge on Bauhaus buttons */
 [data-forma-theme="bauhaus"] .forma-btn {
-  border-width: 2.5px;
+  border-width: 2px;
   box-shadow: none;
   font-weight: 700;
 }
@@ -158,14 +235,13 @@
   box-shadow: inset 0 -4px 0 0 #f2c200;
 }
 
-/* Bauhaus geometric pill/circle marker on badges */
 [data-forma-theme="bauhaus"] .forma-badge {
   border-width: 2px;
   font-weight: 700;
 }
 
 [data-forma-theme="bauhaus"] .forma-input {
-  border-width: 2.5px;
+  border-width: 2px;
   background-color: var(--forma-surface);
 }
 
@@ -173,6 +249,11 @@
   color: #d62828;
   text-decoration: underline;
   text-decoration-color: #1d4ed8;
-  text-decoration-thickness: 5px;
+  text-decoration-thickness: 4px;
   text-underline-offset: 6px;
+}
+
+[data-forma-theme="bauhaus"][data-forma-mode="dark"] .forma-kinetic-accent {
+  color: #f2c200;
+  text-decoration-color: #e63939;
 }

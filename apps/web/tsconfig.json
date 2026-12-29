@@ -3,6 +3,8 @@
   "compilerOptions": {
     "noEmit": true,
     "paths": {
+      "@trungtien-org/forma-ui": ["../../packages/ui/src/index.ts"],
+      "@trungtien-org/forma-ui/icons": ["../../packages/ui/src/icons/index.ts"],
       "forma-ui": ["../../packages/ui/src/index.ts"],
       "forma-ui/icons": ["../../packages/ui/src/icons/index.ts"]
     }

@@ -75,7 +75,7 @@ export function KineticHeadline({
               onMouseEnter={() => setHoveredIdx(idx)}
               onMouseLeave={() => setHoveredIdx(null)}
               className={cn(
-                "inline-block cursor-default transition-all duration-150",
+                "inline-block cursor-default transition-[transform,opacity,background-color,color,border-color,box-shadow] duration-150",
                 isAccent && "forma-kinetic-accent text-[var(--forma-accent)]",
               )}
               style={motionStyle}

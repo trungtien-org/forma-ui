@@ -3,7 +3,7 @@
  * name="split-flap-board"
  * type="block"
  * title="SplitFlapBoard"
- * description="Authentic Solari di Udine / Vestaboard mechanical split-flap display with 3D top/bottom hinged character flips, color chips, wave/classic choreography, and Web Audio clack acoustics."
+ * description="Authentic Solari di Udine / Vestaboard mechanical split-flap display with 3D top/bottom hinged character flips, color chips, wave/classic choreography, movement-aware chassis tokens, and Web Audio clack acoustics."
  * dependencies=""
  * registryDependencies="forma-provider"
  */
@@ -40,8 +40,7 @@ export interface SplitFlapBoardProps {
 function normalizeChar(ch: string): string {
   if (!ch) return " ";
   if (SPLIT_FLAP_CHIPS[ch]) return ch;
-  const upper = ch.toUpperCase();
-  return upper;
+  return ch.toUpperCase();
 }
 
 interface FlapCellProps {
@@ -78,7 +77,6 @@ const FlapCell = React.memo(function FlapCell({
     let cancelled = false;
     const timers: number[] = [];
 
-    // Build realistic short mechanical drum step sequence (3-6 intermediate flaps)
     const steps: string[] = [];
     const targetIdx = SPLIT_FLAP_CHARSET.indexOf(normalizedTarget);
     const startIdx = Math.max(0, SPLIT_FLAP_CHARSET.indexOf(currentRef.current));
@@ -116,15 +114,15 @@ const FlapCell = React.memo(function FlapCell({
   const chip = SPLIT_FLAP_CHIPS[displayed];
   const dims =
     size === "sm"
-      ? "h-8 w-5 text-sm sm:h-9 sm:w-6 sm:text-base"
+      ? "h-7 flex-1 min-w-0 max-w-6 text-xs sm:h-9 sm:max-w-6 sm:text-base"
       : size === "lg"
-        ? "h-12 w-8 text-xl sm:h-14 sm:w-10 sm:text-2xl"
-        : "h-10 w-6 text-base sm:h-11 sm:w-7 sm:text-lg";
+        ? "h-10 flex-1 min-w-0 max-w-10 text-base sm:h-14 sm:max-w-10 sm:text-2xl"
+        : "h-8 flex-1 min-w-0 max-w-7 text-sm sm:h-11 sm:max-w-7 sm:text-lg";
 
   return (
     <div
       className={cn(
-        "relative select-none overflow-hidden border border-[#2a2d34] bg-[#121418] text-[#f5f4ef] font-bold forma-mono flex items-center justify-center shrink-0",
+        "relative select-none overflow-hidden border border-[var(--forma-flap-cell-border)] bg-[var(--forma-flap-cell-bg)] text-[var(--forma-flap-fg)] font-bold forma-mono flex items-center justify-center",
         dims,
       )}
       style={{ perspective: "260px" }}
@@ -137,21 +135,19 @@ const FlapCell = React.memo(function FlapCell({
         />
       ) : (
         <>
-          {/* Static full character */}
           <span className="leading-none tracking-tight">{displayed}</span>
 
-          {/* Animated hinged flap halves when flipping */}
           {flipKey > 0 && !reducedMotion ? (
             <React.Fragment key={flipKey}>
               <div
                 aria-hidden="true"
-                className="forma-flap-top-anim pointer-events-none absolute inset-x-0 top-0 h-1/2 overflow-hidden bg-[#181b21] flex items-end justify-center border-b border-black/80"
+                className="forma-flap-top-anim pointer-events-none absolute inset-x-0 top-0 h-1/2 overflow-hidden bg-[var(--forma-flap-cell-top)] flex items-end justify-center border-b border-black/80"
               >
                 <span className="translate-y-[50%] leading-none">{prevChar}</span>
               </div>
               <div
                 aria-hidden="true"
-                className="forma-flap-bottom-anim pointer-events-none absolute inset-x-0 bottom-0 h-1/2 overflow-hidden bg-[#0e1014] flex items-start justify-center"
+                className="forma-flap-bottom-anim pointer-events-none absolute inset-x-0 bottom-0 h-1/2 overflow-hidden bg-[var(--forma-flap-cell-bottom)] flex items-start justify-center"
               >
                 <span className="-translate-y-[50%] leading-none">{displayed}</span>
               </div>
@@ -160,18 +156,18 @@ const FlapCell = React.memo(function FlapCell({
         </>
       )}
 
-      {/* Center physical hinge split line + rivets */}
+      {/* Center physical hinge split line + rivets (whole-pixel crispness) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-1/2 h-[1.5px] -translate-y-1/2 bg-black/85"
+        className="pointer-events-none absolute inset-x-0 top-1/2 h-[2px] -translate-y-1/2 bg-black/80"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-0 top-1/2 h-1.5 w-[2px] -translate-y-1/2 bg-[#3d424d]"
+        className="pointer-events-none absolute left-0 top-1/2 h-1.5 w-[2px] -translate-y-1/2 bg-[var(--forma-flap-rivet)]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute right-0 top-1/2 h-1.5 w-[2px] -translate-y-1/2 bg-[#3d424d]"
+        className="pointer-events-none absolute right-0 top-1/2 h-1.5 w-[2px] -translate-y-1/2 bg-[var(--forma-flap-rivet)]"
       />
     </div>
   );
@@ -194,7 +190,6 @@ export function SplitFlapBoard({
   const handleFlipSound = React.useCallback(() => {
     if (!sound) return;
     const now = Date.now();
-    // Rate-limit overlapping clacks so cascades sound crisp and mechanical
     if (now - lastSoundRef.current > 42) {
       lastSoundRef.current = now;
       playSound("flapClack", 0.22);
@@ -217,29 +212,24 @@ export function SplitFlapBoard({
   return (
     <div
       className={cn(
-        "forma-frame p-3 sm:p-4 overflow-x-auto",
+        "forma-frame forma-splitflap-chassis p-3 sm:p-4 overflow-x-auto",
         className,
       )}
-      style={{
-        backgroundColor: "#0a0b0d",
-        color: "#f5f4ef",
-        borderColor: "#262930",
-      }}
     >
       {header ? (
-        <div className="mb-3 flex items-center justify-between border-b border-[#252830] pb-2">
-          <span className="forma-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#a3a8b5]">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--forma-flap-cell-border)] pb-2">
+          <span className="forma-mono text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--forma-flap-muted)]">
             {header}
           </span>
-          <span className="forma-mono text-[10px] uppercase tracking-[0.12em] text-[#f2c200]">
+          <span className="forma-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-[var(--forma-flap-accent)]">
             SOLARI · {rowCount}×{columns}
           </span>
         </div>
       ) : null}
 
-      <div className="inline-flex flex-col gap-1.5 min-w-max">
+      <div className="flex flex-col gap-1.5 w-full">
         {paddedRows.map((rowChars, rIdx) => (
-          <div key={rIdx} className="flex items-center gap-[3px]">
+          <div key={rIdx} className="flex items-center gap-[2px] sm:gap-1 w-full">
             {rowChars.map((ch, cIdx) => (
               <FlapCell
                 key={`${rIdx}-${cIdx}`}
@@ -255,7 +245,7 @@ export function SplitFlapBoard({
       </div>
 
       {footer ? (
-        <div className="mt-3 flex items-center justify-between border-t border-[#252830] pt-2 forma-mono text-[10px] uppercase tracking-[0.1em] text-[#848a98]">
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--forma-flap-cell-border)] pt-2 forma-mono text-[11px] uppercase tracking-[0.08em] text-[var(--forma-flap-muted)]">
           <span>{footer}</span>
           <span>MECH · ZERO-HOLD</span>
         </div>

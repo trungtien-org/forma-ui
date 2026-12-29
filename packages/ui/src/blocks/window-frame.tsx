@@ -40,7 +40,7 @@ export function WindowFrame({
     >
       <header className="forma-mono flex items-center justify-between gap-2 border-b border-[var(--forma-border)] bg-[var(--forma-fg)] px-3 py-1.5 text-[11px] font-bold text-[var(--forma-bg)]">
         <div className="flex items-center gap-2 min-w-0">
-          <span className="bg-[var(--forma-accent)] px-1.5 py-0.5 text-[9px] text-[var(--forma-accent-fg)]">
+          <span className="bg-[var(--forma-accent)] px-1.5 py-0.5 text-[11px] text-[var(--forma-accent-fg)]">
             {code}
           </span>
           <span className="truncate uppercase tracking-[0.1em]">{title}</span>
@@ -53,7 +53,7 @@ export function WindowFrame({
               playSound("keyClick");
               setMinimized((m) => !m);
             }}
-            className="cursor-pointer border border-current/40 px-1.5 py-0.25 text-[10px] hover:bg-[var(--forma-accent)] hover:text-[var(--forma-accent-fg)]"
+            className="cursor-pointer border border-current/40 px-1.5 py-0.25 text-[11px] hover:bg-[var(--forma-accent)] hover:text-[var(--forma-accent-fg)]"
           >
             {minimized ? "+" : "—"}
           </button>
@@ -64,7 +64,7 @@ export function WindowFrame({
               playSound("keyClick");
               setExpanded((e) => !e);
             }}
-            className="cursor-pointer border border-current/40 px-1.5 py-0.25 text-[10px] hover:bg-[var(--forma-accent)] hover:text-[var(--forma-accent-fg)]"
+            className="cursor-pointer border border-current/40 px-1.5 py-0.25 text-[11px] hover:bg-[var(--forma-accent)] hover:text-[var(--forma-accent-fg)]"
           >
             {expanded ? "▣" : "□"}
           </button>
@@ -81,7 +81,7 @@ export function WindowFrame({
         </div>
       ) : null}
 
-      <footer className="forma-mono flex items-center justify-between border-t border-[var(--forma-border-subtle)] bg-[var(--forma-surface-alt)] px-3 py-1 text-[10px] text-[var(--forma-muted)]">
+      <footer className="forma-mono flex items-center justify-between border-t border-[var(--forma-border-subtle)] bg-[var(--forma-surface-alt)] px-3 py-1 text-[11px] text-[var(--forma-muted)]">
         <span>{statusText}</span>
         <span>{minimized ? "COLLAPSED" : expanded ? "EXPANDED" : "NORMAL"}</span>
       </footer>

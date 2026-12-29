@@ -173,7 +173,7 @@ export function SwissRailwayClock({
           </span>
           <span
             className={cn(
-              "px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.08em]",
+              "px-1.5 py-0.5 text-[11px] font-bold uppercase tracking-[0.08em]",
               isHolding
                 ? "bg-[var(--forma-accent)] text-[var(--forma-accent-fg)]"
                 : "bg-[var(--forma-surface-alt)] text-[var(--forma-muted)]",

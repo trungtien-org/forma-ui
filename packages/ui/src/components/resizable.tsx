@@ -104,7 +104,7 @@ export function Resizable({
       </div>
 
       {showTelemetry ? (
-        <div className="forma-mono forma-tabular pointer-events-none absolute bottom-1.5 right-2 border border-[var(--forma-border)] bg-[var(--forma-bg)] px-1.5 py-0.5 text-[9px] font-bold text-[var(--forma-muted)]">
+        <div className="forma-mono forma-tabular pointer-events-none absolute bottom-1.5 right-2 border border-[var(--forma-border)] bg-[var(--forma-bg)] px-1.5 py-0.5 text-[11px] font-bold text-[var(--forma-muted)]">
           {ratio}% / {100 - ratio}%
         </div>
       ) : null}

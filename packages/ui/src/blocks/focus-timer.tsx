@@ -67,7 +67,7 @@ export function FocusTimer({
       )}
       {...props}
     >
-      <div className="flex w-full items-center justify-between border-b border-[var(--forma-border)] pb-2 forma-mono text-[10px] font-bold uppercase tracking-[0.12em]">
+      <div className="flex w-full items-center justify-between border-b border-[var(--forma-border)] pb-2 forma-mono text-[11px] font-bold uppercase tracking-[0.12em]">
         <span>CHRONOMETER · FOCUS</span>
         <span className={running ? "text-[var(--forma-accent)]" : "text-[var(--forma-muted)]"}>
           {running ? "● RUNNING" : "■ STANDBY"}
@@ -100,7 +100,7 @@ export function FocusTimer({
           <span className="text-2xl font-bold tracking-tight text-[var(--forma-fg)]">
             {String(mins).padStart(2, "0")}:{String(secs).padStart(2, "0")}
           </span>
-          <span className="text-[9px] font-bold uppercase text-[var(--forma-muted)]">
+          <span className="text-[11px] font-bold uppercase text-[var(--forma-muted)]">
             {Math.round(pct * 100)}% LEFT
           </span>
         </div>
@@ -113,7 +113,7 @@ export function FocusTimer({
             type="button"
             onClick={() => selectPreset(p.mins)}
             className={cn(
-              "forma-mono cursor-pointer border border-[var(--forma-border)] px-2 py-1 text-[10px] font-bold uppercase",
+              "forma-mono cursor-pointer border border-[var(--forma-border)] px-2 py-1 text-[11px] font-bold uppercase",
               totalSec === p.mins * 60
                 ? "bg-[var(--forma-fg)] text-[var(--forma-bg)]"
                 : "bg-[var(--forma-surface-alt)] text-[var(--forma-fg)]",
