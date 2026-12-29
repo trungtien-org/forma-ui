@@ -136,11 +136,11 @@ export function DataTable<T extends Record<string, unknown>>({
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--forma-border)] bg-[var(--forma-surface-alt)] px-3 py-2">
         <div className="forma-mono flex items-center gap-2 text-xs font-bold uppercase tracking-[0.1em]">
           <span>{title}</span>
-          <span className="border border-[var(--forma-border)] bg-[var(--forma-surface)] px-1.5 py-0.5 text-[10px] forma-tabular">
+          <span className="border border-[var(--forma-border)] bg-[var(--forma-surface)] px-1.5 py-0.5 text-[11px] forma-tabular">
             {filtered.length} ROWS
           </span>
           {selected.size > 0 ? (
-            <span className="bg-[var(--forma-accent)] px-1.5 py-0.5 text-[10px] text-[var(--forma-accent-fg)]">
+            <span className="bg-[var(--forma-accent)] px-1.5 py-0.5 text-[11px] text-[var(--forma-accent-fg)]">
               {selected.size} SEL
             </span>
           ) : null}
@@ -155,7 +155,7 @@ export function DataTable<T extends Record<string, unknown>>({
               setPage(1);
             }}
             placeholder="Filter rows… [J/K nav]"
-            className="forma-inset forma-mono h-7 w-48 bg-[var(--forma-surface)] px-2 text-[11px] text-[var(--forma-fg)] placeholder:text-[var(--forma-muted)] outline-none"
+            className="forma-inset forma-mono h-7 w-48 bg-[var(--forma-surface)] px-2 text-[11px] text-[var(--forma-fg)] placeholder:text-[var(--forma-muted)] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--forma-focus-ring)]"
           />
         ) : null}
       </div>
@@ -179,7 +179,7 @@ export function DataTable<T extends Record<string, unknown>>({
                 <th
                   key={col.key}
                   className={cn(
-                    "forma-mono px-3 py-2 text-[10px] font-bold uppercase tracking-[0.1em] text-[var(--forma-muted)]",
+                    "forma-mono px-3 py-2 text-[11px] font-bold uppercase tracking-[0.1em] text-[var(--forma-muted)]",
                     col.align === "right" && "text-right",
                     col.align === "center" && "text-center",
                   )}
@@ -261,7 +261,7 @@ export function DataTable<T extends Record<string, unknown>>({
         </table>
       </div>
 
-      <div className="forma-mono flex flex-wrap items-center justify-between gap-2 border-t border-[var(--forma-border)] bg-[var(--forma-surface-alt)] px-3 py-1.5 text-[10px] text-[var(--forma-muted)]">
+      <div className="forma-mono flex flex-wrap items-center justify-between gap-2 border-t border-[var(--forma-border)] bg-[var(--forma-surface-alt)] px-3 py-1.5 text-[11px] text-[var(--forma-muted)]">
         <span className="forma-tabular">
           PAGE {String(safePage).padStart(2, "0")} / {String(totalPages).padStart(2, "0")} · [J/K] ROW · [SPACE] SELECT
         </span>
@@ -270,7 +270,7 @@ export function DataTable<T extends Record<string, unknown>>({
             type="button"
             disabled={safePage <= 1}
             onClick={() => setPage((p) => Math.max(1, p - 1))}
-            className="forma-interactive bg-[var(--forma-surface)] px-2 py-0.5 text-[10px] font-bold text-[var(--forma-fg)] disabled:opacity-40"
+            className="forma-interactive bg-[var(--forma-surface)] px-2 py-0.5 text-[11px] font-bold text-[var(--forma-fg)] disabled:opacity-40"
           >
             PREV
           </button>
@@ -278,7 +278,7 @@ export function DataTable<T extends Record<string, unknown>>({
             type="button"
             disabled={safePage >= totalPages}
             onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-            className="forma-interactive bg-[var(--forma-surface)] px-2 py-0.5 text-[10px] font-bold text-[var(--forma-fg)] disabled:opacity-40"
+            className="forma-interactive bg-[var(--forma-surface)] px-2 py-0.5 text-[11px] font-bold text-[var(--forma-fg)] disabled:opacity-40"
           >
             NEXT
           </button>

@@ -107,7 +107,7 @@ export function IndexTable<T extends Record<string, unknown>>({
                 {title}
               </span>
             ) : null}
-            <span className="forma-mono text-[10px] text-[var(--forma-muted)]">
+            <span className="forma-mono text-[11px] text-[var(--forma-muted)]">
               [{processed.length}/{rows.length}]
             </span>
           </div>
@@ -124,7 +124,7 @@ export function IndexTable<T extends Record<string, unknown>>({
                 className="forma-inset forma-mono h-7 w-40 px-2 text-xs text-[var(--forma-fg)] placeholder:text-[var(--forma-muted)]"
               />
             ) : null}
-            <span className="hidden sm:inline-flex items-center gap-1 forma-mono text-[10px] text-[var(--forma-muted)]">
+            <span className="hidden sm:inline-flex items-center gap-1 forma-mono text-[11px] text-[var(--forma-muted)]">
               <Kbd>J/K</Kbd>
             </span>
           </div>
@@ -134,7 +134,7 @@ export function IndexTable<T extends Record<string, unknown>>({
       <div className="overflow-x-auto">
         <table className="w-full border-collapse text-left text-xs">
           <thead>
-            <tr className="border-b border-[var(--forma-border)] bg-[var(--forma-surface-alt)] forma-mono text-[10px] uppercase tracking-[0.12em] text-[var(--forma-muted)]">
+            <tr className="border-b border-[var(--forma-border)] bg-[var(--forma-surface-alt)] forma-mono text-[11px] uppercase tracking-[0.12em] text-[var(--forma-muted)]">
               <th className="w-10 px-3 py-2 font-bold">#</th>
               {columns.map((col) => (
                 <th

@@ -145,7 +145,7 @@ export function SwissPosterComposer({
       <div className="lg:col-span-5 forma-frame flex flex-col justify-between gap-5 p-5 bg-[var(--forma-surface)]">
         <div className="flex flex-col gap-4">
           <div>
-            <span className="forma-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--forma-accent)]">
+            <span className="forma-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--forma-accent)]">
               DIN ISO 216 · 1 : 1.414
             </span>
             <h3 className="forma-display text-xl font-bold text-[var(--forma-fg)] mt-1">
@@ -307,7 +307,7 @@ export function SwissPosterComposer({
           )}
 
           <div
-            className="relative z-10 flex items-center justify-between border-t-2 pt-2.5 forma-mono text-[10px] font-bold uppercase tracking-[0.12em]"
+            className="relative z-10 flex items-center justify-between border-t-2 pt-2.5 forma-mono text-[11px] font-bold uppercase tracking-[0.12em]"
             style={{ borderColor: pal.fg }}
           >
             <span>FORMA-UI SYSTEM</span>

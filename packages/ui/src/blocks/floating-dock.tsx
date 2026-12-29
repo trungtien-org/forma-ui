@@ -69,7 +69,7 @@ export function FloatingDock({
             )}
           >
             <span>{act.label}</span>
-            <span className="border border-current/40 px-1 py-0.25 text-[9px] leading-none">
+            <span className="border border-current/40 px-1 py-0.25 text-[11px] leading-none">
               {act.shortcut}
             </span>
           </button>

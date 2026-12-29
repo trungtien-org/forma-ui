@@ -23,7 +23,7 @@ export function ContextMenuContent({
       <BaseContextMenu.Positioner className="z-50">
         <BaseContextMenu.Popup
           className={cn(
-            "forma-frame min-w-[210px] bg-[var(--forma-surface)] p-1 outline-none",
+            "forma-frame min-w-[210px] bg-[var(--forma-surface)] p-1 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--forma-focus-ring)]",
             className,
           )}
           {...props}
@@ -49,7 +49,7 @@ export function ContextMenuItem({
   return (
     <BaseContextMenu.Item
       className={cn(
-        "flex cursor-pointer items-center justify-between gap-4 px-2.5 py-2 text-xs font-medium outline-none data-[highlighted]:bg-[var(--forma-accent)] data-[highlighted]:text-[var(--forma-accent-fg)]",
+        "flex cursor-pointer items-center justify-between gap-4 px-2.5 py-2 text-xs font-medium outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--forma-focus-ring)] data-[highlighted]:bg-[var(--forma-accent)] data-[highlighted]:text-[var(--forma-accent-fg)]",
         danger ? "text-[var(--forma-danger)]" : "text-[var(--forma-fg)]",
         className,
       )}
@@ -57,7 +57,7 @@ export function ContextMenuItem({
     >
       <span>{children}</span>
       {shortcut ? (
-        <span className="forma-mono text-[10px] opacity-75">{shortcut}</span>
+        <span className="forma-mono text-[11px] opacity-75">{shortcut}</span>
       ) : null}
     </BaseContextMenu.Item>
   );

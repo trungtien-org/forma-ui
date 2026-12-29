@@ -30,6 +30,14 @@ export interface FormaContextValue {
 
 const FormaContext = React.createContext<FormaContextValue | null>(null);
 
+function readOsReducedMotion(): boolean {
+  if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
+    return false;
+  }
+  const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+  return Boolean(mq?.matches);
+}
+
 export interface FormaProviderProps {
   children: React.ReactNode;
   defaultTheme?: FormaTheme;
@@ -70,7 +78,7 @@ export function FormaProvider({
   defaultSound = false,
   sound: controlledSound,
   onSoundChange,
-  defaultReducedMotion = false,
+  defaultReducedMotion,
   reducedMotion: controlledReducedMotion,
   target = "root",
   className,
@@ -86,7 +94,48 @@ export function FormaProvider({
   const [uncontrolledSound, setUncontrolledSound] =
     React.useState<boolean>(defaultSound);
   const [uncontrolledReducedMotion, setUncontrolledReducedMotion] =
-    React.useState<boolean>(defaultReducedMotion);
+    React.useState<boolean>(() =>
+      defaultReducedMotion !== undefined
+        ? defaultReducedMotion
+        : readOsReducedMotion(),
+    );
+  const manualReducedMotionRef = React.useRef(defaultReducedMotion !== undefined);
+
+  React.useEffect(() => {
+    if (
+      controlledReducedMotion !== undefined ||
+      typeof window === "undefined" ||
+      typeof window.matchMedia !== "function"
+    ) {
+      return;
+    }
+
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (!mq) return;
+    if (!manualReducedMotionRef.current) {
+      setUncontrolledReducedMotion(Boolean(mq.matches));
+    }
+
+    const onChange = (event: MediaQueryListEvent) => {
+      if (!manualReducedMotionRef.current) {
+        setUncontrolledReducedMotion(event.matches);
+      }
+    };
+
+    if (typeof mq.addEventListener === "function") {
+      mq.addEventListener("change", onChange);
+      return () => mq.removeEventListener("change", onChange);
+    }
+    if (typeof mq.addListener === "function") {
+      mq.addListener(onChange);
+      return () => mq.removeListener?.(onChange);
+    }
+  }, [controlledReducedMotion]);
+
+  const setReducedMotion = React.useCallback((next: boolean) => {
+    manualReducedMotionRef.current = true;
+    setUncontrolledReducedMotion(next);
+  }, []);
 
   const theme = controlledTheme ?? uncontrolledTheme;
   const mode = controlledMode ?? uncontrolledMode;
@@ -181,7 +230,7 @@ export function FormaProvider({
       setSound,
       toggleSound,
       reducedMotion,
-      setReducedMotion: setUncontrolledReducedMotion,
+      setReducedMotion,
       playSound,
     }),
     [
@@ -199,6 +248,7 @@ export function FormaProvider({
       setSound,
       toggleSound,
       reducedMotion,
+      setReducedMotion,
       playSound,
     ],
   );

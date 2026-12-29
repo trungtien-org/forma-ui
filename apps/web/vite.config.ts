@@ -12,6 +12,8 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {
+      "@trungtien-org/forma-ui/icons": path.resolve(__dirname, "../../packages/ui/src/icons/index.ts"),
+      "@trungtien-org/forma-ui": path.resolve(__dirname, "../../packages/ui/src/index.ts"),
       "forma-ui/icons": path.resolve(__dirname, "../../packages/ui/src/icons/index.ts"),
       "forma-ui": path.resolve(__dirname, "../../packages/ui/src/index.ts"),
     },

@@ -32,13 +32,13 @@ export function HoverCardContent({
       <BasePreviewCard.Positioner sideOffset={sideOffset} className="z-50">
         <BasePreviewCard.Popup
           className={cn(
-            "forma-frame w-80 bg-[var(--forma-surface)] p-4 text-sm text-[var(--forma-fg)] outline-none",
+            "forma-frame w-80 bg-[var(--forma-surface)] p-4 text-sm text-[var(--forma-fg)] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--forma-focus-ring)]",
             className,
           )}
           {...props}
         >
           {code ? (
-            <div className="forma-mono mb-2 border-b border-[var(--forma-border-subtle)] pb-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--forma-accent)]">
+            <div className="forma-mono mb-2 border-b border-[var(--forma-border-subtle)] pb-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--forma-accent)]">
               {code}
             </div>
           ) : null}

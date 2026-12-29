@@ -8,14 +8,14 @@
     "class-variance-authority"
   ],
   "registryDependencies": [
-    "button",
-    "forma-provider"
+    "https://trungtien-org.github.io/forma-ui/r/button.json",
+    "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
   ],
   "files": [
     {
-      "path": "forma-ui/components/icon-button.tsx",
+      "path": "ui/forma/icon-button.tsx",
       "type": "registry:ui",
-      "content": "/**\n * @registry\n * name=\"icon-button\"\n * type=\"ui\"\n * title=\"IconButton\"\n * description=\"Square geometric icon-only action control with accessible label.\"\n * dependencies=\"class-variance-authority\"\n * registryDependencies=\"button\"\n */\nimport * as React from \"react\";\nimport { Button, type ButtonProps } from \"./button\";\nimport { cn } from \"../lib/cn\";\n\nexport interface IconButtonProps extends Omit<ButtonProps, \"size\"> {\n  label: string;\n  size?: \"sm\" | \"md\" | \"lg\";\n}\n\nexport const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>(\n  ({ label, size = \"md\", className, ...props }, ref) => {\n    const dims =\n      size === \"sm\"\n        ? \"h-8 w-8\"\n        : size === \"lg\"\n          ? \"h-12 w-12\"\n          : \"h-[var(--forma-control-h)] w-[var(--forma-control-h)]\";\n\n    return (\n      <Button\n        ref={ref}\n        size=\"icon\"\n        aria-label={label}\n        title={label}\n        className={cn(dims, className)}\n        {...props}\n      />\n    );\n  },\n);\nIconButton.displayName = \"IconButton\";\n"
+      "content": "/**\n * @registry\n * name=\"icon-button\"\n * type=\"ui\"\n * title=\"IconButton\"\n * description=\"Square geometric icon-only action control with accessible label.\"\n * dependencies=\"class-variance-authority\"\n * registryDependencies=\"button\"\n */\nimport * as React from \"react\";\nimport { Button, type ButtonProps } from \"@/components/ui/forma/button\";\nimport { cn } from \"@/lib/forma/cn\";\n\nexport interface IconButtonProps extends Omit<ButtonProps, \"size\"> {\n  label: string;\n  size?: \"sm\" | \"md\" | \"lg\";\n}\n\nexport const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>(\n  ({ label, size = \"md\", className, ...props }, ref) => {\n    const dims =\n      size === \"sm\"\n        ? \"h-8 w-8\"\n        : size === \"lg\"\n          ? \"h-12 w-12\"\n          : \"h-[var(--forma-control-h)] w-[var(--forma-control-h)]\";\n\n    return (\n      <Button\n        ref={ref}\n        size=\"icon\"\n        aria-label={label}\n        title={label}\n        className={cn(dims, className)}\n        {...props}\n      />\n    );\n  },\n);\nIconButton.displayName = \"IconButton\";\n"
     }
   ]
 }

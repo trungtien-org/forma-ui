@@ -97,7 +97,7 @@ import {
   ToggleGroupItem,
   Tooltip,
   useFormaToast,
-} from "forma-ui";
+} from "@trungtien-org/forma-ui";
 import type { ShowcaseItem } from "./types";
 
 function SliderDemo() {
@@ -222,7 +222,7 @@ export const SHOWCASE_UI_ITEMS: ShowcaseItem[] = [
     descriptionVi: "Biến CSS lõi --forma-*, 5 trường phái × Sáng/Tối và lớp phủ lưới 12 cột Thụy Sĩ.",
     jsx: `import "forma-ui/styles.css";\n\n<div className="forma-frame p-4">Swiss Surface</div>`,
     render: () => (
-      <div className="grid grid-cols-3 gap-2 forma-mono text-[10px] font-bold">
+      <div className="grid grid-cols-3 gap-2 forma-mono text-[11px] font-bold">
         <div className="forma-frame p-3 bg-[var(--forma-surface)]">.forma-frame</div>
         <div className="forma-panel p-3">.forma-panel</div>
         <div className="forma-inset p-3">.forma-inset</div>
@@ -341,7 +341,7 @@ export const SHOWCASE_UI_ITEMS: ShowcaseItem[] = [
     render: () => (
       <div className="flex flex-wrap items-center gap-3">
         <HoldButton durationMs={900}>HOLD 0.9s TO PURGE</HoldButton>
-        <span className="forma-mono text-[10px] text-[var(--forma-muted)]">
+        <span className="forma-mono text-[11px] text-[var(--forma-muted)]">
           PRESS &amp; HOLD OR SPACE
         </span>
       </div>
@@ -778,12 +778,12 @@ export const SHOWCASE_UI_ITEMS: ShowcaseItem[] = [
     title: "CodeBlock",
     descriptionEn: "Monospace snippet panel with optional line numbers, language badge, and copy trigger.",
     descriptionVi: "Khung hiển thị mã nguồn monospace kèm đánh số dòng và nút sao chép.",
-    jsx: `<CodeBlock language="bash" code="npx @forma-ui/cli add split-flap-board" />`,
+    jsx: `<CodeBlock language="bash" code="npx shadcn@latest add https://trungtien-org.github.io/forma-ui/r/split-flap-board.json" />`,
     render: () => (
       <CodeBlock
         language="bash"
         showLineNumbers={false}
-        code="npx @forma-ui/cli add split-flap-board swiss-railway-clock"
+        code="npx shadcn@latest add https://trungtien-org.github.io/forma-ui/r/split-flap-board.json"
       />
     ),
   },
@@ -821,22 +821,22 @@ export const SHOWCASE_UI_ITEMS: ShowcaseItem[] = [
     title: "Tabs",
     descriptionEn: "Sharp architectural tab bar built on @base-ui/react/tabs.",
     descriptionVi: "Thanh chuyển tab sắc nét xây dựng trên @base-ui/react/tabs.",
-    jsx: `<Tabs defaultValue="npm"><TabsList><TabsTrigger value="npm">NPM</TabsTrigger><TabsTrigger value="cli">CLI</TabsTrigger></TabsList><TabsContent value="npm">npm i forma-ui</TabsContent></Tabs>`,
+    jsx: `<Tabs defaultValue="shadcn"><TabsList><TabsTrigger value="shadcn">SHADCN</TabsTrigger><TabsTrigger value="cli">CLI</TabsTrigger></TabsList><TabsContent value="shadcn">npx shadcn@latest add https://trungtien-org.github.io/forma-ui/r/button.json</TabsContent></Tabs>`,
     render: () => (
-      <Tabs defaultValue="npm">
+      <Tabs defaultValue="shadcn">
         <TabsList>
-          <TabsTrigger value="npm">NPM</TabsTrigger>
+          <TabsTrigger value="shadcn">SHADCN</TabsTrigger>
           <TabsTrigger value="cli">CLI</TabsTrigger>
           <TabsTrigger value="mcp">MCP</TabsTrigger>
         </TabsList>
-        <TabsContent value="npm" className="forma-mono text-xs">
-          npm install forma-ui
+        <TabsContent value="shadcn" className="forma-mono text-xs">
+          npx shadcn@latest add https://trungtien-org.github.io/forma-ui/r/button.json
         </TabsContent>
         <TabsContent value="cli" className="forma-mono text-xs">
-          npx @forma-ui/cli add button data-table
+          node packages/cli/dist/index.js add button data-table
         </TabsContent>
         <TabsContent value="mcp" className="forma-mono text-xs">
-          npx @forma-ui/cli mcp
+          node packages/cli/dist/index.js mcp
         </TabsContent>
       </Tabs>
     ),

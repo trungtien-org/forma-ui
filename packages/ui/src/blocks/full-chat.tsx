@@ -107,7 +107,7 @@ export function FullChat({
       {...props}
     >
       <aside className="sm:col-span-4 border-b sm:border-b-0 sm:border-r border-[var(--forma-border)] bg-[var(--forma-surface-alt)] flex flex-col">
-        <div className="forma-mono border-b border-[var(--forma-border)] px-3 py-2 text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--forma-muted)]">
+        <div className="forma-mono border-b border-[var(--forma-border)] px-3 py-2 text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--forma-muted)]">
           CHANNELS ({rooms.length})
         </div>
         <div className="flex sm:flex-col overflow-x-auto">
@@ -130,7 +130,7 @@ export function FullChat({
               >
                 <span>{room.name}</span>
                 {room.unread ? (
-                  <span className="bg-[var(--forma-accent)] px-1.5 py-0.5 text-[9px] text-[var(--forma-accent-fg)]">
+                  <span className="bg-[var(--forma-accent)] px-1.5 py-0.5 text-[11px] text-[var(--forma-accent-fg)]">
                     {room.unread}
                   </span>
                 ) : null}
@@ -143,7 +143,7 @@ export function FullChat({
       <div className="sm:col-span-8 flex flex-col min-h-[260px]">
         <div className="forma-mono flex items-center justify-between border-b border-[var(--forma-border)] px-3 py-2 text-[11px] font-bold uppercase">
           <span>{rooms.find((r) => r.id === activeRoom)?.name ?? activeRoom}</span>
-          <span className="text-[10px] text-[var(--forma-muted)]">
+          <span className="text-[11px] text-[var(--forma-muted)]">
             {visible.length} MSGS
           </span>
         </div>
@@ -159,7 +159,7 @@ export function FullChat({
                   : "mr-6 border-[var(--forma-border-subtle)] bg-[var(--forma-bg)]",
               )}
             >
-              <div className="forma-mono mb-1 flex items-center justify-between text-[10px]">
+              <div className="forma-mono mb-1 flex items-center justify-between text-[11px]">
                 <span className="font-bold text-[var(--forma-accent)]">
                   {msg.sender}
                 </span>
@@ -181,7 +181,7 @@ export function FullChat({
             value={draft}
             onChange={(e) => setDraft(e.target.value)}
             placeholder="Message or /status…"
-            className="forma-mono flex-1 bg-transparent px-3 py-2 text-xs text-[var(--forma-fg)] placeholder:text-[var(--forma-muted)] outline-none"
+            className="forma-mono flex-1 bg-transparent px-3 py-2 text-xs text-[var(--forma-fg)] placeholder:text-[var(--forma-muted)] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--forma-focus-ring)]"
           />
           <button
             type="submit"

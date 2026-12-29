@@ -34,42 +34,44 @@ export function DialogContent({
   return (
     <BaseDialog.Portal>
       <BaseDialog.Backdrop className="fixed inset-0 z-50 bg-black/60 backdrop-blur-[1px]" />
-      <BaseDialog.Popup
-        className={cn(
-          "forma-frame fixed left-1/2 top-1/2 z-50 w-[min(92vw,540px)] -translate-x-1/2 -translate-y-1/2 bg-[var(--forma-surface)] p-0 outline-none",
-          className,
-        )}
-        {...props}
-      >
-        {title || index ? (
-          <div className="flex items-start justify-between gap-4 border-b border-[var(--forma-border)] px-5 py-4">
-            <div className="flex flex-col gap-1">
-              {index ? (
-                <span className="forma-mono text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--forma-accent)]">
-                  {index}
-                </span>
-              ) : null}
-              {title ? (
-                <BaseDialog.Title className="forma-display text-lg font-bold text-[var(--forma-fg)]">
-                  {title}
-                </BaseDialog.Title>
-              ) : null}
-              {description ? (
-                <BaseDialog.Description className="text-sm text-[var(--forma-muted)]">
-                  {description}
-                </BaseDialog.Description>
-              ) : null}
+      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none">
+        <BaseDialog.Popup
+          className={cn(
+            "pointer-events-auto forma-frame w-[min(92vw,540px)] bg-[var(--forma-surface)] p-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--forma-focus-ring)]",
+            className,
+          )}
+          {...props}
+        >
+          {title || index ? (
+            <div className="flex items-start justify-between gap-4 border-b border-[var(--forma-border)] px-5 py-4">
+              <div className="flex flex-col gap-1">
+                {index ? (
+                  <span className="forma-mono text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--forma-accent)]">
+                    {index}
+                  </span>
+                ) : null}
+                {title ? (
+                  <BaseDialog.Title className="forma-display text-lg font-bold text-[var(--forma-fg)]">
+                    {title}
+                  </BaseDialog.Title>
+                ) : null}
+                {description ? (
+                  <BaseDialog.Description className="text-sm text-[var(--forma-muted)]">
+                    {description}
+                  </BaseDialog.Description>
+                ) : null}
+              </div>
+              <BaseDialog.Close
+                aria-label="Close"
+                className="forma-interactive flex h-8 w-8 shrink-0 items-center justify-center bg-[var(--forma-surface-alt)] text-[var(--forma-fg)]"
+              >
+                <CloseIcon size={15} />
+              </BaseDialog.Close>
             </div>
-            <BaseDialog.Close
-              aria-label="Close"
-              className="forma-interactive flex h-8 w-8 shrink-0 items-center justify-center bg-[var(--forma-surface-alt)] text-[var(--forma-fg)]"
-            >
-              <CloseIcon size={15} />
-            </BaseDialog.Close>
-          </div>
-        ) : null}
-        <div className="p-5">{children}</div>
-      </BaseDialog.Popup>
+          ) : null}
+          <div className="p-5">{children}</div>
+        </BaseDialog.Popup>
+      </div>
     </BaseDialog.Portal>
   );
 }

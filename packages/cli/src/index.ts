@@ -6,6 +6,7 @@ import {
   handleSkillCommand,
 } from "./commands/skill";
 
+export const CLI_VERSION = "2.2.0";
 const DEFAULT_REGISTRY_URL = "https://trungtien-org.github.io/forma-ui/r";
 
 interface RegistryFile {
@@ -77,6 +78,26 @@ function parseArgs(argv: string[]): ParsedArgs {
   };
 }
 
+function extractSlug(dep: string): string {
+  const trimmed = dep.trim();
+  if (/^https?:\/\//i.test(trimmed)) {
+    const last = trimmed.split("/").pop() || trimmed;
+    return last.replace(/\.json$/i, "");
+  }
+  return trimmed.replace(/\.json$/i, "");
+}
+
+function resolveTargetRelPath(file: RegistryFile): string {
+  if (file.target) return file.target;
+  if (file.path.startsWith("ui/")) {
+    return path.join("src", "components", file.path);
+  }
+  if (file.path.startsWith("lib/")) {
+    return path.join("src", file.path);
+  }
+  return path.join("src", file.path);
+}
+
 async function fetchJson<T>(url: string): Promise<T> {
   const res = await fetch(url);
   if (!res.ok) {
@@ -85,30 +106,40 @@ async function fetchJson<T>(url: string): Promise<T> {
   return (await res.json()) as T;
 }
 
-async function loadItem(name: string, args: ParsedArgs): Promise<RegistryItemPayload> {
+async function loadItem(nameOrUrl: string, args: ParsedArgs): Promise<RegistryItemPayload> {
+  const slug = extractSlug(nameOrUrl);
   const localDir = findLocalRegistryDir(args.cwd);
   if (localDir) {
-    const candidate = path.join(localDir, `${name}.json`);
+    const candidate = path.join(localDir, `${slug}.json`);
     if (fs.existsSync(candidate)) {
       return JSON.parse(fs.readFileSync(candidate, "utf8")) as RegistryItemPayload;
     }
   }
-  return fetchJson<RegistryItemPayload>(`${args.registry}/${name}.json`);
+  const url = /^https?:\/\//i.test(nameOrUrl)
+    ? nameOrUrl
+    : `${args.registry}/${slug}.json`;
+  return fetchJson<RegistryItemPayload>(url);
 }
 
 async function cmdInit(args: ParsedArgs): Promise<void> {
   const configPath = path.join(args.cwd, "components.json");
   const config = {
     $schema: "https://ui.shadcn.com/schema.json",
-    style: "forma-swiss",
+    style: "new-york",
+    rsc: false,
     tsx: true,
     tailwind: {
+      config: "",
       css: "src/index.css",
+      baseColor: "neutral",
       cssVariables: true,
     },
     aliases: {
       components: "@/components",
-      utils: "@/lib/cn",
+      utils: "@/lib/forma/cn",
+      ui: "@/components/ui",
+      lib: "@/lib",
+      hooks: "@/hooks",
     },
     registries: {
       "@forma-ui": `${args.registry}/{name}.json`,
@@ -137,7 +168,7 @@ async function cmdList(args: ParsedArgs): Promise<void> {
     items = raw.items;
   }
 
-  console.log(`\nForma UI Registry (${items.length} items)\n`);
+  console.log(`\nForma UI Registry v${CLI_VERSION} (${items.length} items)\n`);
   for (const item of items) {
     console.log(`  ${item.name.padEnd(28)} ${item.type.padEnd(16)} ${item.title ?? ""}`);
   }
@@ -156,18 +187,20 @@ async function cmdAdd(args: ParsedArgs): Promise<void> {
   const npmDeps = new Set<string>();
 
   while (queue.length > 0) {
-    const name = queue.shift()!;
-    if (visited.has(name)) continue;
-    visited.add(name);
+    const rawName = queue.shift()!;
+    const slug = extractSlug(rawName);
+    if (visited.has(slug)) continue;
+    visited.add(slug);
 
-    const item = await loadItem(name, args);
+    const item = await loadItem(rawName, args);
     for (const dep of item.dependencies ?? []) npmDeps.add(dep);
     for (const regDep of item.registryDependencies ?? []) {
-      if (!visited.has(regDep)) queue.push(regDep);
+      const depSlug = extractSlug(regDep);
+      if (!visited.has(depSlug)) queue.push(regDep);
     }
 
     for (const file of item.files ?? []) {
-      const relOut = file.target || path.join("src", file.path);
+      const relOut = resolveTargetRelPath(file);
       const outPath = path.join(args.cwd, relOut);
       if (args.dryRun) {
         console.log(`  [dry-run] write ${relOut}`);
@@ -190,7 +223,7 @@ async function cmdAdd(args: ParsedArgs): Promise<void> {
 
 function printHelp(): void {
   console.log(`
-FORMA UI CLI (@forma-ui/cli v1.0.0)
+FORMA UI CLI (@trungtien-org/forma-ui-cli v${CLI_VERSION})
 Swiss Graphic, Bauhaus, Neo-Brutal, High-Density TUI & Kinetic Poster System
 
 Commands:
@@ -199,6 +232,9 @@ Commands:
   forma-ui add <name...>            Install registry items + dependencies into your project
   forma-ui skill [list|add|show]    Inspect or install modular AI skills (.agents/skills or --claude)
   forma-ui mcp                      Start built-in stdio MCP server for AI coding agents
+
+Direct shadcn install (works immediately without installing this CLI):
+  npx shadcn@latest add https://trungtien-org.github.io/forma-ui/r/<slug>.json
 `);
 }
 

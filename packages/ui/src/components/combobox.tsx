@@ -111,10 +111,10 @@ export function Combobox({
               setQuery("");
             }
           }}
-          className="w-full bg-transparent text-xs font-medium text-[var(--forma-fg)] placeholder:text-[var(--forma-muted)] outline-none"
+          className="w-full bg-transparent text-xs font-medium text-[var(--forma-fg)] placeholder:text-[var(--forma-muted)] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--forma-focus-ring)]"
         />
         {selectedOption?.meta && !open ? (
-          <span className="forma-mono text-[10px] font-bold text-[var(--forma-accent)] shrink-0">
+          <span className="forma-mono text-[11px] font-bold text-[var(--forma-accent)] shrink-0">
             {selectedOption.meta}
           </span>
         ) : null}
@@ -122,7 +122,7 @@ export function Combobox({
           type="button"
           aria-label="Toggle options"
           onClick={() => setOpen((o) => !o)}
-          className="forma-mono cursor-pointer text-[10px] font-bold text-[var(--forma-muted)] hover:text-[var(--forma-fg)]"
+          className="forma-mono cursor-pointer text-[11px] font-bold text-[var(--forma-muted)] hover:text-[var(--forma-fg)]"
         >
           {open ? "▴" : "▾"}
         </button>
@@ -161,7 +161,7 @@ export function Combobox({
                     {opt.label}
                   </span>
                   {opt.meta ? (
-                    <span className="forma-mono text-[10px] opacity-80 shrink-0">
+                    <span className="forma-mono text-[11px] opacity-80 shrink-0">
                       {opt.meta}
                     </span>
                   ) : null}

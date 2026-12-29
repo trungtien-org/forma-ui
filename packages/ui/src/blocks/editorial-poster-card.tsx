@@ -49,7 +49,7 @@ export function EditorialPosterCard({
       <div className="flex flex-1 flex-col justify-between gap-6 p-5">
         <div className="flex items-start justify-between gap-4">
           <Badge variant="outline">{category}</Badge>
-          <span className="forma-display text-5xl font-bold leading-none tracking-[-0.05em] text-[var(--forma-fg)] opacity-20 group-hover:opacity-100 group-hover:text-[var(--forma-accent)] transition-all">
+          <span className="forma-display text-5xl font-bold leading-none tracking-[-0.05em] text-[var(--forma-fg)] opacity-20 group-hover:opacity-100 group-hover:text-[var(--forma-accent)] transition-[transform,opacity,background-color,color,border-color,box-shadow]">
             {issue}
           </span>
         </div>

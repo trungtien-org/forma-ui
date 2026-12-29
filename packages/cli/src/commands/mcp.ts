@@ -9,8 +9,12 @@ import {
 const MCP_PROTOCOL_VERSION = "2024-11-05";
 const SERVER_INFO = {
   name: "forma-ui-mcp",
-  version: "2.0.0",
+  version: "2.2.0",
 };
+
+const REMOTE_REGISTRY_URL = (
+  process.env.FORMA_REGISTRY_URL || "https://trungtien-org.github.io/forma-ui/r"
+).replace(/\/+$/, "");
 
 type FramingMode = "ndjson" | "content-length";
 
@@ -30,46 +34,48 @@ interface RegistryIndexItem {
 
 interface RegistryIndex {
   name?: string;
+  version?: string;
   homepage?: string;
   items: RegistryIndexItem[];
 }
 
 const THEMES_AND_TOKENS_PAYLOAD = {
+  version: "2.2.0",
   themes: [
     {
       name: "swiss",
       movement: "International Typographic Style (Zürich / Basel)",
       geometry: "1px architectural hairlines, 0px corners, exposed 12-column grid, Signal Red accents",
       light: { bg: "#f6f5f2", surface: "#ffffff", fg: "#0e0e0e", border: "#111111", accent: "#e1251b" },
-      dark: { bg: "#0b0b0c", surface: "#131315", fg: "#f4f3ef", border: "#f4f3ef", accent: "#ff3b30" },
+      dark: { bg: "#0b0b0c", surface: "#121214", fg: "#f4f3ef", border: "#f4f3ef", accent: "#e1251b" },
     },
     {
       name: "bauhaus",
       movement: "Bauhaus Dessau Constructivism (1925)",
-      geometry: "2px ink frames, warm paper canvas, Kandinsky primary triad (Yellow Triangle, Red Square, Blue Circle)",
-      light: { bg: "#f5efe0", surface: "#fcf9f0", fg: "#141414", border: "#141414", accent: "#d62828", secondary: "#1d4ed8", tertiary: "#f2c200" },
-      dark: { bg: "#11151d", surface: "#191f2b", fg: "#f7f2e4", border: "#f7f2e4", accent: "#ef4444", secondary: "#3b82f6", tertiary: "#facc15" },
+      geometry: "2px structural ink frames, warm Dessau paper, asymmetric Mondrian blocks, Kandinsky primary triad (Yellow Triangle, Red Square, Blue Circle)",
+      light: { bg: "#f3e9d2", surface: "#fbf5e6", fg: "#141210", border: "#141210", accent: "#d62828", secondary: "#1d4ed8", tertiary: "#f2c200" },
+      dark: { bg: "#1a1713", surface: "#231f19", fg: "#f5ebd6", border: "#f5ebd6", accent: "#e63939", secondary: "#2563eb", tertiary: "#f2c200" },
     },
     {
       name: "brutal",
       movement: "Contemporary Neo-Brutalism (Gumroad / Figma Config)",
-      geometry: "3px solid ink borders, zero-blur hard 5px offset shadows, tactile physical press",
-      light: { bg: "#fffdf5", surface: "#ffffff", fg: "#000000", border: "#000000", accent: "#ffde00", secondary: "#ff3b9a", tertiary: "#00e5ff" },
-      dark: { bg: "#0c0c0e", surface: "#16161a", fg: "#ffffff", border: "#ffffff", accent: "#ffde00", secondary: "#ff4da6", tertiary: "#00e5ff" },
+      geometry: "3px solid ink borders, zero-blur hard 6px offset shadows, calibrated glare-free Dark mode, tactile physical press",
+      light: { bg: "#fffdf5", surface: "#ffffff", fg: "#000000", border: "#000000", accent: "#ffe500", secondary: "#ff5a36", tertiary: "#3b82f6" },
+      dark: { bg: "#141416", surface: "#1c1c20", fg: "#f3f1ea", border: "#d6d2c4", accent: "#e8cf24", secondary: "#ff6b4a", tertiary: "#60a5fa" },
     },
     {
       name: "tui",
       movement: "High-Density Terminal UI (Bloomberg / Lazygit / Ratatui)",
       geometry: "Monospace-first, box-drawing embedded titles (┌─[ PANEL ]─┐), keyboard hints, telemetry density",
-      light: { bg: "#edf1ec", surface: "#f8faf7", fg: "#0f1c14", border: "#2c4034", accent: "#b45309", secondary: "#047857" },
-      dark: { bg: "#080b0e", surface: "#0e1318", fg: "#e2e8f0", border: "#334155", accent: "#f59e0b", secondary: "#10b981" },
+      light: { bg: "#dce6df", surface: "#e8f0ea", fg: "#071d12", border: "#17412d", accent: "#065f46", secondary: "#b45309" },
+      dark: { bg: "#0a0e14", surface: "#0e141c", fg: "#d7f5e5", border: "#2a4354", accent: "#22e584", secondary: "#ffb000" },
     },
     {
       name: "poster",
       movement: "Kinetic Exhibition Poster (Kunsthalle / Modern Editorial)",
-      geometry: "Oversized display typography, vermilion & cobalt exhibition accents, asymmetric editorial bands",
-      light: { bg: "#fbfbf6", surface: "#ffffff", fg: "#09090b", border: "#09090b", accent: "#ff4d00", secondary: "#0038ff" },
-      dark: { bg: "#08080a", surface: "#111114", fg: "#fafaf7", border: "#fafaf7", accent: "#ff5c1a", secondary: "#4d7bff" },
+      geometry: "Oversized display typography, vermilion & cobalt exhibition accents, asymmetric DIN √2 editorial bands",
+      light: { bg: "#f8f7f2", surface: "#ffffff", fg: "#07070b", border: "#07070b", accent: "#ff4d00", secondary: "#0038ff" },
+      dark: { bg: "#050714", surface: "#0b1026", fg: "#ffffff", border: "#3d63ff", accent: "#ff4d00", secondary: "#0038ff" },
     },
   ],
   attributes: {
@@ -86,61 +92,68 @@ const THEMES_AND_TOKENS_PAYLOAD = {
   },
 };
 
-const TYPOGRAPHY_GUIDE = `# Forma UI — Swiss Grid & Bilingual EN/VI Typography Guide
+const TYPOGRAPHY_GUIDE = `# Forma UI (v2.2.0) — Swiss Grid & Bilingual EN/VI Typography Guide
 
 1. **Grid Proportions (Josef Müller-Brockmann):**
    - 12-column mathematical grid with \`--forma-unit: 4px\` baseline rhythm.
-   - DIN ISO 216 aspect ratio (\`1 : 1.414\`, $\\sqrt{2}$) for posters and exhibition cards.
+   - DIN ISO 216 aspect ratio (\`1 : 1.414\`, √2) for posters and exhibition cards.
    - Tabular figures (\`.forma-tabular\`) mandatory for clocks, KPIs, and TUI tables.
 
 2. **Bilingual English & Vietnamese Grotesque Pairing:**
-   - **Display:** \`Space Grotesk\` + \`Be Vietnam Pro\` fallback — geometric precision at 32px–72px, line-height \`1.08–1.12\` to prevent clipping of stacked diacritics (\`Ế\`, \`Ộ\`, \`Ữ\`, \`Ẫ\`).
-   - **Body:** \`Be Vietnam Pro\` — explicitly engineered Vietnamese neo-grotesque with adaptive diacritic spacing at 13px–16px.
+   - **Display:** \`Space Grotesk\` + \`Be Vietnam Pro\` fallback — geometric precision at 32px–72px, line-height \`1.08–1.25\` to prevent clipping of stacked diacritics (\`Ế\`, \`Ộ\`, \`Ữ\`, \`Ẫ\`).
+   - **Body:** \`Be Vietnam Pro\` — explicitly engineered Vietnamese neo-grotesque with adaptive diacritic spacing at 12px–16px (no sub-11px micro-text).
    - **TUI / Technical Mono:** \`IBM Plex Mono\` + \`JetBrains Mono\` — crisp alignment in high-density tables without horizontal drift.
 
-3. **Mechanical Motion Physics:**
+3. **Mechanical Motion Physics & Reduced Motion:**
    - **SBB Clock:** 58.5-second sweep + 1.5-second top hold at 12:00 + synchronous minute impulse jump.
    - **Split-Flap:** Hinged top/bottom 3D flip drum with \`classic | wave | cascade\` timing and optional Web Audio \`flapClack\`.
+   - **Accessibility:** Automatically syncs with OS \`prefers-reduced-motion: reduce\` and exposes high-contrast \`:focus-visible\` outlines across all 10 theme × mode combinations.
 `;
 
-function loadRegistryIndex(cwd: string): RegistryIndex {
+async function loadRegistryIndex(cwd: string): Promise<RegistryIndex> {
   const regDir = findLocalRegistryDir(cwd);
   if (regDir) {
     const raw = fs.readFileSync(path.join(regDir, "registry.json"), "utf8");
     return JSON.parse(raw) as RegistryIndex;
   }
+
+  try {
+    const res = await fetch(`${REMOTE_REGISTRY_URL}/registry.json`);
+    if (res.ok) {
+      return (await res.json()) as RegistryIndex;
+    }
+  } catch {
+    // offline fallback
+  }
+
   return {
     name: "forma-ui",
+    version: "2.2.0",
     homepage: "https://trungtien-org.github.io/forma-ui",
-    items: [
-      {
-        name: "forma-styles",
-        type: "registry:style",
-        title: "Forma Styles & 5 Graphic Movements",
-        description: "Core --forma-* CSS tokens and 5 movements in Light/Dark.",
-      },
-      {
-        name: "forma-provider",
-        type: "registry:ui",
-        title: "FormaProvider & Mechanical Acoustics",
-        description: "Theme/mode/grid/density/sound context provider.",
-      },
-      {
-        name: "forma-icons",
-        type: "registry:ui",
-        title: "Forma Geometric Icons (48 × 24x24)",
-        description: "48 custom geometric Swiss SVG icons.",
-      },
-    ],
+    items: [],
   };
 }
 
-function loadRegistryItem(name: string, cwd: string): unknown | null {
+async function loadRegistryItem(name: string, cwd: string): Promise<unknown | null> {
+  const cleanName = name.replace(/\.json$/i, "");
   const regDir = findLocalRegistryDir(cwd);
-  if (!regDir) return null;
-  const filePath = path.join(regDir, `${name}.json`);
-  if (!fs.existsSync(filePath)) return null;
-  return JSON.parse(fs.readFileSync(filePath, "utf8"));
+  if (regDir) {
+    const filePath = path.join(regDir, `${cleanName}.json`);
+    if (fs.existsSync(filePath)) {
+      return JSON.parse(fs.readFileSync(filePath, "utf8"));
+    }
+  }
+
+  try {
+    const res = await fetch(`${REMOTE_REGISTRY_URL}/${cleanName}.json`);
+    if (res.ok) {
+      return await res.json();
+    }
+  } catch {
+    // offline fallback
+  }
+
+  return null;
 }
 
 function generateSplitFlapSpec(args: Record<string, unknown>) {
@@ -173,7 +186,8 @@ function generateSplitFlapSpec(args: Record<string, unknown>) {
 const MCP_TOOLS = [
   {
     name: "list_components",
-    description: "List all Forma UI registry items (base styles, 32 UI components, 15 signature blocks, 3 templates).",
+    description:
+      "List all Forma UI v2.2 registry items (3 core foundations, 53 Base UI components, 45 signature/app blocks, and 4 full-app templates).",
     inputSchema: {
       type: "object",
       properties: {
@@ -187,7 +201,8 @@ const MCP_TOOLS = [
   },
   {
     name: "search_components",
-    description: "Search Forma UI components and signature blocks by keyword (e.g. split-flap, clock, tui, swiss, dialog).",
+    description:
+      "Search Forma UI components, blocks, and templates by keyword (e.g. split-flap, clock, tui, portfolio, swiss, dialog).",
     inputSchema: {
       type: "object",
       properties: {
@@ -198,18 +213,23 @@ const MCP_TOOLS = [
   },
   {
     name: "get_component",
-    description: "Retrieve full registry JSON and source code for a Forma UI component or block.",
+    description:
+      "Retrieve full shadcn-compatible registry JSON and rewritten source code for a Forma UI component, block, or template.",
     inputSchema: {
       type: "object",
       properties: {
-        name: { type: "string", description: "Registry item name (e.g. split-flap-board, button)." },
+        name: {
+          type: "string",
+          description: "Registry item name (e.g. split-flap-board, button, template-tui-portfolio).",
+        },
       },
       required: ["name"],
     },
   },
   {
     name: "list_themes_and_tokens",
-    description: "Return Forma UI's 5 graphic movements (swiss, bauhaus, brutal, tui, poster), Light/Dark palettes, HTML attributes, and EN/VI font stack.",
+    description:
+      "Return Forma UI's 5 graphic movements (swiss, bauhaus, brutal, tui, poster), Light/Dark palettes, HTML attributes, and EN/VI font stack.",
     inputSchema: { type: "object", properties: {} },
   },
   {
@@ -223,23 +243,31 @@ const MCP_TOOLS = [
     inputSchema: {
       type: "object",
       properties: {
-        name: { type: "string", description: "Skill name or slug (e.g. forma-swiss-grid or swiss-grid)." },
+        name: {
+          type: "string",
+          description: "Skill name or slug (e.g. forma-swiss-grid or swiss-grid).",
+        },
       },
       required: ["name"],
     },
   },
   {
     name: "get_typography_guide",
-    description: "Return Forma UI's Swiss grid ratio, SBB/Split-Flap motion, and bilingual EN/VI grotesque typography guide.",
+    description:
+      "Return Forma UI's Swiss grid ratio, SBB/Split-Flap motion, and bilingual EN/VI grotesque typography guide.",
     inputSchema: { type: "object", properties: {} },
   },
   {
     name: "generate_split_flap_spec",
-    description: "Generate a formatted SplitFlapBoard row/column matrix and ready-to-paste JSX snippet.",
+    description:
+      "Generate a formatted SplitFlapBoard row/column matrix and ready-to-paste JSX snippet.",
     inputSchema: {
       type: "object",
       properties: {
-        message: { type: "string", description: "Newline-separated lines (supports ■ ▲ ● ◆ color chips)." },
+        message: {
+          type: "string",
+          description: "Newline-separated lines (supports ■ ▲ ● ◆ color chips).",
+        },
         columns: { type: "number", description: "Columns per row (8-32, default 22)." },
         rows: { type: "number", description: "Number of rows (1-8, default 5)." },
         transition: { type: "string", enum: ["wave", "classic", "cascade"] },
@@ -249,13 +277,13 @@ const MCP_TOOLS = [
   },
 ];
 
-function handleToolCall(
+async function handleToolCall(
   name: string,
   args: Record<string, unknown>,
   cwd: string,
-): { content: Array<{ type: "text"; text: string }>; isError?: boolean } {
+): Promise<{ content: Array<{ type: "text"; text: string }>; isError?: boolean }> {
   if (name === "list_components") {
-    const index = loadRegistryIndex(cwd);
+    const index = await loadRegistryIndex(cwd);
     const filterType = String(args.type || "all");
     const items =
       filterType === "all"
@@ -268,7 +296,7 @@ function handleToolCall(
 
   if (name === "search_components") {
     const q = String(args.query || "").toLowerCase();
-    const index = loadRegistryIndex(cwd);
+    const index = await loadRegistryIndex(cwd);
     const hits = index.items.filter(
       (item) =>
         item.name.toLowerCase().includes(q) ||
@@ -276,17 +304,19 @@ function handleToolCall(
         (item.description?.toLowerCase().includes(q) ?? false),
     );
     return {
-      content: [{ type: "text", text: JSON.stringify({ query: q, count: hits.length, items: hits }, null, 2) }],
+      content: [
+        { type: "text", text: JSON.stringify({ query: q, count: hits.length, items: hits }, null, 2) },
+      ],
     };
   }
 
   if (name === "get_component") {
     const itemName = String(args.name || "");
-    const payload = loadRegistryItem(itemName, cwd);
+    const payload = await loadRegistryItem(itemName, cwd);
     if (!payload) {
       return {
         isError: true,
-        content: [{ type: "text", text: `Component not found in local registry: ${itemName}` }],
+        content: [{ type: "text", text: `Component not found in registry: ${itemName}` }],
       };
     }
     return {
@@ -352,8 +382,13 @@ function sendMessage(payload: Record<string, unknown>, mode: FramingMode): void 
 export async function runMcpServer(cwd: string = process.cwd()): Promise<void> {
   let buffer = Buffer.alloc(0);
   let framing: FramingMode = "ndjson";
+  let queue: Promise<void> = Promise.resolve();
 
-  const dispatch = (msg: JsonRpcRequest) => {
+  const enqueue = (msg: JsonRpcRequest) => {
+    queue = queue.then(() => dispatch(msg)).catch(() => {});
+  };
+
+  const dispatch = async (msg: JsonRpcRequest) => {
     if (msg.method === "notifications/initialized" || msg.id === undefined) {
       return;
     }
@@ -389,7 +424,7 @@ export async function runMcpServer(cwd: string = process.cwd()): Promise<void> {
     if (msg.method === "tools/call") {
       const toolName = String(msg.params?.name || "");
       const toolArgs = (msg.params?.arguments ?? {}) as Record<string, unknown>;
-      const result = handleToolCall(toolName, toolArgs, cwd);
+      const result = await handleToolCall(toolName, toolArgs, cwd);
       sendMessage(
         {
           jsonrpc: "2.0",
@@ -432,7 +467,7 @@ export async function runMcpServer(cwd: string = process.cwd()): Promise<void> {
         const body = buffer.subarray(headerEnd + 4, total).toString("utf8");
         buffer = buffer.subarray(total);
         try {
-          dispatch(JSON.parse(body) as JsonRpcRequest);
+          enqueue(JSON.parse(body) as JsonRpcRequest);
         } catch {
           // Ignore malformed frame
         }
@@ -443,7 +478,7 @@ export async function runMcpServer(cwd: string = process.cwd()): Promise<void> {
         buffer = buffer.subarray(nl + 1);
         if (!line) continue;
         try {
-          dispatch(JSON.parse(line) as JsonRpcRequest);
+          enqueue(JSON.parse(line) as JsonRpcRequest);
         } catch {
           // Ignore malformed line
         }

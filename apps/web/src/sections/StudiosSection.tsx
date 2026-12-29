@@ -9,7 +9,7 @@ import {
   TuiPane,
   TuiStatusBar,
   type KineticEffect,
-} from "forma-ui";
+} from "@trungtien-org/forma-ui";
 import { COPY, type Locale } from "../i18n";
 
 export function StudiosSection({ locale }: { locale: Locale }) {
@@ -19,7 +19,7 @@ export function StudiosSection({ locale }: { locale: Locale }) {
 
   return (
     <div className="flex flex-col gap-10">
-      <div className="flex flex-col gap-2 border-b border-[var(--forma-border)] pb-5">
+      <div className="forma-section-head border-b border-[var(--forma-border)] pb-5">
         <Badge variant="accent">LIVE INTERACTIVE STUDIOS</Badge>
         <h1 className="forma-display text-3xl sm:text-4xl font-bold text-[var(--forma-fg)]">
           {t.studiosTitle}

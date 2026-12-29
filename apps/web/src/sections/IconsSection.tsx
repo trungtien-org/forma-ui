@@ -8,7 +8,7 @@ import {
   Input,
   type FormaIconCategory,
   type FormaIconName,
-} from "forma-ui";
+} from "@trungtien-org/forma-ui";
 import { COPY, type Locale } from "../i18n";
 
 const CATEGORIES: Array<"all" | FormaIconCategory> = [
@@ -48,7 +48,7 @@ export function IconsSection({ locale }: { locale: Locale }) {
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex flex-col gap-2 border-b border-[var(--forma-border)] pb-5">
+      <div className="forma-section-head border-b border-[var(--forma-border)] pb-5">
         <Badge variant="accent">FORMA-UI/ICONS · 24×24 SVG</Badge>
         <h1 className="forma-display text-3xl sm:text-4xl font-bold text-[var(--forma-fg)]">
           {t.iconsTitle}
@@ -96,7 +96,7 @@ export function IconsSection({ locale }: { locale: Locale }) {
                 <span className="forma-mono text-[11px] font-semibold text-[var(--forma-fg)] truncate">
                   {isCopied ? "COPIED ✓" : name.replace(/Icon$/, "")}
                 </span>
-                <span className="forma-mono text-[9px] uppercase text-[var(--forma-muted)]">
+                <span className="forma-mono text-[11px] uppercase text-[var(--forma-muted)]">
                   {FORMA_ICON_CATEGORIES[name]}
                 </span>
               </div>

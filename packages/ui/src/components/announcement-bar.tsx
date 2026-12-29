@@ -61,7 +61,7 @@ export function AnnouncementBar({
     >
       <div className="flex flex-wrap items-center gap-2.5 min-w-0">
         {code ? (
-          <span className="forma-mono px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.12em] border border-current/45 shrink-0">
+          <span className="forma-mono px-1.5 py-0.5 text-[11px] font-bold uppercase tracking-[0.12em] border border-current/45 shrink-0">
             {code}
           </span>
         ) : null}

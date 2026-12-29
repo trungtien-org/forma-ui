@@ -29,7 +29,7 @@ export function PopoverContent({
       <BasePopover.Positioner sideOffset={sideOffset} className="z-50">
         <BasePopover.Popup
           className={cn(
-            "forma-frame w-72 bg-[var(--forma-surface)] p-4 text-sm text-[var(--forma-fg)] outline-none",
+            "forma-frame w-72 bg-[var(--forma-surface)] p-4 text-sm text-[var(--forma-fg)] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--forma-focus-ring)]",
             className,
           )}
           {...props}

@@ -1,4 +1,4 @@
-/* Forma UI — Core Design Tokens & Structural Primitives */
+/* Forma UI — Core Design Tokens & Structural Primitives (v2.2.0) */
 
 :root,
 [data-forma-theme] {
@@ -16,7 +16,7 @@
   --forma-surface: #ffffff;
   --forma-surface-alt: #eceae4;
   --forma-fg: #0e0e0e;
-  --forma-muted: #555551;
+  --forma-muted: #52524e;
   --forma-border: #111111;
   --forma-border-subtle: rgba(17, 17, 17, 0.18);
   --forma-border-strong: #0e0e0e;
@@ -27,11 +27,34 @@
   --forma-secondary-fg: #ffffff;
   --forma-tertiary: #dedbd2;
   --forma-tertiary-fg: #0e0e0e;
+  --forma-focus-ring: #e1251b;
 
   --forma-success: #0e7c47;
   --forma-warning: #c87a00;
   --forma-danger: #d91e18;
   --forma-info: #0057b8;
+
+  /* Semantic Split-Flap & Console Tokens (adapted per movement) */
+  --forma-flap-chassis-bg: #111216;
+  --forma-flap-chassis-border: #262930;
+  --forma-flap-cell-bg: #181b21;
+  --forma-flap-cell-top: #1f232b;
+  --forma-flap-cell-bottom: #121418;
+  --forma-flap-cell-border: #2c303a;
+  --forma-flap-fg: #f5f4ef;
+  --forma-flap-muted: #a6abb8;
+  --forma-flap-accent: #f2c200;
+  --forma-flap-rivet: #434957;
+
+  --forma-term-bg: #0a0d12;
+  --forma-term-header: #11161f;
+  --forma-term-input-bg: #0e131b;
+  --forma-term-border: #283342;
+  --forma-term-fg: #e6edf3;
+  --forma-term-muted: #8b9bb0;
+  --forma-term-accent: #f59e0b;
+  --forma-term-ok: #22e584;
+  --forma-term-err: #ff5c72;
 
   --forma-grid-line: rgba(225, 37, 27, 0.14);
   --forma-grid-baseline: rgba(17, 17, 17, 0.06);
@@ -44,14 +67,14 @@
   --forma-font-mono: "IBM Plex Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
   --forma-display-transform: none;
   --forma-display-tracking: -0.025em;
-  --forma-display-leading: 1.12;
+  --forma-display-leading: 1.14;
   --forma-display-weight: 700;
 
-  /* Density scale */
+  /* Density scale (4px grid) */
   --forma-pad-x: 16px;
   --forma-pad-y: 12px;
   --forma-gap: 16px;
-  --forma-control-h: 38px;
+  --forma-control-h: 36px;
   --forma-text-scale: 1;
 
   /* Mechanical motion */
@@ -59,20 +82,20 @@
   --forma-duration: 140ms;
 }
 
-/* Density modifiers */
+/* Density modifiers (aligned to 4px grid) */
 [data-forma-density="compact"] {
-  --forma-pad-x: 10px;
-  --forma-pad-y: 7px;
-  --forma-gap: 10px;
+  --forma-pad-x: 12px;
+  --forma-pad-y: 8px;
+  --forma-gap: 12px;
   --forma-control-h: 32px;
-  --forma-text-scale: 0.92;
+  --forma-text-scale: 0.94;
 }
 
 [data-forma-density="balanced"] {
   --forma-pad-x: 16px;
   --forma-pad-y: 12px;
   --forma-gap: 16px;
-  --forma-control-h: 38px;
+  --forma-control-h: 36px;
   --forma-text-scale: 1;
 }
 
@@ -84,10 +107,19 @@
   --forma-text-scale: 1.06;
 }
 
-/* Reduced motion */
+/* Reduced motion — honors BOTH OS prefers-reduced-motion AND provider attribute */
 @media (prefers-reduced-motion: reduce) {
   :root {
     --forma-duration: 0ms;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
 
@@ -123,6 +155,12 @@ body,
   background-image: var(--forma-canvas-pattern);
   background-size: var(--forma-canvas-pattern-size);
   color: var(--forma-fg);
+}
+
+/* Universal high-contrast focus-visible ring across all 10 theme × mode combinations */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--forma-focus-ring);
+  outline-offset: 2px;
 }
 
 /* Typography helpers */
@@ -230,8 +268,41 @@ body,
 }
 
 .forma-interactive:focus-visible {
-  outline: 2px solid var(--forma-accent);
+  outline: 2px solid var(--forma-focus-ring);
   outline-offset: 2px;
+}
+
+/* Structural layout containers that transform genuinely per movement */
+.forma-hero-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .forma-hero-stage {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  .forma-hero-copy {
+    grid-column: span 7 / span 7;
+  }
+  .forma-hero-visual {
+    grid-column: span 5 / span 5;
+  }
+}
+
+.forma-section-head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Split-Flap semantic chassis */
+.forma-splitflap-chassis {
+  background-color: var(--forma-flap-chassis-bg);
+  color: var(--forma-flap-fg);
+  border-color: var(--forma-flap-chassis-border);
 }
 
 /* Exposed Swiss 12-Column Architectural Grid Overlay */

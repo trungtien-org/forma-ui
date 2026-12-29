@@ -133,7 +133,7 @@ export function SplitFlapStudio({
               type="button"
               onClick={() => setTransition(mode)}
               className={cn(
-                "forma-mono cursor-pointer border px-2 py-1 text-[10px] font-bold uppercase",
+                "forma-mono cursor-pointer border px-2 py-1 text-[11px] font-bold uppercase",
                 transition === mode
                   ? "bg-[var(--forma-fg)] text-[var(--forma-bg)] border-[var(--forma-border)]"
                   : "bg-[var(--forma-surface)] text-[var(--forma-muted)] border-[var(--forma-border-subtle)]",

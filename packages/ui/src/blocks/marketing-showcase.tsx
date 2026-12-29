@@ -28,13 +28,13 @@ export function MarketingShowcase({
       {...props}
     >
       <div className="forma-frame md:col-span-7 flex flex-col justify-between gap-5 bg-[var(--forma-fg)] p-6 text-[var(--forma-bg)]">
-        <span className="forma-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--forma-accent)]">
+        <span className="forma-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--forma-accent)]">
           {eyebrow}
         </span>
         <h3 className="forma-display text-3xl sm:text-4xl font-bold leading-[1.06]">
           {headline}
         </h3>
-        <div className="forma-mono flex flex-wrap gap-2 text-[10px] uppercase opacity-80">
+        <div className="forma-mono flex flex-wrap gap-2 text-[11px] uppercase opacity-80">
           <span className="border border-current/40 px-2 py-0.5">ZERO PIXEL ART</span>
           <span className="border border-current/40 px-2 py-0.5">REACT 19</span>
           <span className="border border-current/40 px-2 py-0.5">TAILWIND V4</span>
@@ -42,7 +42,7 @@ export function MarketingShowcase({
       </div>
 
       <div className="forma-frame md:col-span-5 flex flex-col justify-between gap-4 bg-[var(--forma-accent)] p-6 text-[var(--forma-accent-fg)]">
-        <span className="forma-mono text-[10px] font-bold uppercase tracking-[0.14em]">
+        <span className="forma-mono text-[11px] font-bold uppercase tracking-[0.14em]">
           INDEX 01 · COVERAGE
         </span>
         <div className="forma-display forma-tabular text-6xl font-bold leading-none">
@@ -54,7 +54,7 @@ export function MarketingShowcase({
       </div>
 
       <div className="forma-frame md:col-span-4 flex flex-col gap-2 bg-[var(--forma-surface)] p-5">
-        <span className="forma-mono text-[10px] font-bold text-[var(--forma-accent)]">
+        <span className="forma-mono text-[11px] font-bold text-[var(--forma-accent)]">
           02 · PROPORTION
         </span>
         <div className="forma-display text-2xl font-bold text-[var(--forma-fg)]">
@@ -66,7 +66,7 @@ export function MarketingShowcase({
       </div>
 
       <div className="forma-frame md:col-span-4 flex flex-col gap-2 bg-[var(--forma-surface-alt)] p-5">
-        <span className="forma-mono text-[10px] font-bold text-[var(--forma-accent)]">
+        <span className="forma-mono text-[11px] font-bold text-[var(--forma-accent)]">
           03 · DIACRITICS
         </span>
         <div className="forma-display text-2xl font-bold text-[var(--forma-fg)]">
@@ -78,7 +78,7 @@ export function MarketingShowcase({
       </div>
 
       <div className="forma-frame md:col-span-4 flex flex-col gap-2 bg-[var(--forma-surface)] p-5">
-        <span className="forma-mono text-[10px] font-bold text-[var(--forma-accent)]">
+        <span className="forma-mono text-[11px] font-bold text-[var(--forma-accent)]">
           04 · MECHANICS
         </span>
         <div className="forma-display text-2xl font-bold text-[var(--forma-fg)]">

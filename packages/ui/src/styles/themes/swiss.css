@@ -1,5 +1,5 @@
 /* Movement 01 — SWISS INTERNATIONAL STYLE (Zürich 1957 · Josef Müller-Brockmann)
- * Cold archival paper, 0px radius, ZERO shadows, razor 1px hairlines,
+ * Cold archival paper, sharp square geometry, ZERO shadows, razor 1px hairlines,
  * exposed subtle 12-column architectural vertical drafting lines & Signal Red precision.
  */
 
@@ -17,7 +17,7 @@
   --forma-surface: #ffffff;
   --forma-surface-alt: #efede7;
   --forma-fg: #0e0e0e;
-  --forma-muted: #565652;
+  --forma-muted: #50504c;
   --forma-border: #111111;
   --forma-border-subtle: rgba(17, 17, 17, 0.16);
   --forma-border-strong: #0e0e0e;
@@ -28,11 +28,24 @@
   --forma-secondary-fg: #ffffff;
   --forma-tertiary: #dedbd2;
   --forma-tertiary-fg: #0e0e0e;
+  --forma-focus-ring: #e1251b;
 
   --forma-success: #0e7c47;
   --forma-warning: #c87a00;
   --forma-danger: #e1251b;
   --forma-info: #0057b8;
+
+  /* Swiss SBB archival aluminum-black split-flap chassis */
+  --forma-flap-chassis-bg: #111214;
+  --forma-flap-chassis-border: #111111;
+  --forma-flap-cell-bg: #1a1b1f;
+  --forma-flap-cell-top: #22242a;
+  --forma-flap-cell-bottom: #141518;
+  --forma-flap-cell-border: #32353d;
+  --forma-flap-fg: #f6f5f2;
+  --forma-flap-muted: #b0b2b8;
+  --forma-flap-accent: #e1251b;
+  --forma-flap-rivet: #4d515c;
 
   --forma-grid-line: rgba(225, 37, 27, 0.16);
   --forma-grid-baseline: rgba(17, 17, 17, 0.055);
@@ -45,7 +58,7 @@
 
   --forma-display-transform: none;
   --forma-display-tracking: -0.03em;
-  --forma-display-leading: 1.08;
+  --forma-display-leading: 1.12;
   --forma-display-weight: 700;
 }
 
@@ -62,8 +75,8 @@
   --forma-surface: #121214;
   --forma-surface-alt: #19191c;
   --forma-fg: #f4f3ef;
-  --forma-muted: #9e9d96;
-  --forma-border: rgba(244, 243, 239, 0.85);
+  --forma-muted: #a6a59e;
+  --forma-border: rgba(244, 243, 239, 0.82);
   --forma-border-subtle: rgba(244, 243, 239, 0.16);
   --forma-border-strong: #ffffff;
 
@@ -73,11 +86,23 @@
   --forma-secondary-fg: #0b0b0c;
   --forma-tertiary: #26262a;
   --forma-tertiary-fg: #f4f3ef;
+  --forma-focus-ring: #ff4d42;
 
   --forma-success: #22c55e;
   --forma-warning: #f59e0b;
   --forma-danger: #ff3b30;
   --forma-info: #38bdf8;
+
+  --forma-flap-chassis-bg: #0e0e11;
+  --forma-flap-chassis-border: rgba(244, 243, 239, 0.45);
+  --forma-flap-cell-bg: #17181d;
+  --forma-flap-cell-top: #1f2128;
+  --forma-flap-cell-bottom: #121318;
+  --forma-flap-cell-border: #323540;
+  --forma-flap-fg: #f4f3ef;
+  --forma-flap-muted: #a6a59e;
+  --forma-flap-accent: #ff4d42;
+  --forma-flap-rivet: #4d515c;
 
   --forma-grid-line: rgba(225, 37, 27, 0.22);
   --forma-grid-baseline: rgba(244, 243, 239, 0.05);
@@ -90,7 +115,7 @@
 
   --forma-display-transform: none;
   --forma-display-tracking: -0.03em;
-  --forma-display-leading: 1.08;
+  --forma-display-leading: 1.12;
   --forma-display-weight: 700;
 }
 
@@ -100,7 +125,7 @@
 [data-forma-theme="swiss"] .forma-btn,
 [data-forma-theme="swiss"] .forma-badge {
   box-shadow: none !important;
-  border-radius: 0px;
+  border-radius: var(--forma-radius);
 }
 
 [data-forma-theme="swiss"] .forma-card,
@@ -122,6 +147,11 @@
   width: 28px;
   height: 3px;
   background-color: var(--forma-accent);
+}
+
+[data-forma-theme="swiss"] .forma-section-head {
+  border-left: 3px solid var(--forma-accent);
+  padding-left: 16px;
 }
 
 [data-forma-theme="swiss"] .forma-btn:hover:not(:disabled) {

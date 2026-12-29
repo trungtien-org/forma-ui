@@ -134,7 +134,7 @@ export function CommandPaletteTui({
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={handleKeyDown}
             placeholder={placeholder}
-            className="forma-mono w-full bg-transparent text-sm text-[var(--forma-fg)] placeholder:text-[var(--forma-muted)] outline-none"
+            className="forma-mono w-full bg-transparent text-sm text-[var(--forma-fg)] placeholder:text-[var(--forma-muted)] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--forma-focus-ring)]"
           />
           <Kbd>ESC</Kbd>
         </div>
@@ -165,7 +165,7 @@ export function CommandPaletteTui({
                   )}
                 >
                   <div className="flex items-center gap-3 min-w-0">
-                    <span className="forma-mono text-[10px] uppercase tracking-[0.1em] opacity-75 shrink-0 w-16">
+                    <span className="forma-mono text-[11px] uppercase tracking-[0.1em] opacity-75 shrink-0 w-16">
                       {cmd.group}
                     </span>
                     <div className="min-w-0">

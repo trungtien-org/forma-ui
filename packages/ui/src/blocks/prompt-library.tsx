@@ -102,7 +102,7 @@ export function PromptLibrary({
                 setCategory(cat);
               }}
               className={cn(
-                "forma-mono cursor-pointer border border-[var(--forma-border)] px-2 py-0.5 text-[10px] font-bold uppercase",
+                "forma-mono cursor-pointer border border-[var(--forma-border)] px-2 py-0.5 text-[11px] font-bold uppercase",
                 category === cat
                   ? "bg-[var(--forma-fg)] text-[var(--forma-bg)]"
                   : "bg-[var(--forma-surface)] text-[var(--forma-fg)]",
@@ -118,7 +118,7 @@ export function PromptLibrary({
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Filter prompt code or keyword…"
-          className="forma-inset forma-mono h-7 w-52 bg-[var(--forma-surface)] px-2 text-[11px] outline-none"
+          className="forma-inset forma-mono h-7 w-52 bg-[var(--forma-surface)] px-2 text-[11px] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--forma-focus-ring)]"
         />
       </div>
 
@@ -127,10 +127,10 @@ export function PromptLibrary({
           <div key={item.id} className="flex flex-col gap-2 p-3.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <span className="forma-mono bg-[var(--forma-accent)] px-1.5 py-0.5 text-[10px] font-bold text-[var(--forma-accent-fg)]">
+                <span className="forma-mono bg-[var(--forma-accent)] px-1.5 py-0.5 text-[11px] font-bold text-[var(--forma-accent-fg)]">
                   {item.code}
                 </span>
-                <span className="forma-mono text-[10px] font-bold uppercase text-[var(--forma-muted)]">
+                <span className="forma-mono text-[11px] font-bold uppercase text-[var(--forma-muted)]">
                   {item.category}
                 </span>
                 <span className="text-xs font-bold text-[var(--forma-fg)]">
@@ -140,7 +140,7 @@ export function PromptLibrary({
               <button
                 type="button"
                 onClick={() => copyPrompt(item)}
-                className="forma-interactive forma-mono bg-[var(--forma-surface-alt)] px-2.5 py-1 text-[10px] font-bold uppercase text-[var(--forma-fg)]"
+                className="forma-interactive forma-mono bg-[var(--forma-surface-alt)] px-2.5 py-1 text-[11px] font-bold uppercase text-[var(--forma-fg)]"
               >
                 {copiedId === item.id ? "COPIED ✓" : "COPY PROMPT"}
               </button>

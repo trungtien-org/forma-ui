@@ -28,14 +28,14 @@ jobs:
       - name: Typecheck
         run: npm run typecheck
 
-      - name: Test
-        run: npm test
-
-      - name: Build workspaces
+      - name: Build workspaces & registry
         run: npm run build
 
-      - name: Rebuild registry
-        run: npm run build:registry
+      - name: Test (UI + CLI/MCP out-of-repo + Registry integrity + Showcase coverage)
+        run: npm test
 
-      - name: Check generated registry is up to date
+      - name: Verify package LICENSE files
+        run: test -f packages/ui/LICENSE && test -f packages/cli/LICENSE
+
+      - name: Check generated registry, llms.txt & sitemap.xml are up to date
         run: git diff --exit-code apps/web/public/

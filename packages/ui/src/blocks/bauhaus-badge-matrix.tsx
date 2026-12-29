@@ -74,7 +74,7 @@ export function BauhausBadgeMatrix({
                 points="22,4 40,38 4,38"
                 fill="#f2c200"
                 stroke="#141414"
-                strokeWidth="2.5"
+                strokeWidth="2"
               />
             ) : cell.shape === "square" ? (
               <rect
@@ -84,7 +84,7 @@ export function BauhausBadgeMatrix({
                 height="32"
                 fill="#d62828"
                 stroke="#141414"
-                strokeWidth="2.5"
+                strokeWidth="2"
               />
             ) : (
               <circle
@@ -93,19 +93,19 @@ export function BauhausBadgeMatrix({
                 r="16"
                 fill="#1d4ed8"
                 stroke="#141414"
-                strokeWidth="2.5"
+                strokeWidth="2"
               />
             )}
           </svg>
-          <div className="min-w-0">
-            <div className="forma-mono text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--forma-muted)]">
+          <div className="min-w-0 flex flex-col gap-1">
+            <div className="forma-mono text-[11px] font-bold uppercase tracking-[0.1em] text-[var(--forma-muted)] leading-snug">
               {cell.label}
             </div>
-            <div className="forma-display text-2xl font-bold text-[var(--forma-fg)]">
+            <div className="forma-display mt-0.5 text-2xl font-bold leading-[1.25] text-[var(--forma-fg)]">
               {cell.value}
             </div>
             {cell.caption ? (
-              <div className="forma-mono text-[10px] text-[var(--forma-muted)]">
+              <div className="forma-mono text-[11px] text-[var(--forma-muted)] leading-snug">
                 {cell.caption}
               </div>
             ) : null}

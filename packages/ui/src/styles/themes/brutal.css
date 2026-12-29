@@ -1,7 +1,9 @@
-/* Movement 03 — NEO-BRUTALISM CONTEMPORARY (Gumroad · Raw High-Voltage Energy)
- * Heavy 3px solid black borders, massive 6px 6px 0px solid hard drop shadows,
- * Acid Yellow #FFE500 & Hot Coral #FF5A36 & Electric Blue #3B82F6 color blocks,
- * halftone dot-matrix canvas & heavy physical press-down physics.
+/* Movement 03 — NEO-BRUTALISM CONTEMPORARY (Gumroad · Calibrated Raw Energy)
+ * Light: Heavy 3px solid black borders, massive 6px 6px 0px solid hard drop shadows,
+ * Acid Yellow #FFE500 & Hot Coral #FF5A36 & Electric Blue #3B82F6 color blocks.
+ * Dark (v2.2 Calibrated Overhaul): Deep charcoal-obsidian #141416 canvas, elevated #1C1C20
+ * cards, warm chalk #D6D2C4 ink borders (zero pure-white halation), structured dark shadows
+ * with restrained Ochre-Acid #E8CF24 interactive highlights for effortless long-session reading.
  */
 
 [data-forma-theme="brutal"],
@@ -11,8 +13,8 @@
   --forma-shadow: 6px 6px 0px #000000;
   --forma-shadow-hover: 8px 8px 0px #000000;
   --forma-shadow-active: 0px 0px 0px #000000;
-  --forma-press-x: 5px;
-  --forma-press-y: 5px;
+  --forma-press-x: 4px;
+  --forma-press-y: 4px;
 
   --forma-bg: #fffdf5;
   --forma-surface: #ffffff;
@@ -29,65 +31,129 @@
   --forma-secondary-fg: #000000;
   --forma-tertiary: #3b82f6;
   --forma-tertiary-fg: #ffffff;
+  --forma-focus-ring: #0038ff;
 
-  --forma-success: #00d26a;
-  --forma-warning: #ffe500;
-  --forma-danger: #ff3b5c;
-  --forma-info: #3b82f6;
+  --forma-success: #00a854;
+  --forma-warning: #d97706;
+  --forma-danger: #e11d48;
+  --forma-info: #2563eb;
+
+  --forma-flap-chassis-bg: #111111;
+  --forma-flap-chassis-border: #000000;
+  --forma-flap-cell-bg: #1d1d1d;
+  --forma-flap-cell-top: #262626;
+  --forma-flap-cell-bottom: #141414;
+  --forma-flap-cell-border: #3a3a3a;
+  --forma-flap-fg: #ffe500;
+  --forma-flap-muted: #e5e5e5;
+  --forma-flap-accent: #ff5a36;
+  --forma-flap-rivet: #ffe500;
 
   --forma-grid-line: rgba(255, 90, 54, 0.25);
   --forma-grid-baseline: rgba(0, 0, 0, 0.08);
-  --forma-canvas-pattern: radial-gradient(rgba(0, 0, 0, 0.16) 1.25px, transparent 1.25px);
-  --forma-canvas-pattern-size: 18px 18px;
+  --forma-canvas-pattern: radial-gradient(rgba(0, 0, 0, 0.16) 1px, transparent 1px);
+  --forma-canvas-pattern-size: 16px 16px;
 
   --forma-display-transform: none;
   --forma-display-tracking: -0.03em;
-  --forma-display-leading: 1.06;
+  --forma-display-leading: 1.08;
   --forma-display-weight: 800;
 }
 
+/* Neo-Brutal Dark v2.2 — High-contrast, ZERO eye-strain, warm chalk ink + ochre-acid edge */
 [data-forma-theme="brutal"][data-forma-mode="dark"] {
   --forma-radius: 2px;
   --forma-border-width: 3px;
-  --forma-shadow: 6px 6px 0px #ffe500;
-  --forma-shadow-hover: 8px 8px 0px #ff5a36;
-  --forma-shadow-active: 0px 0px 0px #ffe500;
-  --forma-press-x: 5px;
-  --forma-press-y: 5px;
+  --forma-shadow: 6px 6px 0px #000000;
+  --forma-shadow-hover: 8px 8px 0px #e8cf24;
+  --forma-shadow-active: 0px 0px 0px #000000;
+  --forma-press-x: 4px;
+  --forma-press-y: 4px;
 
-  --forma-bg: #121212;
-  --forma-surface: #1b1b20;
-  --forma-surface-alt: #28261a;
-  --forma-fg: #ffffff;
-  --forma-muted: #d4d4dc;
-  --forma-border: #ffffff;
-  --forma-border-subtle: #ffffff;
-  --forma-border-strong: #ffffff;
+  --forma-bg: #141416;
+  --forma-surface: #1c1c20;
+  --forma-surface-alt: #252420;
+  --forma-fg: #f3f1ea;
+  --forma-muted: #b6b3a8;
+  --forma-border: #d6d2c4;
+  --forma-border-subtle: rgba(214, 210, 196, 0.42);
+  --forma-border-strong: #f3f1ea;
 
-  --forma-accent: #ffe500;
-  --forma-accent-fg: #000000;
-  --forma-secondary: #ff5a36;
-  --forma-secondary-fg: #000000;
-  --forma-tertiary: #3b82f6;
-  --forma-tertiary-fg: #ffffff;
+  --forma-accent: #e8cf24;
+  --forma-accent-fg: #111111;
+  --forma-secondary: #ff6b4a;
+  --forma-secondary-fg: #111111;
+  --forma-tertiary: #60a5fa;
+  --forma-tertiary-fg: #0c1220;
+  --forma-focus-ring: #e8cf24;
 
-  --forma-success: #22ff7a;
-  --forma-warning: #ffe500;
-  --forma-danger: #ff4769;
-  --forma-info: #38bdf8;
+  --forma-success: #34d399;
+  --forma-warning: #e8cf24;
+  --forma-danger: #fb7185;
+  --forma-info: #60a5fa;
 
-  --forma-grid-line: rgba(255, 229, 0, 0.22);
-  --forma-grid-baseline: rgba(255, 255, 255, 0.08);
-  --forma-canvas-pattern: radial-gradient(rgba(255, 229, 0, 0.16) 1.25px, transparent 1.25px);
-  --forma-canvas-pattern-size: 18px 18px;
+  --forma-flap-chassis-bg: #0c0c0e;
+  --forma-flap-chassis-border: #d6d2c4;
+  --forma-flap-cell-bg: #17171b;
+  --forma-flap-cell-top: #202026;
+  --forma-flap-cell-bottom: #111114;
+  --forma-flap-cell-border: #33333b;
+  --forma-flap-fg: #f3f1ea;
+  --forma-flap-muted: #b6b3a8;
+  --forma-flap-accent: #e8cf24;
+  --forma-flap-rivet: #ff6b4a;
+
+  --forma-grid-line: rgba(232, 207, 36, 0.16);
+  --forma-grid-baseline: rgba(214, 210, 196, 0.06);
+  --forma-canvas-pattern: radial-gradient(rgba(214, 210, 196, 0.11) 1px, transparent 1px);
+  --forma-canvas-pattern-size: 16px 16px;
 
   --forma-display-transform: none;
   --forma-display-tracking: -0.03em;
-  --forma-display-leading: 1.06;
+  --forma-display-leading: 1.08;
   --forma-display-weight: 800;
 }
 
-/* Raw Neo-Brutalist heavy ink & 6px hard shadow everywhere */
+/* Neo-Brutal Bold Slab Hero Structure */
+[data-forma-theme="brutal"] .forma-hero-stage {
+  border: 3px solid var(--forma-border);
+  background-color: var(--forma-surface);
+  box-shadow: var(--forma-shadow);
+  padding: 24px;
+}
+
+[data-forma-theme="brutal"][data-forma-mode="dark"] .forma-hero-stage {
+  box-shadow: 6px 6px 0px #000000, inset 0 4px 0 0 #e8cf24;
+}
+
+[data-forma-theme="brutal"] .forma-section-head {
+  border: 3px solid var(--forma-border);
+  background-color: var(--forma-accent);
+  color: var(--forma-accent-fg);
+  box-shadow: 6px 6px 0px #000000;
+  padding: 16px 20px;
+}
+
+[data-forma-theme="brutal"] .forma-section-head h2,
+[data-forma-theme="brutal"] .forma-section-head p {
+  color: #111111;
+}
+
+[data-forma-theme="brutal"][data-forma-mode="dark"] .forma-section-head {
+  background-color: #24221a;
+  border-left: 8px solid #e8cf24;
+  box-shadow: 6px 6px 0px #000000;
+}
+
+[data-forma-theme="brutal"][data-forma-mode="dark"] .forma-section-head h2 {
+  color: #f3f1ea;
+}
+
+[data-forma-theme="brutal"][data-forma-mode="dark"] .forma-section-head p {
+  color: #c9c5b8;
+}
+
+/* Raw Neo-Brutalist heavy ink & hard shadows */
 [data-forma-theme="brutal"] .forma-frame,
 [data-forma-theme="brutal"] .forma-card,
 [data-forma-theme="brutal"] .forma-showcase-card {
@@ -97,32 +163,33 @@
 
 [data-forma-theme="brutal"] .forma-panel {
   border: 3px solid var(--forma-border);
-  box-shadow: 4px 4px 0px var(--forma-border);
+  box-shadow: 4px 4px 0px #000000;
   background-color: var(--forma-accent);
   color: #000000;
 }
 
 [data-forma-theme="brutal"][data-forma-mode="dark"] .forma-panel {
-  background-color: #242112;
-  color: #ffffff;
-  box-shadow: 4px 4px 0px #ffe500;
+  background-color: #24221b;
+  color: #f3f1ea;
+  border-color: #8f8a7c;
+  box-shadow: 4px 4px 0px #000000;
 }
 
 [data-forma-theme="brutal"] .forma-specimen-bar button[aria-pressed="true"] {
-  box-shadow: 3px 3px 0px var(--forma-border);
+  box-shadow: 4px 4px 0px #000000;
   font-weight: 900;
 }
 
 [data-forma-theme="brutal"] .forma-btn,
 [data-forma-theme="brutal"] .forma-interactive {
   border: 3px solid var(--forma-border);
-  box-shadow: 5px 5px 0px var(--forma-border);
+  box-shadow: 4px 4px 0px #000000;
   font-weight: 800;
 }
 
 [data-forma-theme="brutal"][data-forma-mode="dark"] .forma-btn,
 [data-forma-theme="brutal"][data-forma-mode="dark"] .forma-interactive {
-  box-shadow: 5px 5px 0px #ffe500;
+  box-shadow: 4px 4px 0px #000000;
 }
 
 [data-forma-theme="brutal"] .forma-interactive:hover:not(:disabled),
@@ -134,29 +201,20 @@
 [data-forma-theme="brutal"] .forma-interactive:active:not(:disabled),
 [data-forma-theme="brutal"] .forma-btn:active:not(:disabled) {
   transform: translate(4px, 4px);
-  box-shadow: 1px 1px 0px var(--forma-border);
+  box-shadow: 0px 0px 0px #000000;
 }
 
 [data-forma-theme="brutal"] .forma-input,
 [data-forma-theme="brutal"] .forma-inset {
   border: 3px solid var(--forma-border);
-  box-shadow: 4px 4px 0px var(--forma-border);
+  box-shadow: 4px 4px 0px #000000;
   background-color: var(--forma-surface);
 }
 
-[data-forma-theme="brutal"][data-forma-mode="dark"] .forma-input,
-[data-forma-theme="brutal"][data-forma-mode="dark"] .forma-inset {
-  box-shadow: 4px 4px 0px #ffe500;
-}
-
 [data-forma-theme="brutal"] .forma-badge {
-  border: 2.5px solid var(--forma-border);
-  box-shadow: 3px 3px 0px var(--forma-border);
+  border: 2px solid var(--forma-border);
+  box-shadow: 2px 2px 0px #000000;
   font-weight: 800;
-}
-
-[data-forma-theme="brutal"][data-forma-mode="dark"] .forma-badge {
-  box-shadow: 3px 3px 0px #ffe500;
 }
 
 [data-forma-theme="brutal"] .forma-showcase-header {
@@ -166,8 +224,9 @@
 }
 
 [data-forma-theme="brutal"][data-forma-mode="dark"] .forma-showcase-header {
-  background-color: #242112;
-  color: #ffffff;
+  background-color: #25231b;
+  color: #f3f1ea;
+  border-bottom: 3px solid var(--forma-border);
 }
 
 [data-forma-theme="brutal"] .forma-showcase-header p,
@@ -175,9 +234,12 @@
   color: #141414;
 }
 
-[data-forma-theme="brutal"][data-forma-mode="dark"] .forma-showcase-header p,
+[data-forma-theme="brutal"][data-forma-mode="dark"] .forma-showcase-header p {
+  color: #c9c5b8;
+}
+
 [data-forma-theme="brutal"][data-forma-mode="dark"] .forma-showcase-header code {
-  color: #ffe500;
+  color: #e8cf24;
 }
 
 [data-forma-theme="brutal"] .forma-topbar {
@@ -195,8 +257,8 @@
 }
 
 [data-forma-theme="brutal"][data-forma-mode="dark"] .forma-kinetic-accent {
-  background-color: #ffe500;
-  color: #000000;
-  border: 3px solid #ffffff;
-  box-shadow: 6px 6px 0px #ff5a36;
+  background-color: #e8cf24;
+  color: #111111;
+  border: 3px solid #d6d2c4;
+  box-shadow: 6px 6px 0px #000000;
 }

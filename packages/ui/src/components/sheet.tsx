@@ -36,7 +36,7 @@ export function SheetContent({
       <BaseDialog.Backdrop className="fixed inset-0 z-50 bg-black/55" />
       <BaseDialog.Popup
         className={cn(
-          "forma-frame fixed top-0 bottom-0 z-50 flex w-[min(92vw,420px)] flex-col bg-[var(--forma-surface)] outline-none",
+          "forma-frame fixed top-0 bottom-0 z-50 flex w-[min(92vw,420px)] flex-col bg-[var(--forma-surface)] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--forma-focus-ring)]",
           side === "right" ? "right-0 border-l-2" : "left-0 border-r-2",
           className,
         )}
@@ -45,7 +45,7 @@ export function SheetContent({
         <div className="flex items-center justify-between gap-4 border-b border-[var(--forma-border)] px-5 py-4">
           <div className="flex flex-col">
             {subtitle ? (
-              <span className="forma-mono text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--forma-accent)]">
+              <span className="forma-mono text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--forma-accent)]">
                 {subtitle}
               </span>
             ) : null}

@@ -42,6 +42,7 @@ import {
   TemplateAgencyPortfolio,
   TemplateFinancialTui,
   TemplateOpsSplitFlap,
+  TemplateTuiPortfolio,
   ThemeSpecimenBar,
   Timeline,
   TuiPane,
@@ -49,7 +50,7 @@ import {
   UptimeHeatmap,
   WeatherGridCard,
   WindowFrame,
-} from "forma-ui";
+} from "@trungtien-org/forma-ui";
 import type { ShowcaseItem } from "./types";
 
 function CommandPaletteDemo() {
@@ -59,7 +60,7 @@ function CommandPaletteDemo() {
       <Button size="sm" variant="primary" shortcut="⌘K" onClick={() => setOpen(true)}>
         Launch TUI Command Palette
       </Button>
-      <span className="forma-mono text-[10px] text-[var(--forma-muted)]">
+      <span className="forma-mono text-[11px] text-[var(--forma-muted)]">
         FUZZY SEARCH · KEYBOARD NAV
       </span>
       <CommandPaletteTui
@@ -695,5 +696,16 @@ export const SHOWCASE_BLOCK_ITEMS: ShowcaseItem[] = [
     jsx: `<TemplateFinancialTui locale="en" />`,
     span: "full",
     render: (locale) => <TemplateFinancialTui locale={locale} />,
+  },
+  {
+    slug: "template-tui-portfolio",
+    kind: "block",
+    category: "templates",
+    title: "TemplateTuiPortfolio",
+    descriptionEn: "Interactive terminal developer portfolio with executable shell commands (whoami, projects, stack, timeline, contact), project inspector, and persistent TUI status bar.",
+    descriptionVi: "Mẫu portfolio lập trình viên phong cách terminal tương tác dòng lệnh (whoami, projects, stack, timeline, contact) kèm khung xem dự án.",
+    jsx: `<TemplateTuiPortfolio locale="en" />`,
+    span: "full",
+    render: (locale) => <TemplateTuiPortfolio locale={locale} />,
   },
 ];

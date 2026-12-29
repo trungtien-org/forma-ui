@@ -73,7 +73,7 @@ export function AudioDeck({
             {track.code} · {track.title}
           </span>
         </div>
-        <span className="text-[10px] font-bold text-[var(--forma-muted)]">
+        <span className="text-[11px] font-bold text-[var(--forma-muted)]">
           {track.bpm}
         </span>
       </div>
@@ -89,7 +89,7 @@ export function AudioDeck({
           return (
             <div
               key={i}
-              className="flex-1 transition-all duration-150"
+              className="flex-1 transition-[transform,opacity,background-color,color,border-color,box-shadow] duration-150"
               style={{
                 height: `${h}%`,
                 backgroundColor:
@@ -136,7 +136,7 @@ export function AudioDeck({
         <button
           type="button"
           onClick={() => playFormaSound(track.cue, 0.35)}
-          className="forma-mono cursor-pointer border border-[var(--forma-border)] px-2.5 py-1 text-[10px] font-bold uppercase text-[var(--forma-fg)] hover:bg-[var(--forma-surface-alt)]"
+          className="forma-mono cursor-pointer border border-[var(--forma-border)] px-2.5 py-1 text-[11px] font-bold uppercase text-[var(--forma-fg)] hover:bg-[var(--forma-surface-alt)]"
         >
           CUE SFX ♫
         </button>

@@ -1,5 +1,5 @@
 import * as React from "react";
-import { Badge, Input, TooltipProvider } from "forma-ui";
+import { Badge, Button, Input, TooltipProvider } from "@trungtien-org/forma-ui";
 import type { Locale } from "../i18n";
 import {
   ALL_SHOWCASE_ITEMS,
@@ -18,6 +18,8 @@ interface CatalogExplorerProps {
   scope: "ui" | "blocks" | "all";
   title: string;
   subtitle: string;
+  onOpenDoc?: (slug: string) => void;
+  getDocHref?: (slug: string) => string;
 }
 
 export function CatalogExplorer({
@@ -25,6 +27,8 @@ export function CatalogExplorer({
   scope: initialScope,
   title,
   subtitle,
+  onOpenDoc,
+  getDocHref,
 }: CatalogExplorerProps) {
   const [scope, setScope] = React.useState<"ui" | "blocks" | "all">(initialScope);
   const [category, setCategory] = React.useState<ShowcaseCategory | "all">("all");
@@ -68,16 +72,16 @@ export function CatalogExplorer({
     <TooltipProvider>
       <div className="flex flex-col gap-6">
         {/* Header */}
-        <div className="flex flex-col gap-3 border-b border-[var(--forma-border)] pb-5">
+        <div className="forma-section-head border-b border-[var(--forma-border)] pb-5">
           <div className="flex flex-wrap items-center gap-2">
             <Badge variant="accent" dot>
               {totalAll} / {totalAll} ITEMS LIVE
             </Badge>
             <Badge variant="secondary">
-              {SHOWCASE_UI_ITEMS.length} BASE UI &amp; CORE
+              53 UI + 3 CORE
             </Badge>
             <Badge variant="outline">
-              {SHOWCASE_BLOCK_ITEMS.length} BLOCKS &amp; TEMPLATES
+              45 BLOCKS + 4 TEMPLATES
             </Badge>
           </div>
           <h1 className="forma-display text-3xl sm:text-4xl font-bold text-[var(--forma-fg)]">
@@ -88,7 +92,7 @@ export function CatalogExplorer({
           </p>
         </div>
 
-        {/* Sticky Filter & Search Toolbar */}
+        {/* Filter & Search Toolbar */}
         <div className="forma-frame flex flex-col gap-3 bg-[var(--forma-surface)] p-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             {/* Scope switcher */}
@@ -104,17 +108,11 @@ export function CatalogExplorer({
                   },
                   {
                     id: "ui",
-                    label:
-                      locale === "vi"
-                        ? `Base UI (${SHOWCASE_UI_ITEMS.length})`
-                        : `Base UI (${SHOWCASE_UI_ITEMS.length})`,
+                    label: `Base UI (${SHOWCASE_UI_ITEMS.length})`,
                   },
                   {
                     id: "blocks",
-                    label:
-                      locale === "vi"
-                        ? `Blocks (${SHOWCASE_BLOCK_ITEMS.length})`
-                        : `Blocks (${SHOWCASE_BLOCK_ITEMS.length})`,
+                    label: `Blocks (${SHOWCASE_BLOCK_ITEMS.length})`,
                   },
                 ] as const
               ).map((tab) => (
@@ -137,7 +135,7 @@ export function CatalogExplorer({
             </div>
 
             {/* Instant Search */}
-            <div className="flex items-center gap-2 w-full sm:w-auto sm:min-w-[300px]">
+            <div className="flex items-center gap-2 w-full sm:w-auto sm:min-w-[280px]">
               <Input
                 type="search"
                 aria-label={
@@ -149,8 +147,8 @@ export function CatalogExplorer({
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={
                   locale === "vi"
-                    ? "Tìm theo tên, slug (vd: kanban, otp, clock)…"
-                    : "Filter by name or slug (e.g. kanban, otp, clock)…"
+                    ? "Tìm tên hoặc slug (vd: clock, otp)…"
+                    : "Search name or slug (clock, otp)…"
                 }
               />
               <span className="forma-mono forma-tabular shrink-0 border border-[var(--forma-border)] bg-[var(--forma-surface-alt)] px-2.5 py-2 text-xs font-bold text-[var(--forma-fg)]">
@@ -166,8 +164,8 @@ export function CatalogExplorer({
               onClick={() => setCategory("all")}
               className={
                 category === "all"
-                  ? "forma-mono cursor-pointer border border-[var(--forma-border)] bg-[var(--forma-accent)] px-2.5 py-1 text-[10px] font-bold uppercase text-[var(--forma-accent-fg)]"
-                  : "forma-mono cursor-pointer border border-[var(--forma-border-subtle)] bg-[var(--forma-surface-alt)] px-2.5 py-1 text-[10px] font-bold uppercase text-[var(--forma-fg)] hover:border-[var(--forma-border)]"
+                  ? "forma-mono cursor-pointer border border-[var(--forma-border)] bg-[var(--forma-accent)] px-2.5 py-1 text-[11px] font-bold uppercase text-[var(--forma-accent-fg)]"
+                  : "forma-mono cursor-pointer border border-[var(--forma-border-subtle)] bg-[var(--forma-surface-alt)] px-2.5 py-1 text-[11px] font-bold uppercase text-[var(--forma-fg)] hover:border-[var(--forma-border)]"
               }
             >
               {locale === "vi" ? `TẤT CẢ (${pool.length})` : `ALL (${pool.length})`}
@@ -181,8 +179,8 @@ export function CatalogExplorer({
                   onClick={() => setCategory(cat)}
                   className={
                     category === cat
-                      ? "forma-mono cursor-pointer border border-[var(--forma-border)] bg-[var(--forma-accent)] px-2.5 py-1 text-[10px] font-bold uppercase text-[var(--forma-accent-fg)]"
-                      : "forma-mono cursor-pointer border border-[var(--forma-border-subtle)] bg-[var(--forma-surface-alt)] px-2.5 py-1 text-[10px] font-bold uppercase text-[var(--forma-fg)] hover:border-[var(--forma-border)]"
+                      ? "forma-mono cursor-pointer border border-[var(--forma-border)] bg-[var(--forma-accent)] px-2.5 py-1 text-[11px] font-bold uppercase text-[var(--forma-accent-fg)]"
+                      : "forma-mono cursor-pointer border border-[var(--forma-border-subtle)] bg-[var(--forma-surface-alt)] px-2.5 py-1 text-[11px] font-bold uppercase text-[var(--forma-fg)] hover:border-[var(--forma-border)]"
                   }
                 >
                   {CATEGORY_LABELS[cat][locale]} ({count})
@@ -194,10 +192,31 @@ export function CatalogExplorer({
 
         {/* Live Grid */}
         {filtered.length === 0 ? (
-          <div className="forma-frame forma-mono p-10 text-center text-sm text-[var(--forma-muted)]">
-            {locale === "vi"
-              ? `Không tìm thấy mục nào khớp "${query}".`
-              : `No registry items match "${query}".`}
+          <div
+            role="status"
+            className="forma-frame flex flex-col items-center justify-center gap-4 bg-[var(--forma-surface)] p-10 text-center"
+          >
+            <div className="forma-mono text-sm font-semibold text-[var(--forma-fg)]">
+              {locale === "vi"
+                ? `Không tìm thấy mục nào khớp "${query}".`
+                : `No registry items match "${query}".`}
+            </div>
+            <p className="text-xs text-[var(--forma-muted)] max-w-md">
+              {locale === "vi"
+                ? "Thử xóa bộ lọc tìm kiếm hoặc chuyển sang phạm vi Tất cả (105 mục)."
+                : "Clear your active search query or reset filters to browse all 105 registry items."}
+            </p>
+            <Button
+              size="sm"
+              variant="primary"
+              onClick={() => {
+                setQuery("");
+                setCategory("all");
+                setScope("all");
+              }}
+            >
+              {locale === "vi" ? "XÓA BỘ LỌC" : "RESET FILTERS"}
+            </Button>
           </div>
         ) : (
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
@@ -207,6 +226,8 @@ export function CatalogExplorer({
                 item={item}
                 index={idx}
                 locale={locale}
+                onOpenDoc={onOpenDoc}
+                docHref={getDocHref?.(item.slug)}
               />
             ))}
           </div>

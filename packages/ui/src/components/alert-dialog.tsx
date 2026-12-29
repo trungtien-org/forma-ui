@@ -39,44 +39,46 @@ export function AlertDialogContent({
   return (
     <BaseAlertDialog.Portal>
       <BaseAlertDialog.Backdrop className="fixed inset-0 z-50 bg-black/65" />
-      <BaseAlertDialog.Popup
-        className={cn(
-          "forma-frame fixed left-1/2 top-1/2 z-50 w-[min(92vw,460px)] -translate-x-1/2 -translate-y-1/2 bg-[var(--forma-surface)] p-5 outline-none",
-          className,
-        )}
-        {...props}
-      >
-        <div className="flex flex-col gap-2">
-          <span className="forma-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--forma-danger)]">
-            CONFIRMATION REQUIRED
-          </span>
-          <BaseAlertDialog.Title className="forma-display text-lg font-bold text-[var(--forma-fg)]">
-            {title}
-          </BaseAlertDialog.Title>
-          {description ? (
-            <BaseAlertDialog.Description className="text-sm text-[var(--forma-muted)]">
-              {description}
-            </BaseAlertDialog.Description>
-          ) : null}
-          {children}
-        </div>
-        <div className="mt-5 flex items-center justify-end gap-2 border-t border-[var(--forma-border-subtle)] pt-4">
-          <BaseAlertDialog.Close
-            className={buttonVariants({ variant: "outline", size: "sm" })}
-          >
-            {cancelLabel}
-          </BaseAlertDialog.Close>
-          <BaseAlertDialog.Close
-            onClick={onConfirm}
-            className={buttonVariants({
-              variant: danger ? "danger" : "primary",
-              size: "sm",
-            })}
-          >
-            {confirmLabel}
-          </BaseAlertDialog.Close>
-        </div>
-      </BaseAlertDialog.Popup>
+      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none">
+        <BaseAlertDialog.Popup
+          className={cn(
+            "pointer-events-auto forma-frame w-[min(92vw,460px)] bg-[var(--forma-surface)] p-5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--forma-focus-ring)]",
+            className,
+          )}
+          {...props}
+        >
+          <div className="flex flex-col gap-2">
+            <span className="forma-mono text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--forma-danger)]">
+              CONFIRMATION REQUIRED
+            </span>
+            <BaseAlertDialog.Title className="forma-display text-lg font-bold text-[var(--forma-fg)]">
+              {title}
+            </BaseAlertDialog.Title>
+            {description ? (
+              <BaseAlertDialog.Description className="text-sm text-[var(--forma-muted)]">
+                {description}
+              </BaseAlertDialog.Description>
+            ) : null}
+            {children}
+          </div>
+          <div className="mt-5 flex items-center justify-end gap-2 border-t border-[var(--forma-border-subtle)] pt-4">
+            <BaseAlertDialog.Close
+              className={buttonVariants({ variant: "outline", size: "sm" })}
+            >
+              {cancelLabel}
+            </BaseAlertDialog.Close>
+            <BaseAlertDialog.Close
+              onClick={onConfirm}
+              className={buttonVariants({
+                variant: danger ? "danger" : "primary",
+                size: "sm",
+              })}
+            >
+              {confirmLabel}
+            </BaseAlertDialog.Close>
+          </div>
+        </BaseAlertDialog.Popup>
+      </div>
     </BaseAlertDialog.Portal>
   );
 }

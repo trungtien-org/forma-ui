@@ -49,13 +49,13 @@ export function MetricSpecimen({
       )}
     >
       <div className="flex items-center justify-between gap-2">
-        <span className="forma-mono text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--forma-muted)]">
+        <span className="forma-mono text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--forma-muted)]">
           {index ? `${index} · ${label}` : label}
         </span>
         {delta ? (
           <span
             className={cn(
-              "forma-mono px-1.5 py-0.5 text-[10px] font-bold",
+              "forma-mono px-1.5 py-0.5 text-[11px] font-bold",
               tone === "up" && "bg-[var(--forma-success)] text-white",
               tone === "down" && "bg-[var(--forma-danger)] text-white",
               tone === "neutral" &&

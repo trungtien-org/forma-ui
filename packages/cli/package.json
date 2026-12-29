@@ -1,6 +1,6 @@
 {
-  "name": "@forma-ui/cli",
-  "version": "1.0.0",
+  "name": "@trungtien-org/forma-ui-cli",
+  "version": "2.2.0",
   "description": "CLI and stdio MCP server for scaffolding and installing Forma UI components, skills, and registry items",
   "license": "MIT",
   "author": "trungtien-org",
@@ -39,7 +39,7 @@
     "LICENSE"
   ],
   "scripts": {
-    "build": "tsup",
+    "build": "tsup && node ../../scripts/bundle-cli-assets.mjs",
     "typecheck": "tsc --noEmit",
     "pretest": "npm run build",
     "test": "node --test src/__tests__/cli-mcp.test.mjs"

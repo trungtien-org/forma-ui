@@ -8,13 +8,13 @@
     "@base-ui/react"
   ],
   "registryDependencies": [
-    "forma-provider"
+    "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
   ],
   "files": [
     {
-      "path": "forma-ui/components/scroll-area.tsx",
+      "path": "ui/forma/scroll-area.tsx",
       "type": "registry:ui",
-      "content": "/**\n * @registry\n * name=\"scroll-area\"\n * type=\"ui\"\n * title=\"ScrollArea\"\n * description=\"Custom geometric scrollbar viewport built on @base-ui/react/scroll-area.\"\n * dependencies=\"@base-ui/react\"\n * registryDependencies=\"forma-provider\"\n */\nimport * as React from \"react\";\nimport { ScrollArea as BaseScrollArea } from \"@base-ui/react/scroll-area\";\nimport { cn } from \"../lib/cn\";\n\nexport interface ScrollAreaProps\n  extends React.ComponentPropsWithoutRef<typeof BaseScrollArea.Root> {\n  viewportClassName?: string;\n}\n\nexport function ScrollArea({\n  className,\n  viewportClassName,\n  children,\n  ...props\n}: ScrollAreaProps) {\n  return (\n    <BaseScrollArea.Root\n      className={cn(\"relative overflow-hidden\", className)}\n      {...props}\n    >\n      <BaseScrollArea.Viewport\n        className={cn(\"h-full w-full overscroll-contain pr-2\", viewportClassName)}\n      >\n        {children}\n      </BaseScrollArea.Viewport>\n      <BaseScrollArea.Scrollbar\n        orientation=\"vertical\"\n        className=\"flex w-2 touch-none select-none bg-[var(--forma-surface-alt)] border-l border-[var(--forma-border-subtle)] p-[1px]\"\n      >\n        <BaseScrollArea.Thumb className=\"relative flex-1 bg-[var(--forma-border)]\" />\n      </BaseScrollArea.Scrollbar>\n    </BaseScrollArea.Root>\n  );\n}\n"
+      "content": "/**\n * @registry\n * name=\"scroll-area\"\n * type=\"ui\"\n * title=\"ScrollArea\"\n * description=\"Custom geometric scrollbar viewport built on @base-ui/react/scroll-area.\"\n * dependencies=\"@base-ui/react\"\n * registryDependencies=\"forma-provider\"\n */\nimport * as React from \"react\";\nimport { ScrollArea as BaseScrollArea } from \"@base-ui/react/scroll-area\";\nimport { cn } from \"@/lib/forma/cn\";\n\nexport interface ScrollAreaProps\n  extends React.ComponentPropsWithoutRef<typeof BaseScrollArea.Root> {\n  viewportClassName?: string;\n}\n\nexport function ScrollArea({\n  className,\n  viewportClassName,\n  children,\n  ...props\n}: ScrollAreaProps) {\n  return (\n    <BaseScrollArea.Root\n      className={cn(\"relative overflow-hidden\", className)}\n      {...props}\n    >\n      <BaseScrollArea.Viewport\n        className={cn(\"h-full w-full overscroll-contain pr-2\", viewportClassName)}\n      >\n        {children}\n      </BaseScrollArea.Viewport>\n      <BaseScrollArea.Scrollbar\n        orientation=\"vertical\"\n        className=\"flex w-2 touch-none select-none bg-[var(--forma-surface-alt)] border-l border-[var(--forma-border-subtle)] p-0.5\"\n      >\n        <BaseScrollArea.Thumb className=\"relative flex-1 bg-[var(--forma-border)]\" />\n      </BaseScrollArea.Scrollbar>\n    </BaseScrollArea.Root>\n  );\n}\n"
     }
   ]
 }

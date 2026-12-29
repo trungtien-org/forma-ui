@@ -77,18 +77,18 @@ export function AiAgentCard({
           <span className="text-xs font-bold uppercase tracking-[0.1em] text-[var(--forma-fg)]">
             {agentName}
           </span>
-          <span className="text-[10px] text-[var(--forma-muted)] hidden sm:inline">
+          <span className="text-[11px] text-[var(--forma-muted)] hidden sm:inline">
             // {model}
           </span>
         </div>
         <div className="flex items-center gap-2">
-          <span className={cn("px-2 py-0.5 text-[10px] font-bold uppercase", badgeTone)}>
+          <span className={cn("px-2 py-0.5 text-[11px] font-bold uppercase", badgeTone)}>
             {status.toUpperCase()}
           </span>
           <button
             type="button"
             onClick={cycleRun}
-            className="forma-interactive bg-[var(--forma-surface)] px-2 py-0.5 text-[10px] font-bold uppercase text-[var(--forma-fg)]"
+            className="forma-interactive bg-[var(--forma-surface)] px-2 py-0.5 text-[11px] font-bold uppercase text-[var(--forma-fg)]"
           >
             ↻ REPLAY
           </button>
@@ -100,7 +100,7 @@ export function AiAgentCard({
           <button
             type="button"
             onClick={() => setShowThinking((v) => !v)}
-            className="forma-mono flex w-full cursor-pointer items-center justify-between px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.1em] text-[var(--forma-muted)] hover:text-[var(--forma-fg)]"
+            className="forma-mono flex w-full cursor-pointer items-center justify-between px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.1em] text-[var(--forma-muted)] hover:text-[var(--forma-fg)]"
           >
             <span>THOUGHT TRACE · DETERMINISTIC</span>
             <span>{showThinking ? "▴ HIDE" : "▾ SHOW"}</span>
@@ -113,7 +113,7 @@ export function AiAgentCard({
         </div>
 
         <div className="flex flex-col gap-1.5">
-          <div className="forma-mono text-[10px] font-bold uppercase tracking-[0.1em] text-[var(--forma-muted)]">
+          <div className="forma-mono text-[11px] font-bold uppercase tracking-[0.1em] text-[var(--forma-muted)]">
             TOOL CALLS ({toolCalls.length})
           </div>
           {toolCalls.map((call) => (
@@ -124,7 +124,7 @@ export function AiAgentCard({
               <span className="truncate font-semibold text-[var(--forma-fg)]">
                 $ {call.name}
               </span>
-              <span className="forma-tabular shrink-0 text-[10px] text-[var(--forma-success)] font-bold">
+              <span className="forma-tabular shrink-0 text-[11px] text-[var(--forma-success)] font-bold">
                 {call.status.toUpperCase()} · {call.durationMs}ms
               </span>
             </div>
@@ -136,8 +136,8 @@ export function AiAgentCard({
         </div>
       </div>
 
-      <div className="forma-mono forma-tabular flex items-center justify-between border-t border-[var(--forma-border-subtle)] bg-[var(--forma-surface-alt)] px-4 py-1.5 text-[10px] text-[var(--forma-muted)]">
-        <span>TOKENS: {tokens.toLocaleString()}</span>
+      <div className="forma-mono forma-tabular flex items-center justify-between border-t border-[var(--forma-border-subtle)] bg-[var(--forma-surface-alt)] px-4 py-1.5 text-[11px] text-[var(--forma-muted)]">
+        <span>TOKENS: {tokens.toLocaleString("en-US")}</span>
         <span>MODE: STRICT ZERO-DRIFT</span>
       </div>
     </div>

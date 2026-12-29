@@ -92,7 +92,7 @@ export function Timeline({
             </div>
             <div className="sm:col-span-9 flex flex-col gap-1">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="forma-mono border border-[var(--forma-border)] px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-[0.1em] text-[var(--forma-fg)]">
+                <span className="forma-mono border border-[var(--forma-border)] px-1.5 py-0.5 text-[11px] font-bold uppercase tracking-[0.1em] text-[var(--forma-fg)]">
                   {String(idx + 1).padStart(2, "0")} · {ev.code}
                 </span>
                 <span className="text-sm font-bold text-[var(--forma-fg)]">

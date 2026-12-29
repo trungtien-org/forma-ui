@@ -81,16 +81,17 @@ export function FileDropzone({
 
   return (
     <div className={cn("flex flex-col gap-3", className)} {...props}>
-      <div
-        role="button"
-        tabIndex={0}
+      <input
+        ref={inputRef}
+        type="file"
+        accept={accept}
+        multiple={multiple}
+        className="hidden"
+        onChange={(e) => ingest(e.target.files)}
+      />
+      <button
+        type="button"
         onClick={() => inputRef.current?.click()}
-        onKeyDown={(e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            inputRef.current?.click();
-          }
-        }}
         onDragOver={(e) => {
           e.preventDefault();
           setDragging(true);
@@ -102,7 +103,7 @@ export function FileDropzone({
           ingest(e.dataTransfer.files);
         }}
         className={cn(
-          "relative cursor-pointer border-2 border-dashed p-6 text-center transition-colors",
+          "relative w-full cursor-pointer border-2 border-dashed p-6 text-center transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--forma-focus-ring)]",
           dragging
             ? "border-[var(--forma-accent)] bg-[var(--forma-surface-alt)]"
             : "border-[var(--forma-border)] bg-[var(--forma-surface)] hover:bg-[var(--forma-surface-alt)]",
@@ -113,24 +114,16 @@ export function FileDropzone({
           backgroundSize: "20px 20px",
         }}
       >
-        <input
-          ref={inputRef}
-          type="file"
-          accept={accept}
-          multiple={multiple}
-          className="hidden"
-          onChange={(e) => ingest(e.target.files)}
-        />
         <div className="forma-mono mx-auto mb-2 flex h-9 w-9 items-center justify-center border border-[var(--forma-border)] bg-[var(--forma-fg)] text-sm font-bold text-[var(--forma-bg)]">
           +
         </div>
         <div className="forma-mono text-xs font-bold uppercase tracking-[0.08em] text-[var(--forma-fg)]">
           {title}
         </div>
-        <div className="forma-mono mt-1 text-[10px] uppercase tracking-[0.1em] text-[var(--forma-muted)]">
+        <div className="forma-mono mt-1 text-[11px] uppercase tracking-[0.08em] text-[var(--forma-muted)]">
           {hint} · MAX {maxSizeMb}MB
         </div>
-      </div>
+      </button>
 
       {files.length > 0 ? (
         <ul className="divide-y divide-[var(--forma-border-subtle)] border border-[var(--forma-border)] bg-[var(--forma-surface)]">
@@ -140,7 +133,7 @@ export function FileDropzone({
               className="forma-mono flex items-center justify-between gap-3 px-3 py-2 text-xs"
             >
               <div className="flex items-center gap-2 min-w-0">
-                <span className="text-[10px] font-bold text-[var(--forma-accent)]">
+                <span className="text-[11px] font-bold text-[var(--forma-accent)]">
                   {String(idx + 1).padStart(2, "0")}
                 </span>
                 <span className="truncate font-semibold text-[var(--forma-fg)]">
@@ -148,7 +141,7 @@ export function FileDropzone({
                 </span>
               </div>
               <div className="flex items-center gap-3 shrink-0">
-                <span className="forma-tabular text-[10px] text-[var(--forma-muted)]">
+                <span className="forma-tabular text-[11px] text-[var(--forma-muted)]">
                   {formatBytes(f.size)}
                 </span>
                 <button
