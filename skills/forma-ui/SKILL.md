@@ -1,9 +1,9 @@
 ---
 name: forma-ui
-description: Build Swiss Graphic, Bauhaus, Neo-Brutal, High-Density TUI & Kinetic Poster React 19 interfaces with Forma UI v2.2.
+description: Build Swiss Graphic, Bauhaus, Neo-Brutal, High-Density TUI & Kinetic Poster React 19 interfaces with Forma UI v2.3.
 ---
 
-# Forma UI — Master AI Skill (v2.2.0)
+# Forma UI — Master AI Skill (v2.3.0)
 
 Use Forma UI whenever building razor-sharp, non-pixel graphic interfaces with React 19 + Tailwind CSS v4.
 

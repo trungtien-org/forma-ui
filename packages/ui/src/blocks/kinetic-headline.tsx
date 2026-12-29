@@ -11,13 +11,19 @@ import * as React from "react";
 import { cn } from "../lib/cn";
 import { useForma } from "../provider/FormaProvider";
 
-export type KineticEffect = "wave" | "shear" | "track-expand" | "split-invert";
+export type KineticEffect =
+  | "wave"
+  | "shear"
+  | "track-expand"
+  | "split-invert"
+  | "mechanical";
 
 export interface KineticHeadlineProps {
   text: string;
   as?: "h1" | "h2" | "h3" | "div";
   effect?: KineticEffect;
   eyebrow?: string;
+  indexTag?: string;
   accentWordIndex?: number;
   className?: string;
 }
@@ -27,6 +33,7 @@ export function KineticHeadline({
   as: Tag = "h1",
   effect = "shear",
   eyebrow,
+  indexTag,
   accentWordIndex,
   className,
 }: KineticHeadlineProps) {
@@ -37,10 +44,19 @@ export function KineticHeadline({
 
   return (
     <div className="flex flex-col gap-2">
-      {eyebrow ? (
-        <span className="forma-mono text-xs font-bold uppercase tracking-[0.16em] text-[var(--forma-accent)]">
-          {eyebrow}
-        </span>
+      {eyebrow || indexTag ? (
+        <div className="flex flex-wrap items-center gap-2">
+          {indexTag ? (
+            <span className="forma-mono border border-[var(--forma-border)] bg-[var(--forma-fg)] px-1.5 py-0.5 text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--forma-bg)]">
+              {indexTag}
+            </span>
+          ) : null}
+          {eyebrow ? (
+            <span className="forma-mono text-xs font-bold uppercase tracking-[0.16em] text-[var(--forma-accent)]">
+              {eyebrow}
+            </span>
+          ) : null}
+        </div>
       ) : null}
       <Tag
         className={cn(
@@ -65,6 +81,11 @@ export function KineticHeadline({
                 backgroundColor: "var(--forma-fg)",
                 color: "var(--forma-bg)",
                 paddingInline: "0.14em",
+              };
+            } else if (effect === "mechanical") {
+              motionStyle = {
+                transform: "translateY(-4px)",
+                boxShadow: "inset 0 -4px 0 0 var(--forma-accent)",
               };
             }
           }

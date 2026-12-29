@@ -35,8 +35,8 @@ export function SkillsMcpSection({ locale }: { locale: Locale }) {
         }
       >
         {locale === "vi"
-          ? "Cách cài chạy thật ngay lập tức là qua shadcn Registry JSON (bên dưới). Các gói @trungtien-org/forma-ui & @trungtien-org/forma-ui-cli (v2.2.0) hiện phân phối qua GitHub / local tarball và chưa publish lên npmjs.org — không chạy lệnh npm install forma-ui vì tên gói không scope trên npm thuộc dự án khác."
-          : "Use shadcn Registry JSON below for immediate zero-clone installation. The scoped packages @trungtien-org/forma-ui & @trungtien-org/forma-ui-cli (v2.2.0) are currently distributed via GitHub / local tarball (not yet published on npmjs.org) — never run unscoped npm install forma-ui."}
+          ? "Cách cài chạy thật ngay lập tức là qua shadcn Registry JSON (bên dưới). Các gói @trungtien-org/forma-ui & @trungtien-org/forma-ui-cli (v2.3.0) hiện phân phối qua GitHub / local tarball và chưa publish lên npmjs.org — không chạy lệnh npm install forma-ui vì tên gói không scope trên npm thuộc dự án khác."
+          : "Use shadcn Registry JSON below for immediate zero-clone installation. The scoped packages @trungtien-org/forma-ui & @trungtien-org/forma-ui-cli (v2.3.0) are currently distributed via GitHub / local tarball (not yet published on npmjs.org) — never run unscoped npm install forma-ui."}
       </Alert>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">

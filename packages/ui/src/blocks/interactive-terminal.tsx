@@ -34,7 +34,7 @@ export function InteractiveTerminal({
     useForma();
   const [input, setInput] = React.useState("");
   const [lines, setLines] = React.useState<TerminalLine[]>([
-    { id: "l1", kind: "accent", text: "FORMA-UI SHELL v2.2 — type 'help' for live commands." },
+    { id: "l1", kind: "accent", text: "FORMA-UI SHELL v2.3 — type 'help' for live commands." },
     { id: "l2", kind: "output", text: "Try: status | theme bauhaus | mode | grid | clear" },
   ]);
 

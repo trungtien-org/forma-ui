@@ -44,8 +44,10 @@
   --forma-flap-cell-border: #32353d;
   --forma-flap-fg: #f6f5f2;
   --forma-flap-muted: #b0b2b8;
-  --forma-flap-accent: #e1251b;
+  --forma-flap-accent: #f2c200;
   --forma-flap-rivet: #4d515c;
+  --forma-flap-banner-bg: #e1251b;
+  --forma-flap-banner-fg: #ffffff;
 
   --forma-grid-line: rgba(225, 37, 27, 0.16);
   --forma-grid-baseline: rgba(17, 17, 17, 0.055);
@@ -101,8 +103,10 @@
   --forma-flap-cell-border: #323540;
   --forma-flap-fg: #f4f3ef;
   --forma-flap-muted: #a6a59e;
-  --forma-flap-accent: #ff4d42;
+  --forma-flap-accent: #f2c200;
   --forma-flap-rivet: #4d515c;
+  --forma-flap-banner-bg: #e1251b;
+  --forma-flap-banner-fg: #ffffff;
 
   --forma-grid-line: rgba(225, 37, 27, 0.22);
   --forma-grid-baseline: rgba(244, 243, 239, 0.05);
@@ -162,4 +166,14 @@
 [data-forma-theme="swiss"] .forma-topbar {
   border-bottom: 1px solid var(--forma-border);
   background-color: var(--forma-surface);
+}
+
+/* Standard & Ely NSH inspired hairline tabular KPI cells */
+[data-forma-theme="swiss"] .forma-kpi-cell {
+  border-top: 2px solid var(--forma-border);
+  background-color: var(--forma-surface);
+}
+
+[data-forma-theme="swiss"] .forma-kpi-cell:first-child {
+  border-top-color: var(--forma-accent);
 }

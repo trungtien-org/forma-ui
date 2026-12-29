@@ -14,7 +14,9 @@ import {
   FormaProvider,
   InteractiveTerminal,
   Kinetic404,
+  KineticHeadline,
   SplitFlapBoard,
+  SwissGridSystem,
   SwissRailwayClock,
   TemplateTuiPortfolio,
   TuiPane,
@@ -150,5 +152,39 @@ describe("Forma UI v2.2 — Accessibility, Reduced Motion, TUI Portfolio & 5x2 M
         unmount();
       }
     }
+  });
+
+  it("renders v2.3 SplitFlapBoard departure variant with rowAccents & sound toggle, KineticHeadline mechanical/indexTag, and SwissGridSystem caliper", () => {
+    render(
+      <FormaProvider target="self" theme="swiss" mode="light" defaultReducedMotion>
+        <SplitFlapBoard
+          columns={12}
+          rows={2}
+          variant="departure"
+          rowAccents={["default", "accent"]}
+          showSoundToggle
+          header="ZURICH HB"
+          lines={["■ IC3 14:07", "◆ ON TIME  "]}
+        />
+        <KineticHeadline
+          text="Swiss Precision"
+          effect="mechanical"
+          indexTag="01 / SWISS"
+          accentWordIndex={1}
+        />
+        <SwissGridSystem showCaliper sheetCode="SHEET 01 / 05">
+          <span>Grid Content</span>
+        </SwissGridSystem>
+      </FormaProvider>,
+    );
+
+    const soundBtn = screen.getByRole("button", { name: /mechanical sound/i });
+    expect(soundBtn).toHaveAttribute("aria-pressed", "false");
+    fireEvent.click(soundBtn);
+    expect(soundBtn).toHaveAttribute("aria-pressed", "true");
+
+    expect(screen.getByText("01 / SWISS")).toBeInTheDocument();
+    expect(screen.getByText("SHEET 01 / 05")).toBeInTheDocument();
+    expect(screen.getByText("Grid Content")).toBeInTheDocument();
   });
 });

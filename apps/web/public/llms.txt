@@ -1,4 +1,4 @@
-# Forma UI (v2.2.0)
+# Forma UI (v2.3.0)
 
 > Swiss Graphic, Bauhaus, Neo-Brutal, High-Density TUI & Kinetic Poster component library for React 19 & Tailwind CSS v4. One unified non-pixel API switching across 5 iconic visual movements (`swiss`, `bauhaus`, `brutal`, `tui`, `poster`) × Light/Dark, featuring Solari/Vestaboard SplitFlapBoard, Hans Hilfiker 58.5s+1.5s SBB SwissRailwayClock, exposed 12-column SwissGridSystem, 48 geometric SVG icons, and first-class English/Vietnamese grotesque typography.
 
@@ -18,7 +18,7 @@ Import the generated stylesheet once in your app entry CSS:
 ```
 
 ### Option 2: Standalone Package & CLI via GitHub / Local Tarball
-> **Note:** `@trungtien-org/forma-ui` and `@trungtien-org/forma-ui-cli` (v2.2.0) are currently distributed via GitHub / local build and have **not** been published to npmjs.org yet. Do not run `npm install forma-ui` (that unscoped name belongs to an unrelated third-party package).
+> **Note:** `@trungtien-org/forma-ui` and `@trungtien-org/forma-ui-cli` (v2.3.0) are currently distributed via GitHub / local build and have **not** been published to npmjs.org yet. Do not run `npm install forma-ui` (that unscoped name belongs to an unrelated third-party package).
 
 ```bash
 git clone https://github.com/trungtien-org/forma-ui.git

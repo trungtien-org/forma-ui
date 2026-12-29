@@ -3,6 +3,18 @@
 All notable changes to **Forma UI** are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/).
 
+## [2.3.0] — 2026-12-29
+
+### Added
+- **Direct Competitor Study (`docs/competitor-study.md`):** Visual & architectural benchmark of 9 graphic, brutalist, Swiss, TUI, and kinetic libraries (`Bruto UI`, `BoldKit`, `stream/ui`, `Standard`, `Ely NSH UI`, `AsciiUI`, `BotMR Toolpack`, `KODRANKA`, `Inth Relay`) based on direct Playwright inspection.
+- **Departure Split-Flap & Per-Row Accents (`SplitFlapBoard`):** Added `variant="solari" | "departure"`, `rowAccents` (`"default" | "accent" | "warning" | "success"`), `showSoundToggle` for inline Web Audio acoustic control, and machined upper/lower half-tile depth panels.
+- **Mechanical Kinetic Mode & Swiss Registration (`KineticHeadline` & `SwissGridSystem`):** Added `effect="mechanical"` and `indexTag` to `KineticHeadline`, plus right-edge vertical caliper ruler ticks (`showCaliper`) and `sheetCode` registration bar to `SwissGridSystem`.
+- **Keyboard-First Movement Switching & Differentiator Proof Bar:** Added global `[1]`–`[5]` movement hotkeys, `[M]` Light/Dark toggle, and `[G]` 12-col Swiss Grid toggle (safely ignored inside form fields), plus a live **"1 API · 5 Movements — Toggle Neo-Brutal ↔ Swiss + Exclusive Bauhaus"** bar on the Overview page.
+
+### Changed
+- **Open-Source Documentation Overhaul (`README.md`, `packages/ui/README.md`, `packages/cli/README.md`):** Rewrote documentation to top-tier open-source standards with 5 fresh visually-verified `v2.3.0` screenshots, complete 105-item catalog linked directly to `/docs/:slug`, shadcn-first Quick Start, AI-Native MCP/Skills guide, accessibility benchmarks, and the 7-library `trungtien-org` Sister Libraries table.
+- Synchronized all workspaces, CLI banner, MCP `serverInfo`, `skills/catalog.json`, `llms.txt`, `sitemap.xml`, and `/releases` to `v2.3.0`.
+
 ## [2.2.0] — 2026-12-29
 
 ### Added

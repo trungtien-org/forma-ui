@@ -23,7 +23,7 @@ const REGISTRY_DIR = path.join(PUBLIC_DIR, "r");
 const ROOT_PKG = JSON.parse(
   fs.readFileSync(path.join(ROOT, "package.json"), "utf8"),
 );
-const VERSION = ROOT_PKG.version || "2.2.0";
+const VERSION = ROOT_PKG.version || "2.3.0";
 
 const ITEM_SCHEMA = "https://ui.shadcn.com/schema/registry-item.json";
 const REGISTRY_SCHEMA = "https://ui.shadcn.com/schema/registry.json";

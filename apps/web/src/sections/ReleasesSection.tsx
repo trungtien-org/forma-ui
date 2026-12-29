@@ -22,9 +22,34 @@ interface ReleaseEntry {
 
 const RELEASES: ReleaseEntry[] = [
   {
-    version: "v2.2.0",
+    version: "v2.3.0",
     date: "2026-12-29",
     tag: "LATEST",
+    titleEn: "Competitor Benchmark Polish, Departure Split-Flap, Caliper Swiss Grid & Full Open-Source Docs",
+    titleVi: "Tinh chỉnh Đồ họa từ Khảo sát Đối thủ, Bảng Lật Departure, Thước Caliper Swiss & README Chuẩn Mở",
+    summaryEn:
+      "Distilled direct visual benchmarking across 9 graphic, brutalist, TUI, and kinetic libraries into mechanical Split-Flap upgrades, caliper Swiss precision, global keyboard hotkeys, and a comprehensive open-source README.",
+    summaryVi:
+      "Chắt lọc từ khảo sát trực tiếp 9 thư viện đối thủ vào nâng cấp cơ khí cho SplitFlapBoard, lưới Swiss kèm thước caliper, phím tắt toàn trang [1–5]/M/G và bộ tài liệu README đầy đủ.",
+    highlightsEn: [
+      "Published docs/competitor-study.md benchmarking Bruto UI, BoldKit, stream/ui, Standard, Ely NSH UI, AsciiUI, BotMR Toolpack, KODRANKA, and Inth Relay via direct Playwright visual inspection.",
+      "Upgraded SplitFlapBoard with machined upper/lower half-tile depth shading, per-row accent ink (rowAccents), high-contrast departure banner variant (variant='departure'), and inline Web Audio sound toggle (showSoundToggle).",
+      "Added 'mechanical' kinetic mode and Swiss indexTag markers to KineticHeadline, plus architectural right-edge caliper ticks & sheet registration to SwissGridSystem.",
+      "Added global keyboard ergonomics (1–5 instant movement switching, M Light/Dark, G 12-col Swiss Grid overlay) and an interactive '1 API · Toggle Neo-Brutal ↔ Swiss + Exclusive Bauhaus' proof strip on the Overview page.",
+      "Rewrote root README.md and package READMEs with fresh visually-verified v2.3.0 screenshots, full 105-item catalog linked to /docs/:slug, AI-Native MCP/Skills guide, and the 7-library trungtien-org ecosystem table.",
+    ],
+    highlightsVi: [
+      "Xuất bản docs/competitor-study.md đối chiếu trực tiếp 9 đối thủ (Bruto UI, BoldKit, stream/ui, Standard, Ely NSH UI, AsciiUI, BotMR Toolpack, KODRANKA, Inth Relay) qua ảnh chụp trình duyệt thật.",
+      "Nâng cấp SplitFlapBoard với chiều sâu nửa ô trên/dưới cơ khí, nhấn màu từng dòng (rowAccents), thanh tiêu đề sân bay độ tương phản cao (variant='departure') và nút bật/tắt âm thanh SFX tích hợp ngay trên bảng.",
+      "Bổ sung hiệu ứng 'mechanical' & nhãn chỉ mục indexTag cho KineticHeadline, cùng thước đo caliper cạnh phải & thanh đăng ký trang cho SwissGridSystem.",
+      "Thêm phím tắt toàn cục [1–5] đổi 5 trường phái tức thì, [M] đổi Sáng/Tối, [G] bật/tắt lưới 12 cột và thanh trải nghiệm trực tiếp 'Bật/Tắt Neo-Brutal ↔ Swiss + Bauhaus độc quyền' trên trang chủ.",
+      "Viết lại toàn diện README.md & README các gói con với 5 ảnh chụp thật v2.3.0, danh mục đủ 105 mục liên kết thẳng /docs/:slug, hướng dẫn AI-Native MCP/Skills và bảng 7 thư viện hệ sinh thái trungtien-org.",
+    ],
+  },
+  {
+    version: "v2.2.0",
+    date: "2026-12-29",
+    tag: "FOUNDATION",
     titleEn: "Production Registry, Scoped Packages, SPA Docs & Neo-Brutal Dark Overhaul",
     titleVi: "Chuẩn hóa Registry shadcn, Đổi Scope @trungtien-org/*, Docs SPA & Neo-Brutal Dark",
     summaryEn:
@@ -115,7 +140,7 @@ export function ReleasesSection({ locale }: { locale: Locale }) {
       <header className="forma-section-head border-b border-[var(--forma-border)] pb-5">
         <div className="flex flex-wrap items-center gap-2">
           <Badge variant="accent" dot>
-            v2.2.0 LIVE
+            v2.3.0 LIVE
           </Badge>
           <Badge variant="outline">KEEP A CHANGELOG</Badge>
         </div>

@@ -56,7 +56,7 @@ function runMcpRequests(requests, cwd = REPO_ROOT) {
   });
 }
 
-test("forma-ui MCP server initializes v2.2.0, lists tools, and executes tools in repo", async () => {
+test("forma-ui MCP server initializes v2.3.0, lists tools, and executes tools in repo", async () => {
   const responses = await runMcpRequests([
     { jsonrpc: "2.0", id: 1, method: "initialize", params: {} },
     { jsonrpc: "2.0", id: 2, method: "tools/list", params: {} },
@@ -84,7 +84,7 @@ test("forma-ui MCP server initializes v2.2.0, lists tools, and executes tools in
   ]);
 
   assert.equal(responses[0].result.serverInfo.name, "forma-ui-mcp");
-  assert.equal(responses[0].result.serverInfo.version, "2.2.0");
+  assert.equal(responses[0].result.serverInfo.version, "2.3.0");
   assert.ok(responses[1].result.tools.length >= 8);
 
   const themesPayload = JSON.parse(responses[2].result.content[0].text);
@@ -104,7 +104,7 @@ test("CLI & MCP run 100% standalone outside monorepo (cwd=/tmp)", async () => {
     cwd: "/tmp",
     encoding: "utf8",
   });
-  assert.match(listOut, /Forma UI Registry v2\.2\.0 \(105 items\)/);
+  assert.match(listOut, /Forma UI Registry v2\.3\.0 \(105 items\)/);
   assert.match(listOut, /template-tui-portfolio/);
 
   const skillOut = execFileSync(process.execPath, [CLI_ENTRY, "skill", "list"], {
@@ -156,7 +156,7 @@ test("Registry integrity: 0 relative TS/TSX imports, 100% full-URL registryDepen
   const index = JSON.parse(
     fs.readFileSync(path.join(REGISTRY_DIR, "registry.json"), "utf8"),
   );
-  assert.equal(index.version, "2.2.0");
+  assert.equal(index.version, "2.3.0");
   assert.equal(index.items.length, 105);
 
   const itemNames = new Set(index.items.map((i) => i.name));

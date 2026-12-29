@@ -69,6 +69,11 @@ export function ThemeSpecimenBar({
                 setTheme(id);
               }}
               aria-pressed={active}
+              title={
+                locale === "vi"
+                  ? `Phím tắt [${idx + 1}]: ${meta.nameVi}`
+                  : `Hotkey [${idx + 1}]: ${meta.name}`
+              }
               className={cn(
                 "forma-mono inline-flex cursor-pointer items-center gap-1.5 border-[var(--forma-border-width)] px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.08em] transition-[transform,opacity,background-color,color,border-color,box-shadow]",
                 active
@@ -93,7 +98,7 @@ export function ThemeSpecimenBar({
                   borderRadius: id === "bauhaus" || id === "poster" ? "9999px" : "0px",
                 }}
               />
-              <span className="opacity-70">{isTui ? `[F${idx + 1}]` : `0${idx + 1}`}</span>
+              <span className="opacity-70">{isTui ? `[${idx + 1}]` : `0${idx + 1}`}</span>
               <span>{locale === "vi" ? meta.nameVi : meta.name}</span>
             </button>
           );
@@ -132,7 +137,7 @@ export function ThemeSpecimenBar({
             toggleGridOverlay();
           }}
           aria-pressed={gridOverlay}
-          title={locale === "vi" ? "Bật/tắt lưới 12 cột Swiss" : "Toggle 12-col Swiss grid"}
+          title={locale === "vi" ? "Phím tắt [G]: Bật/tắt lưới 12 cột Swiss" : "Hotkey [G]: Toggle 12-col Swiss grid"}
           className={cn(
             "forma-mono inline-flex cursor-pointer items-center gap-1 border px-2 py-1 text-[11px] font-bold uppercase",
             gridOverlay
@@ -167,6 +172,7 @@ export function ThemeSpecimenBar({
             toggleMode();
           }}
           aria-label="Toggle Light/Dark mode"
+          title={locale === "vi" ? "Phím tắt [M]: Đổi chế độ Sáng/Tối" : "Hotkey [M]: Toggle Light/Dark mode"}
           className="forma-mono inline-flex cursor-pointer items-center gap-1 border border-[var(--forma-border)] bg-[var(--forma-surface-alt)] px-2 py-1 text-[11px] font-bold uppercase text-[var(--forma-fg)]"
         >
           {mode === "light" ? <MoonIcon size={13} /> : <SunIcon size={13} />}
