@@ -6,7 +6,7 @@ import {
   handleSkillCommand,
 } from "./commands/skill";
 
-export const CLI_VERSION = "2.2.0";
+export const CLI_VERSION = "2.3.0";
 const DEFAULT_REGISTRY_URL = "https://trungtien-org.github.io/forma-ui/r";
 
 interface RegistryFile {

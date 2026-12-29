@@ -24,14 +24,19 @@ export const SPLIT_FLAP_CHIPS: Record<string, { bg: string; label: string }> = {
 };
 
 export type SplitFlapTransition = "classic" | "wave" | "cascade";
+export type SplitFlapRowAccent = "default" | "accent" | "warning" | "success";
+export type SplitFlapVariant = "solari" | "departure";
 
 export interface SplitFlapBoardProps {
   lines: string[];
   columns?: number;
   rows?: number;
   transition?: SplitFlapTransition;
+  variant?: SplitFlapVariant;
+  rowAccents?: SplitFlapRowAccent[];
   size?: "sm" | "md" | "lg";
   sound?: boolean;
+  showSoundToggle?: boolean;
   header?: string;
   footer?: string;
   className?: string;
@@ -47,14 +52,23 @@ interface FlapCellProps {
   target: string;
   delayMs: number;
   size: "sm" | "md" | "lg";
+  rowAccent: SplitFlapRowAccent;
   reducedMotion: boolean;
   onFlipSound: () => void;
 }
+
+const ROW_ACCENT_COLOR: Record<SplitFlapRowAccent, string> = {
+  default: "text-[var(--forma-flap-fg)]",
+  accent: "text-[var(--forma-flap-accent)]",
+  warning: "text-[var(--forma-warning)]",
+  success: "text-[var(--forma-success)]",
+};
 
 const FlapCell = React.memo(function FlapCell({
   target,
   delayMs,
   size,
+  rowAccent,
   reducedMotion,
   onFlipSound,
 }: FlapCellProps) {
@@ -122,32 +136,45 @@ const FlapCell = React.memo(function FlapCell({
   return (
     <div
       className={cn(
-        "relative select-none overflow-hidden border border-[var(--forma-flap-cell-border)] bg-[var(--forma-flap-cell-bg)] text-[var(--forma-flap-fg)] font-bold forma-mono flex items-center justify-center",
+        "relative select-none overflow-hidden border border-[var(--forma-flap-cell-border)] bg-[var(--forma-flap-cell-bg)] font-bold forma-mono flex items-center justify-center",
+        ROW_ACCENT_COLOR[rowAccent],
         dims,
       )}
-      style={{ perspective: "260px" }}
+      style={{ perspective: "320px" }}
       aria-label={chip ? chip.label : displayed === " " ? "blank" : displayed}
     >
+      {/* Machined upper & lower half-tile depth panels (KODRANKA / Solari spec) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-[var(--forma-flap-cell-top)]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-[var(--forma-flap-cell-bottom)]"
+      />
+
       {chip ? (
         <div
-          className="h-[72%] w-[72%]"
+          className="relative z-10 h-[72%] w-[72%]"
           style={{ backgroundColor: chip.bg }}
         />
       ) : (
         <>
-          <span className="leading-none tracking-tight">{displayed}</span>
+          <span className="relative z-10 leading-none tracking-tight">
+            {displayed}
+          </span>
 
           {flipKey > 0 && !reducedMotion ? (
             <React.Fragment key={flipKey}>
               <div
                 aria-hidden="true"
-                className="forma-flap-top-anim pointer-events-none absolute inset-x-0 top-0 h-1/2 overflow-hidden bg-[var(--forma-flap-cell-top)] flex items-end justify-center border-b border-black/80"
+                className="forma-flap-top-anim pointer-events-none absolute inset-x-0 top-0 z-20 h-1/2 overflow-hidden bg-[var(--forma-flap-cell-top)] flex items-end justify-center border-b border-black/80"
               >
                 <span className="translate-y-[50%] leading-none">{prevChar}</span>
               </div>
               <div
                 aria-hidden="true"
-                className="forma-flap-bottom-anim pointer-events-none absolute inset-x-0 bottom-0 h-1/2 overflow-hidden bg-[var(--forma-flap-cell-bottom)] flex items-start justify-center"
+                className="forma-flap-bottom-anim pointer-events-none absolute inset-x-0 bottom-0 z-20 h-1/2 overflow-hidden bg-[var(--forma-flap-cell-bottom)] flex items-start justify-center"
               >
                 <span className="-translate-y-[50%] leading-none">{displayed}</span>
               </div>
@@ -156,18 +183,19 @@ const FlapCell = React.memo(function FlapCell({
         </>
       )}
 
-      {/* Center physical hinge split line + rivets (whole-pixel crispness) */}
+      {/* Center physical hinge split line + subtle drop shadow + rivets */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-1/2 h-[2px] -translate-y-1/2 bg-black/80"
+        className="pointer-events-none absolute inset-x-0 top-1/2 z-30 h-[2px] -translate-y-1/2 bg-black/85"
+        style={{ boxShadow: "0 1px 0 var(--forma-flap-hinge-shadow)" }}
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-0 top-1/2 h-1.5 w-[2px] -translate-y-1/2 bg-[var(--forma-flap-rivet)]"
+        className="pointer-events-none absolute left-0 top-1/2 z-30 h-2 w-[2px] -translate-y-1/2 bg-[var(--forma-flap-rivet)]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute right-0 top-1/2 h-1.5 w-[2px] -translate-y-1/2 bg-[var(--forma-flap-rivet)]"
+        className="pointer-events-none absolute right-0 top-1/2 z-30 h-2 w-[2px] -translate-y-1/2 bg-[var(--forma-flap-rivet)]"
       />
     </div>
   );
@@ -178,13 +206,16 @@ export function SplitFlapBoard({
   columns = 20,
   rows,
   transition = "wave",
+  variant = "solari",
+  rowAccents,
   size = "md",
   sound = true,
+  showSoundToggle = false,
   header,
   footer,
   className,
 }: SplitFlapBoardProps) {
-  const { reducedMotion, playSound } = useForma();
+  const { reducedMotion, sound: globalSound, toggleSound, playSound } = useForma();
   const lastSoundRef = React.useRef(0);
 
   const handleFlipSound = React.useCallback(() => {
@@ -209,39 +240,81 @@ export function SplitFlapBoard({
     return colIdx * 24 + rowIdx * 32;
   };
 
+  const isDeparture = variant === "departure";
+
   return (
     <div
+      data-forma-flap-variant={variant}
       className={cn(
         "forma-frame forma-splitflap-chassis p-3 sm:p-4 overflow-x-auto",
         className,
       )}
     >
       {header ? (
-        <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--forma-flap-cell-border)] pb-2">
-          <span className="forma-mono text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--forma-flap-muted)]">
+        <div
+          className={cn(
+            "mb-3 flex flex-wrap items-center justify-between gap-2",
+            isDeparture
+              ? "bg-[var(--forma-flap-banner-bg)] text-[var(--forma-flap-banner-fg)] px-2.5 py-1.5 border border-[var(--forma-flap-cell-border)]"
+              : "border-b border-[var(--forma-flap-cell-border)] pb-2",
+          )}
+        >
+          <span
+            className={cn(
+              "forma-mono text-[11px] font-bold uppercase tracking-[0.12em]",
+              isDeparture ? "text-current" : "text-[var(--forma-flap-muted)]",
+            )}
+          >
             {header}
           </span>
-          <span className="forma-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-[var(--forma-flap-accent)]">
-            SOLARI · {rowCount}×{columns}
-          </span>
+          <div className="flex items-center gap-2">
+            <span
+              className={cn(
+                "forma-mono text-[11px] font-bold uppercase tracking-[0.1em]",
+                isDeparture ? "text-current opacity-85" : "text-[var(--forma-flap-accent)]",
+              )}
+            >
+              SOLARI · {rowCount}×{columns}
+            </span>
+            {showSoundToggle ? (
+              <button
+                type="button"
+                onClick={toggleSound}
+                aria-pressed={globalSound}
+                aria-label={globalSound ? "Mute split-flap mechanical sound" : "Enable split-flap mechanical sound"}
+                className={cn(
+                  "forma-mono cursor-pointer border px-1.5 py-0.5 text-[11px] font-bold uppercase leading-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--forma-focus-ring)]",
+                  isDeparture
+                    ? "border-current/40 bg-black/15 text-current hover:bg-black/25"
+                    : "border-[var(--forma-flap-cell-border)] bg-[var(--forma-flap-cell-bg)] text-[var(--forma-flap-fg)] hover:border-[var(--forma-flap-accent)]",
+                )}
+              >
+                {globalSound ? "SFX:ON" : "SFX:OFF"}
+              </button>
+            ) : null}
+          </div>
         </div>
       ) : null}
 
       <div className="flex flex-col gap-1.5 w-full">
-        {paddedRows.map((rowChars, rIdx) => (
-          <div key={rIdx} className="flex items-center gap-[2px] sm:gap-1 w-full">
-            {rowChars.map((ch, cIdx) => (
-              <FlapCell
-                key={`${rIdx}-${cIdx}`}
-                target={ch}
-                delayMs={getDelay(rIdx, cIdx)}
-                size={size}
-                reducedMotion={reducedMotion}
-                onFlipSound={handleFlipSound}
-              />
-            ))}
-          </div>
-        ))}
+        {paddedRows.map((rowChars, rIdx) => {
+          const rowAccent = rowAccents?.[rIdx] ?? "default";
+          return (
+            <div key={rIdx} className="flex items-center gap-[2px] sm:gap-1 w-full">
+              {rowChars.map((ch, cIdx) => (
+                <FlapCell
+                  key={`${rIdx}-${cIdx}`}
+                  target={ch}
+                  delayMs={getDelay(rIdx, cIdx)}
+                  size={size}
+                  rowAccent={rowAccent}
+                  reducedMotion={reducedMotion}
+                  onFlipSound={handleFlipSound}
+                />
+              ))}
+            </div>
+          );
+        })}
       </div>
 
       {footer ? (

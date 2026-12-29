@@ -151,8 +151,8 @@ function FormaShell({
       metaDesc.setAttribute(
         "content",
         locale === "vi"
-          ? "Forma UI v2.2: Hệ thống thiết kế React 19 + Tailwind CSS v4 với 5 trường phái đồ họa (Swiss, Bauhaus, Brutal, TUI, Poster), 105 mục chuẩn shadcn, bảng lật Split-Flap và đồng hồ SBB."
-          : "Forma UI v2.2: Open-source React 19 + Tailwind CSS v4 design system spanning 5 graphic movements (Swiss, Bauhaus, Brutal, TUI, Kinetic Poster) with 105 shadcn-ready items.",
+          ? "Forma UI v2.3: Hệ thống thiết kế React 19 + Tailwind CSS v4 với 5 trường phái đồ họa (Swiss, Bauhaus, Brutal, TUI, Poster), 105 mục chuẩn shadcn, bảng lật Split-Flap và đồng hồ SBB."
+          : "Forma UI v2.3: Open-source React 19 + Tailwind CSS v4 design system spanning 5 graphic movements (Swiss, Bauhaus, Brutal, TUI, Kinetic Poster) with 105 shadcn-ready items.",
       );
     }
   }, [locale, route]);
@@ -181,6 +181,42 @@ function FormaShell({
     window.addEventListener("popstate", onPopState);
     return () => window.removeEventListener("popstate", onPopState);
   }, []);
+
+  // Global keyboard-first TUI / Swiss ergonomics: 1-5 movements, M Light/Dark, G Grid (ignored in form fields)
+  React.useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (paletteOpen || event.metaKey || event.ctrlKey || event.altKey) return;
+      const target = event.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === "INPUT" ||
+          target.tagName === "TEXTAREA" ||
+          target.tagName === "SELECT" ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+      if (event.key >= "1" && event.key <= "5") {
+        const idx = Number(event.key) - 1;
+        const nextTheme = FORMA_THEMES[idx];
+        if (nextTheme) {
+          event.preventDefault();
+          setTheme(nextTheme);
+        }
+        return;
+      }
+      const lower = event.key.toLowerCase();
+      if (lower === "m") {
+        event.preventDefault();
+        toggleMode();
+      } else if (lower === "g") {
+        event.preventDefault();
+        toggleGridOverlay();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [paletteOpen, setTheme, toggleMode, toggleGridOverlay]);
 
   const navigate = React.useCallback(
     (nextRoute: AppRoute) => {
@@ -543,9 +579,10 @@ function FormaShell({
           modeLabel={theme.toUpperCase()}
           context={`forma-ui v${APP_VERSION} :: ${mode} :: ${locale.toUpperCase()} :: ${contextLabel}`}
           hints={[
+            { keys: "1-5", label: locale === "vi" ? "Trường phái" : "Movements" },
+            { keys: "M", label: mode === "light" ? "Dark" : "Light" },
+            { keys: "G", label: gridOverlay ? "Grid:ON" : "Grid:OFF" },
             { keys: "⌘K", label: locale === "vi" ? "Lệnh" : "Palette" },
-            { keys: "GRID", label: gridOverlay ? "ON" : "OFF" },
-            { keys: "MIT", label: "trungtien-org/forma-ui" },
           ]}
           rightTelemetry="105/105 LIVE · REACT 19 · TAILWIND V4"
         />

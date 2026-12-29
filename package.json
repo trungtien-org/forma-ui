@@ -1,7 +1,7 @@
 {
   "name": "forma-ui-monorepo",
   "private": true,
-  "version": "2.2.0",
+  "version": "2.3.0",
   "description": "Forma UI — Swiss Graphic, Bauhaus, Neo-Brutal, High-Density TUI & Kinetic Poster component library for React 19 & Tailwind CSS v4",
   "engines": {
     "node": ">=22"

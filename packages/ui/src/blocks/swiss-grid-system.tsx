@@ -15,14 +15,18 @@ export interface SwissGridSystemProps
   columns?: 4 | 6 | 12;
   showRuler?: boolean;
   showGuides?: boolean;
+  showCaliper?: boolean;
   code?: string;
+  sheetCode?: string;
 }
 
 export function SwissGridSystem({
   columns = 12,
   showRuler = true,
   showGuides = true,
+  showCaliper = true,
   code = "GRID · 12-COL · DIN √2",
+  sheetCode = "SHEET 01 / 05 · SWISS RASTER",
   className,
   children,
   ...props
@@ -30,6 +34,7 @@ export function SwissGridSystem({
   const colIndices = Array.from({ length: columns }, (_, i) =>
     String(i + 1).padStart(2, "0"),
   );
+  const caliperTicks = Array.from({ length: 12 }, (_, i) => i);
 
   return (
     <div
@@ -70,8 +75,35 @@ export function SwissGridSystem({
           </div>
         ) : null}
 
-        <div className="relative z-10">{children}</div>
+        <div className="relative z-10 pr-2 sm:pr-4">{children}</div>
+
+        {/* Architectural right-edge caliper ticks (inspired by Swiss drafting sheets) */}
+        {showCaliper ? (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-4 right-0 hidden sm:flex flex-col justify-between items-end"
+          >
+            {caliperTicks.map((tick) => (
+              <span
+                key={tick}
+                className={cn(
+                  "block h-[1px]",
+                  tick % 3 === 0
+                    ? "w-3 bg-[var(--forma-accent)]"
+                    : "w-1.5 bg-[var(--forma-border-subtle)]",
+                )}
+              />
+            ))}
+          </div>
+        ) : null}
       </div>
+
+      {showRuler ? (
+        <div className="border-t border-[var(--forma-border-subtle)] bg-[var(--forma-surface-alt)] px-3 py-1 flex items-center justify-between gap-2 forma-mono text-[11px] uppercase tracking-[0.12em] text-[var(--forma-muted)]">
+          <span>{sheetCode}</span>
+          <span>UNIT: 4PX · BASELINE: 1.55</span>
+        </div>
+      ) : null}
     </div>
   );
 }

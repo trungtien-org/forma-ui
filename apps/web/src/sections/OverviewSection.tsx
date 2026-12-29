@@ -27,7 +27,7 @@ const SHADCN_QUICK_ADD =
 const HERO_BOARDS: Record<Locale, string[][]> = {
   en: [
     [
-      "■ FORMA UI  V2.2  ",
+      "■ FORMA UI  V2.3  ",
       "● SWISS · BAUHAUS ",
       "▲ BRUTAL · TUI    ",
       "◆ 105 LIVE · 48SVG",
@@ -35,13 +35,13 @@ const HERO_BOARDS: Record<Locale, string[][]> = {
     [
       "■ ZURICH HB 14:07 ",
       "● SAIGON SE1 19:30",
-      "▲ 53 UI · 49 BLOCK",
-      "◆ EN / VI  TYPE   ",
+      "▲ 1 API · 5 STYLES",
+      "◆ ZERO BLOAT · MIT",
     ],
   ],
   vi: [
     [
-      "■ FORMA UI  V2.2  ",
+      "■ FORMA UI  V2.3  ",
       "● LUOI THUY SI 12C",
       "▲ BAUHAUS · TUI   ",
       "◆ 105 MUC LIVE OK ",
@@ -49,7 +49,7 @@ const HERO_BOARDS: Record<Locale, string[][]> = {
     [
       "■ HA NOI SE1 19:30",
       "● ZURICH IC3 14:07",
-      "▲ 53 UI · 49 BLOCK",
+      "▲ 1 API · 5 PHONG ",
       "◆ SONG NGU EN/VI  ",
     ],
   ],
@@ -421,7 +421,7 @@ export function OverviewSection({
 
           <KineticHeadline
             as="h1"
-            effect="shear"
+            effect="mechanical"
             accentWordIndex={1}
             text={t.hero.title}
             className="text-4xl sm:text-5xl xl:text-6xl"
@@ -495,7 +495,7 @@ export function OverviewSection({
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-3 border-t border-[var(--forma-border-subtle)] forma-mono">
             {t.hero.stats.map((stat) => (
-              <div key={stat.k} className="forma-panel px-3 py-2.5">
+              <div key={stat.k} className="forma-panel forma-kpi-cell px-3 py-2.5">
                 <div className="text-[11px] font-semibold text-[var(--forma-muted)]">
                   {stat.k}
                 </div>
@@ -513,7 +513,10 @@ export function OverviewSection({
             columns={18}
             rows={4}
             size="sm"
+            variant="departure"
             transition="wave"
+            rowAccents={["default", "default", "default", "accent"]}
+            showSoundToggle
             header={
               locale === "vi"
                 ? "BẢNG LẬT CƠ KHÍ · TRỰC TIẾP"
@@ -555,6 +558,60 @@ export function OverviewSection({
           <p className="max-w-3xl text-sm text-[var(--forma-muted)]">
             {t.fiveMovementsDesc}
           </p>
+        </div>
+
+        {/* Differentiator Proof Strip: Toggle Neo-Brutal Off Instantly + Exclusive Bauhaus + Keyboard Hotkeys */}
+        <div className="forma-frame flex flex-col lg:flex-row lg:items-center justify-between gap-3 bg-[var(--forma-surface)] px-4 py-3">
+          <div className="flex flex-col gap-1">
+            <div className="flex flex-wrap items-center gap-2">
+              <Badge variant="accent">1 API · 5 MOVEMENTS</Badge>
+              <span className="forma-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--forma-muted)]">
+                {locale === "vi"
+                  ? "BẬT / TẮT NEO-BRUTAL TỨC THÌ · BAUHAUS ĐỘC QUYỀN · PHÍM [1–5]"
+                  : "TOGGLE NEO-BRUTAL OFF INSTANTLY · EXCLUSIVE BAUHAUS · KEYS [1–5]"}
+              </span>
+            </div>
+            <p className="text-xs text-[var(--forma-muted)] leading-relaxed">
+              {locale === "vi"
+                ? "Không bị khóa cứng trong một kiểu Neo-Brutal duy nhất: chuyển đổi tức thì sang Lưới Thụy Sĩ tinh gọn, Bauhaus Dessau bất đối xứng, TUI phím tắt hoặc Neo-Brutal Dark dịu mắt mà không sửa một dòng JSX."
+                : "Never locked into a single Neo-Brutal skin: switch cleanly to razor-sharp Swiss Grid, exclusive Constructivist Bauhaus Dessau, keyboard-first TUI, or glare-free Brutal Dark without touching a single line of JSX."}
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <Button
+              size="sm"
+              variant={theme === "brutal" ? "secondary" : "primary"}
+              onClick={() => setTheme(theme === "brutal" ? "swiss" : "brutal")}
+            >
+              {theme === "brutal"
+                ? locale === "vi"
+                  ? "TẮT BRUTAL → SWISS"
+                  : "TURN OFF BRUTAL → SWISS"
+                : locale === "vi"
+                  ? "BẬT NEO-BRUTAL"
+                  : "TRY NEO-BRUTAL"}
+            </Button>
+            <Button
+              size="sm"
+              variant="outline"
+              onClick={() => {
+                setTheme("brutal");
+                setMode("dark");
+              }}
+            >
+              {locale === "vi" ? "BRUTAL DARK DỊU MẮT" : "GLARE-FREE BRUTAL DARK"}
+            </Button>
+            <Button
+              size="sm"
+              variant={theme === "bauhaus" ? "secondary" : "outline"}
+              onClick={() => {
+                setTheme("bauhaus");
+                setMode("light");
+              }}
+            >
+              {locale === "vi" ? "■ ▲ ● BAUHAUS ĐỘC QUYỀN" : "■ ▲ ● EXCLUSIVE BAUHAUS"}
+            </Button>
+          </div>
         </div>
 
         <FiveMovementPosters

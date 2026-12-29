@@ -12,6 +12,7 @@ import { cn } from "../lib/cn";
 import {
   SplitFlapBoard,
   type SplitFlapTransition,
+  type SplitFlapVariant,
 } from "./split-flap-board";
 import { Button } from "../components/button";
 import { Badge } from "../components/badge";
@@ -91,6 +92,7 @@ export function SplitFlapStudio({
   const [presetId, setPresetId] = React.useState<string>("zurich");
   const [transition, setTransition] =
     React.useState<SplitFlapTransition>("wave");
+  const [variant, setVariant] = React.useState<SplitFlapVariant>("departure");
   const [lines, setLines] = React.useState<string[]>(PRESETS[0].lines);
   const [draft, setDraft] = React.useState<string>(PRESETS[0].lines.join("\n"));
   const activePreset = PRESETS.find((p) => p.id === presetId) ?? PRESETS[0];
@@ -126,7 +128,22 @@ export function SplitFlapStudio({
             </Button>
           ))}
         </div>
-        <div className="flex items-center gap-1.5">
+        <div className="flex flex-wrap items-center gap-1.5">
+          {(["departure", "solari"] as const).map((v) => (
+            <button
+              key={v}
+              type="button"
+              onClick={() => setVariant(v)}
+              className={cn(
+                "forma-mono cursor-pointer border px-2 py-1 text-[11px] font-bold uppercase",
+                variant === v
+                  ? "bg-[var(--forma-accent)] text-[var(--forma-accent-fg)] border-[var(--forma-border)]"
+                  : "bg-[var(--forma-surface)] text-[var(--forma-muted)] border-[var(--forma-border-subtle)]",
+              )}
+            >
+              {v}
+            </button>
+          ))}
           {(["wave", "classic", "cascade"] as const).map((mode) => (
             <button
               key={mode}
@@ -150,6 +167,9 @@ export function SplitFlapStudio({
         columns={22}
         rows={5}
         transition={transition}
+        variant={variant}
+        rowAccents={["default", "default", "default", "default", "accent"]}
+        showSoundToggle
         header={activePreset.header}
         footer={
           locale === "vi"

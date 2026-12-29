@@ -46,6 +46,8 @@
   --forma-flap-muted: #8aa3b8;
   --forma-flap-accent: #ffb000;
   --forma-flap-rivet: #22e584;
+  --forma-flap-banner-bg: #22e584;
+  --forma-flap-banner-fg: #060a0e;
 
   --forma-grid-line: rgba(34, 229, 132, 0.16);
   --forma-grid-baseline: rgba(56, 189, 248, 0.06);
@@ -110,6 +112,8 @@
   --forma-flap-muted: #98b8a7;
   --forma-flap-accent: #fbbf24;
   --forma-flap-rivet: #34d399;
+  --forma-flap-banner-bg: #065f46;
+  --forma-flap-banner-fg: #e8f0ea;
 
   --forma-grid-line: rgba(6, 95, 70, 0.16);
   --forma-grid-baseline: rgba(7, 29, 18, 0.06);
