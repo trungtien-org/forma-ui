@@ -24,6 +24,7 @@ import {
 export interface ThemeSpecimenBarProps {
   locale?: "en" | "vi";
   compact?: boolean;
+  variant?: "standalone" | "embedded";
   className?: string;
 }
 
@@ -32,6 +33,7 @@ const DENSITIES: FormaDensity[] = ["compact", "balanced", "exhibition"];
 export function ThemeSpecimenBar({
   locale = "en",
   compact = false,
+  variant = "standalone",
   className,
 }: ThemeSpecimenBarProps) {
   const {
@@ -51,7 +53,9 @@ export function ThemeSpecimenBar({
   return (
     <div
       className={cn(
-        "forma-specimen-bar forma-frame flex flex-wrap items-center justify-between gap-2 bg-[var(--forma-surface)] px-3 py-2",
+        "forma-specimen-bar flex flex-wrap items-center justify-between gap-2 bg-[var(--forma-surface)] px-3 py-2",
+        variant === "standalone" && "forma-frame",
+        variant === "embedded" && "border-t border-[var(--forma-border-subtle)] px-0 py-1.5",
         className,
       )}
     >
@@ -75,7 +79,7 @@ export function ThemeSpecimenBar({
                   : `Hotkey [${idx + 1}]: ${meta.name}`
               }
               className={cn(
-                "forma-mono inline-flex cursor-pointer items-center gap-1.5 border-[var(--forma-border-width)] px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.08em] transition-[transform,opacity,background-color,color,border-color,box-shadow]",
+                "forma-touch-target forma-mono inline-flex cursor-pointer items-center gap-1.5 border-[var(--forma-border-width)] px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.08em] transition-[transform,opacity,background-color,color,border-color,box-shadow]",
                 active
                   ? "bg-[var(--forma-accent)] text-[var(--forma-accent-fg)] border-[var(--forma-border)]"
                   : "bg-[var(--forma-surface)] text-[var(--forma-fg)] border-[var(--forma-border-subtle)] hover:border-[var(--forma-border)] hover:bg-[var(--forma-surface-alt)]",
@@ -118,7 +122,7 @@ export function ThemeSpecimenBar({
                 }}
                 aria-pressed={density === d}
                 className={cn(
-                  "forma-mono cursor-pointer px-2 py-1 text-[11px] font-bold uppercase",
+                  "forma-touch-target forma-mono cursor-pointer px-2 py-1 text-[11px] font-bold uppercase",
                   density === d
                     ? "bg-[var(--forma-fg)] text-[var(--forma-bg)]"
                     : "text-[var(--forma-muted)] hover:text-[var(--forma-fg)]",
@@ -139,7 +143,7 @@ export function ThemeSpecimenBar({
           aria-pressed={gridOverlay}
           title={locale === "vi" ? "Phím tắt [G]: Bật/tắt lưới 12 cột Swiss" : "Hotkey [G]: Toggle 12-col Swiss grid"}
           className={cn(
-            "forma-mono inline-flex cursor-pointer items-center gap-1 border px-2 py-1 text-[11px] font-bold uppercase",
+            "forma-touch-target forma-mono inline-flex cursor-pointer items-center gap-1 border px-2 py-1 text-[11px] font-bold uppercase",
             gridOverlay
               ? "bg-[var(--forma-fg)] text-[var(--forma-bg)] border-[var(--forma-border)]"
               : "bg-[var(--forma-surface-alt)] text-[var(--forma-fg)] border-[var(--forma-border-subtle)]",
@@ -155,7 +159,7 @@ export function ThemeSpecimenBar({
           aria-pressed={sound}
           title={locale === "vi" ? "Âm thanh cơ khí Web Audio" : "Mechanical Web Audio FX"}
           className={cn(
-            "forma-mono inline-flex cursor-pointer items-center gap-1 border px-2 py-1 text-[11px] font-bold uppercase",
+            "forma-touch-target forma-mono inline-flex cursor-pointer items-center gap-1 border px-2 py-1 text-[11px] font-bold uppercase",
             sound
               ? "bg-[var(--forma-secondary)] text-[var(--forma-secondary-fg)] border-[var(--forma-border)]"
               : "bg-[var(--forma-surface-alt)] text-[var(--forma-muted)] border-[var(--forma-border-subtle)]",
@@ -173,7 +177,7 @@ export function ThemeSpecimenBar({
           }}
           aria-label="Toggle Light/Dark mode"
           title={locale === "vi" ? "Phím tắt [M]: Đổi chế độ Sáng/Tối" : "Hotkey [M]: Toggle Light/Dark mode"}
-          className="forma-mono inline-flex cursor-pointer items-center gap-1 border border-[var(--forma-border)] bg-[var(--forma-surface-alt)] px-2 py-1 text-[11px] font-bold uppercase text-[var(--forma-fg)]"
+          className="forma-touch-target forma-mono inline-flex cursor-pointer items-center gap-1 border border-[var(--forma-border)] bg-[var(--forma-surface-alt)] px-2 py-1 text-[11px] font-bold uppercase text-[var(--forma-fg)]"
         >
           {mode === "light" ? <MoonIcon size={13} /> : <SunIcon size={13} />}
           <span>{mode === "light" ? "DARK" : "LIGHT"}</span>

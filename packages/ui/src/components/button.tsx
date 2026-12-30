@@ -18,23 +18,23 @@ export const buttonVariants = cva(
     variants: {
       variant: {
         primary:
-          "bg-[var(--forma-accent)] text-[var(--forma-accent-fg)] border-[var(--forma-border)] hover:brightness-95",
+          "forma-btn-tactile bg-[var(--forma-accent)] text-[var(--forma-accent-fg)] border-[var(--forma-border)] hover:brightness-95",
         secondary:
-          "bg-[var(--forma-secondary)] text-[var(--forma-secondary-fg)] border-[var(--forma-border)] hover:brightness-110",
+          "forma-btn-tactile bg-[var(--forma-secondary)] text-[var(--forma-secondary-fg)] border-[var(--forma-border)] hover:brightness-110",
         outline:
-          "bg-[var(--forma-surface)] text-[var(--forma-fg)] border-[var(--forma-border)] hover:bg-[var(--forma-surface-alt)]",
+          "forma-btn-tactile bg-[var(--forma-surface)] text-[var(--forma-fg)] border-[var(--forma-border)] hover:bg-[var(--forma-surface-alt)]",
         ghost:
           "bg-transparent text-[var(--forma-fg)] !border-transparent !shadow-none hover:bg-[var(--forma-surface-alt)] hover:!border-[var(--forma-border-subtle)] hover:!shadow-none",
         danger:
-          "bg-[var(--forma-danger)] text-white border-[var(--forma-border)] hover:brightness-95",
+          "forma-btn-tactile bg-[var(--forma-danger)] text-[var(--forma-danger-fg)] border-[var(--forma-border)] hover:brightness-95",
         tertiary:
-          "bg-[var(--forma-tertiary)] text-[var(--forma-tertiary-fg)] border-[var(--forma-border)] hover:brightness-95",
+          "forma-btn-tactile bg-[var(--forma-tertiary)] text-[var(--forma-tertiary-fg)] border-[var(--forma-border)] hover:brightness-95",
       },
       size: {
-        sm: "h-8 px-3 text-[11px]",
+        sm: "forma-touch-target h-8 px-3 text-[11px]",
         md: "h-[var(--forma-control-h)] px-4 text-xs",
         lg: "h-12 px-6 text-sm",
-        icon: "h-[var(--forma-control-h)] w-[var(--forma-control-h)] p-0",
+        icon: "forma-touch-target h-[var(--forma-control-h)] w-[var(--forma-control-h)] p-0",
       },
     },
     defaultVariants: {
@@ -77,6 +77,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       <button
         ref={ref}
         type={type}
+        data-forma-variant={variant ?? "primary"}
         data-forma-icon-btn={size === "icon" ? "true" : undefined}
         className={cn(buttonVariants({ variant, size }), className)}
         onClick={handleClick}

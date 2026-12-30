@@ -1,5 +1,12 @@
 import * as React from "react";
-import { Badge, Button, Input, TooltipProvider } from "@trungtien-org/forma-ui";
+import {
+  Badge,
+  Button,
+  EmptyState,
+  Input,
+  SegmentedControl,
+  TooltipProvider,
+} from "@trungtien-org/forma-ui";
 import type { Locale } from "../i18n";
 import {
   ALL_SHOWCASE_ITEMS,
@@ -78,7 +85,7 @@ export function CatalogExplorer({
               {totalAll} / {totalAll} ITEMS LIVE
             </Badge>
             <Badge variant="secondary">
-              53 UI + 3 CORE
+              65 UI + 3 CORE
             </Badge>
             <Badge variant="outline">
               45 BLOCKS + 4 TEMPLATES
@@ -95,44 +102,32 @@ export function CatalogExplorer({
         {/* Filter & Search Toolbar */}
         <div className="forma-frame flex flex-col gap-3 bg-[var(--forma-surface)] p-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            {/* Scope switcher */}
-            <div className="inline-flex flex-wrap border border-[var(--forma-border)] divide-x divide-[var(--forma-border)]">
-              {(
-                [
-                  {
-                    id: "all",
-                    label:
-                      locale === "vi"
-                        ? `Tất cả (${totalAll})`
-                        : `All (${totalAll})`,
-                  },
-                  {
-                    id: "ui",
-                    label: `Base UI (${SHOWCASE_UI_ITEMS.length})`,
-                  },
-                  {
-                    id: "blocks",
-                    label: `Blocks (${SHOWCASE_BLOCK_ITEMS.length})`,
-                  },
-                ] as const
-              ).map((tab) => (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => {
-                    setScope(tab.id);
-                    setCategory("all");
-                  }}
-                  className={
-                    scope === tab.id
-                      ? "forma-mono cursor-pointer bg-[var(--forma-fg)] px-3 py-1.5 text-xs font-bold uppercase text-[var(--forma-bg)]"
-                      : "forma-mono cursor-pointer bg-[var(--forma-surface)] px-3 py-1.5 text-xs font-bold uppercase text-[var(--forma-fg)] hover:bg-[var(--forma-surface-alt)]"
-                  }
-                >
-                  {tab.label}
-                </button>
-              ))}
-            </div>
+            {/* Scope switcher using v2.4 SegmentedControl */}
+            <SegmentedControl
+              ariaLabel={locale === "vi" ? "Phạm vi danh mục" : "Catalog scope"}
+              value={scope}
+              onValueChange={(next) => {
+                setScope(next);
+                setCategory("all");
+              }}
+              options={[
+                {
+                  value: "all",
+                  label: locale === "vi" ? "Tất cả" : "All",
+                  count: totalAll,
+                },
+                {
+                  value: "ui",
+                  label: "Base UI",
+                  count: SHOWCASE_UI_ITEMS.length,
+                },
+                {
+                  value: "blocks",
+                  label: "Blocks",
+                  count: SHOWCASE_BLOCK_ITEMS.length,
+                },
+              ]}
+            />
 
             {/* Instant Search */}
             <div className="flex items-center gap-2 w-full sm:w-auto sm:min-w-[280px]">
@@ -192,32 +187,32 @@ export function CatalogExplorer({
 
         {/* Live Grid */}
         {filtered.length === 0 ? (
-          <div
-            role="status"
-            className="forma-frame flex flex-col items-center justify-center gap-4 bg-[var(--forma-surface)] p-10 text-center"
-          >
-            <div className="forma-mono text-sm font-semibold text-[var(--forma-fg)]">
-              {locale === "vi"
+          <EmptyState
+            index="00 / EMPTY"
+            title={
+              locale === "vi"
                 ? `Không tìm thấy mục nào khớp "${query}".`
-                : `No registry items match "${query}".`}
-            </div>
-            <p className="text-xs text-[var(--forma-muted)] max-w-md">
-              {locale === "vi"
-                ? "Thử xóa bộ lọc tìm kiếm hoặc chuyển sang phạm vi Tất cả (105 mục)."
-                : "Clear your active search query or reset filters to browse all 105 registry items."}
-            </p>
-            <Button
-              size="sm"
-              variant="primary"
-              onClick={() => {
-                setQuery("");
-                setCategory("all");
-                setScope("all");
-              }}
-            >
-              {locale === "vi" ? "XÓA BỘ LỌC" : "RESET FILTERS"}
-            </Button>
-          </div>
+                : `No registry items match "${query}".`
+            }
+            description={
+              locale === "vi"
+                ? `Thử xóa bộ lọc tìm kiếm hoặc chuyển sang phạm vi Tất cả (${totalAll} mục).`
+                : `Clear your active search query or reset filters to browse all ${totalAll} registry items.`
+            }
+            action={
+              <Button
+                size="sm"
+                variant="primary"
+                onClick={() => {
+                  setQuery("");
+                  setCategory("all");
+                  setScope("all");
+                }}
+              >
+                {locale === "vi" ? "XÓA BỘ LỌC" : "RESET FILTERS"}
+              </Button>
+            }
+          />
         ) : (
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
             {filtered.map((item, idx) => (

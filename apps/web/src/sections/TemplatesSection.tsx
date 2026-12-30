@@ -1,7 +1,7 @@
 import * as React from "react";
 import {
   Badge,
-  Button,
+  SegmentedControl,
   TemplateAgencyPortfolio,
   TemplateFinancialTui,
   TemplateOpsSplitFlap,
@@ -60,17 +60,15 @@ export function TemplatesSection({
         </p>
       </div>
 
-      <div className="flex flex-wrap gap-2">
-        {tabs.map((tab) => (
-          <Button
-            key={tab.id}
-            variant={active === tab.id ? "primary" : "outline"}
-            onClick={() => setActive(tab.id)}
-          >
-            {locale === "vi" ? tab.labelVi : tab.label}
-          </Button>
-        ))}
-      </div>
+      <SegmentedControl
+        ariaLabel={locale === "vi" ? "Chọn mẫu ứng dụng" : "Select blueprint template"}
+        value={active}
+        onValueChange={(next: TemplateId) => setActive(next)}
+        options={tabs.map((tab) => ({
+          value: tab.id,
+          label: locale === "vi" ? tab.labelVi : tab.label,
+        }))}
+      />
 
       {active === "agency" ? (
         <TemplateAgencyPortfolio locale={locale} />

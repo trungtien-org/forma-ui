@@ -9,7 +9,7 @@ import {
 const MCP_PROTOCOL_VERSION = "2024-11-05";
 const SERVER_INFO = {
   name: "forma-ui-mcp",
-  version: "2.3.0",
+  version: "2.4.0",
 };
 
 const REMOTE_REGISTRY_URL = (
@@ -40,7 +40,7 @@ interface RegistryIndex {
 }
 
 const THEMES_AND_TOKENS_PAYLOAD = {
-  version: "2.3.0",
+  version: "2.4.0",
   themes: [
     {
       name: "swiss",
@@ -92,7 +92,7 @@ const THEMES_AND_TOKENS_PAYLOAD = {
   },
 };
 
-const TYPOGRAPHY_GUIDE = `# Forma UI (v2.3.0) — Swiss Grid & Bilingual EN/VI Typography Guide
+const TYPOGRAPHY_GUIDE = `# Forma UI (v2.4.0) — Swiss Grid & Bilingual EN/VI Typography Guide
 
 1. **Grid Proportions (Josef Müller-Brockmann):**
    - 12-column mathematical grid with \`--forma-unit: 4px\` baseline rhythm.
@@ -128,7 +128,7 @@ async function loadRegistryIndex(cwd: string): Promise<RegistryIndex> {
 
   return {
     name: "forma-ui",
-    version: "2.3.0",
+    version: "2.4.0",
     homepage: "https://trungtien-org.github.io/forma-ui",
     items: [],
   };

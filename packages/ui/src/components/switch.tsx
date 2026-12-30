@@ -30,12 +30,12 @@ export const Switch = React.forwardRef<HTMLButtonElement, SwitchProps>(
             onCheckedChange?.(checked, event);
           }}
           className={cn(
-            "forma-interactive relative inline-flex h-6 w-11 shrink-0 items-center p-0.5 bg-[var(--forma-surface-alt)] data-[checked]:bg-[var(--forma-accent)] disabled:opacity-45",
+            "group forma-touch-target forma-interactive relative inline-flex h-6 w-11 shrink-0 items-center p-0.5 bg-[var(--forma-surface-alt)] data-[checked]:bg-[var(--forma-accent)] disabled:opacity-45",
             className,
           )}
           {...props}
         >
-          <BaseSwitch.Thumb className="block h-4 w-4 bg-[var(--forma-fg)] data-[checked]:bg-[var(--forma-accent-fg)] transition-transform duration-150 translate-x-0 data-[checked]:translate-x-5" />
+          <BaseSwitch.Thumb className="block h-4 w-4 bg-[var(--forma-fg)] data-[checked]:bg-[var(--forma-accent-fg)] transition-transform duration-[var(--forma-dur-base)] ease-[var(--forma-ease-out)] translate-x-0 data-[checked]:translate-x-5 group-active:scale-x-110" />
         </BaseSwitch.Root>
         {label ? (
           <span className="text-sm font-medium text-[var(--forma-fg)]">

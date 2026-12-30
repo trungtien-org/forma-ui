@@ -111,7 +111,7 @@ export function Combobox({
               setQuery("");
             }
           }}
-          className="w-full bg-transparent text-xs font-medium text-[var(--forma-fg)] placeholder:text-[var(--forma-muted)] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--forma-focus-ring)]"
+          className="w-full bg-transparent text-base sm:text-sm font-medium text-[var(--forma-fg)] placeholder:text-[var(--forma-muted)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--forma-focus-ring)]"
         />
         {selectedOption?.meta && !open ? (
           <span className="forma-mono text-[11px] font-bold text-[var(--forma-accent)] shrink-0">

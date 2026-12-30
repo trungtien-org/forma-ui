@@ -118,7 +118,7 @@ export function PromptLibrary({
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Filter prompt code or keyword…"
-          className="forma-inset forma-mono h-7 w-52 bg-[var(--forma-surface)] px-2 text-[11px] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--forma-focus-ring)]"
+          className="forma-inset forma-mono h-8 sm:h-7 w-52 bg-[var(--forma-surface)] px-2 text-base sm:text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--forma-focus-ring)]"
         />
       </div>
 

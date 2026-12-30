@@ -6,6 +6,11 @@
 
 [data-forma-theme="bauhaus"],
 [data-forma-theme="bauhaus"][data-forma-mode="light"] {
+  color-scheme: light;
+  --forma-dur-fast: 110ms;
+  --forma-dur-base: 160ms;
+  --forma-dur-slow: 240ms;
+  --forma-dur-glide: 340ms;
   --forma-radius: 0px;
   --forma-border-width: 2px;
   --forma-shadow: none;
@@ -65,6 +70,11 @@
 }
 
 [data-forma-theme="bauhaus"][data-forma-mode="dark"] {
+  color-scheme: dark;
+  --forma-dur-fast: 110ms;
+  --forma-dur-base: 160ms;
+  --forma-dur-slow: 240ms;
+  --forma-dur-glide: 340ms;
   --forma-radius: 0px;
   --forma-border-width: 2px;
   --forma-shadow: none;
@@ -125,8 +135,14 @@
 [data-forma-theme="bauhaus"] .forma-hero-stage {
   border: 2px solid var(--forma-border);
   background-color: var(--forma-surface);
-  padding: 24px;
+  padding: 16px;
   position: relative;
+}
+
+@media (min-width: 640px) {
+  [data-forma-theme="bauhaus"] .forma-hero-stage {
+    padding: 24px;
+  }
 }
 
 [data-forma-theme="bauhaus"] .forma-hero-stage::before {
@@ -150,15 +166,33 @@
 @media (min-width: 1024px) {
   [data-forma-theme="bauhaus"] .forma-hero-visual {
     order: -1;
-    grid-column: span 6 / span 6;
+    grid-column: span 5 / span 5;
     border-right: 2px solid var(--forma-border);
     padding-right: 20px;
   }
 
   [data-forma-theme="bauhaus"] .forma-hero-copy {
-    grid-column: span 6 / span 6;
+    grid-column: span 7 / span 7;
     padding-left: 8px;
   }
+}
+
+[data-forma-theme="bauhaus"] .forma-hero-stage .forma-kpi-cell {
+  border: 0;
+  border-top: 3px solid var(--forma-border);
+  background-color: var(--forma-surface-alt);
+}
+
+[data-forma-theme="bauhaus"] .forma-hero-stage .forma-kpi-cell:nth-child(1) {
+  border-top-color: #d62828;
+}
+
+[data-forma-theme="bauhaus"] .forma-hero-stage .forma-kpi-cell:nth-child(2) {
+  border-top-color: #f2c200;
+}
+
+[data-forma-theme="bauhaus"] .forma-hero-stage .forma-kpi-cell:nth-child(3) {
+  border-top-color: #1d4ed8;
 }
 
 /* Bauhaus Constructivist Split-Flap top primary stripe */
@@ -208,6 +242,12 @@
 [data-forma-theme="bauhaus"] .forma-topbar {
   border-bottom: 2px solid var(--forma-border);
   position: sticky;
+}
+
+[data-forma-theme="bauhaus"] .forma-topbar .forma-specimen-bar {
+  border: 0;
+  border-top: 2px solid var(--forma-border-subtle);
+  box-shadow: none;
 }
 
 [data-forma-theme="bauhaus"] .forma-topbar::before {

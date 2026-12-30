@@ -253,8 +253,8 @@ export function SwissPosterComposer({
       {/* Live DIN Poster Canvas */}
       <div className="lg:col-span-7 flex items-center justify-center forma-panel p-4 sm:p-6">
         <div
-          className="relative w-full max-w-[440px] aspect-[1/1.414] overflow-hidden border-2 border-[var(--forma-border)] p-6 sm:p-8 flex flex-col justify-between shadow-none"
-          style={{ backgroundColor: pal.bg, color: pal.fg }}
+          className="relative w-full max-w-full aspect-[1/1.414] overflow-hidden border-2 border-[var(--forma-border)] p-6 sm:p-8 flex flex-col justify-between shadow-none"
+          style={{ maxWidth: "440px", backgroundColor: pal.bg, color: pal.fg }}
         >
           {showGrid ? (
             <div

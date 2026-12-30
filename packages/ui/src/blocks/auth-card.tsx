@@ -89,7 +89,7 @@ export function AuthCard({
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="forma-inset forma-mono h-10 bg-[var(--forma-surface)] px-3 text-xs text-[var(--forma-fg)] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--forma-focus-ring)]"
+            className="forma-inset forma-mono h-10 bg-[var(--forma-surface)] px-3 text-base sm:text-sm text-[var(--forma-fg)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--forma-focus-ring)]"
           />
         </label>
 
@@ -101,7 +101,7 @@ export function AuthCard({
             <input
               type="password"
               defaultValue="swiss-grid-1958"
-              className="forma-inset forma-mono h-10 bg-[var(--forma-surface)] px-3 text-xs text-[var(--forma-fg)] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--forma-focus-ring)]"
+              className="forma-inset forma-mono h-10 bg-[var(--forma-surface)] px-3 text-base sm:text-sm text-[var(--forma-fg)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--forma-focus-ring)]"
             />
           </label>
         ) : (

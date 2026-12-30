@@ -193,7 +193,7 @@ export function SplitFlapStudio({
             onChange={(e) => setDraft(e.target.value)}
             rows={5}
             aria-label="Split-flap message editor"
-            className="forma-inset forma-mono w-full p-2.5 text-xs uppercase leading-relaxed"
+            className="forma-inset forma-mono w-full p-2.5 text-base sm:text-sm uppercase leading-relaxed"
           />
         </div>
 

@@ -33,11 +33,11 @@ export function DialogContent({
 }: DialogContentProps) {
   return (
     <BaseDialog.Portal>
-      <BaseDialog.Backdrop className="fixed inset-0 z-50 bg-black/60 backdrop-blur-[1px]" />
+      <BaseDialog.Backdrop className="fixed inset-0 z-50 bg-black/60 backdrop-blur-[1px] transition-opacity duration-[var(--forma-dur-base)] ease-[var(--forma-ease-out)] data-[starting-style]:opacity-0 data-[ending-style]:opacity-0" />
       <div className="fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none">
         <BaseDialog.Popup
           className={cn(
-            "pointer-events-auto forma-frame w-[min(92vw,540px)] bg-[var(--forma-surface)] p-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--forma-focus-ring)]",
+            "pointer-events-auto forma-frame w-[min(92vw,540px)] bg-[var(--forma-surface)] p-0 transition-[opacity,transform] duration-[var(--forma-dur-base)] ease-[var(--forma-ease-out)] data-[starting-style]:opacity-0 data-[starting-style]:scale-[0.96] data-[starting-style]:translate-y-1 data-[ending-style]:opacity-0 data-[ending-style]:scale-[0.96] data-[ending-style]:duration-[var(--forma-dur-fast)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--forma-focus-ring)]",
             className,
           )}
           {...props}
@@ -63,7 +63,7 @@ export function DialogContent({
               </div>
               <BaseDialog.Close
                 aria-label="Close"
-                className="forma-interactive flex h-8 w-8 shrink-0 items-center justify-center bg-[var(--forma-surface-alt)] text-[var(--forma-fg)]"
+                className="forma-touch-target forma-interactive flex h-8 w-8 shrink-0 items-center justify-center bg-[var(--forma-surface-alt)] text-[var(--forma-fg)]"
               >
                 <CloseIcon size={15} />
               </BaseDialog.Close>

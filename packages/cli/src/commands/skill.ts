@@ -153,7 +153,7 @@ export function loadSkillCatalog(cwd: string = process.cwd()): {
   return {
     skillsRoot: null,
     catalog: {
-      version: "2.3.0",
+      version: "2.4.0",
       updated: "2026-12-29",
       repo: "trungtien-org/forma-ui",
       total: 0,

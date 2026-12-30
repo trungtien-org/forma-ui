@@ -26,16 +26,18 @@ export function CodeBlock({
   className,
 }: CodeBlockProps) {
   const [copied, setCopied] = React.useState(false);
+  const [hasCopiedOnce, setHasCopiedOnce] = React.useState(false);
   const lines = code.replace(/\n$/, "").split("\n");
 
   const handleCopy = async () => {
     try {
-      await navigator.clipboard.writeText(code);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1800);
+      await navigator.clipboard?.writeText(code);
     } catch {
       // Clipboard unavailable in restricted context
     }
+    setHasCopiedOnce(true);
+    setCopied(true);
+    window.setTimeout(() => setCopied(false), 1800);
   };
 
   return (
@@ -47,10 +49,32 @@ export function CodeBlock({
         <button
           type="button"
           onClick={handleCopy}
-          className="forma-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--forma-fg)] hover:text-[var(--forma-accent)] cursor-pointer"
+          className="forma-touch-target forma-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--forma-fg)] hover:text-[var(--forma-accent)] cursor-pointer"
         >
-          {copied ? "COPIED ✓" : "COPY"}
+          <span className="forma-text-swap">
+            <span
+              className={cn(
+                copied && "invisible",
+                !copied && hasCopiedOnce && "forma-text-swap-active",
+              )}
+              aria-hidden={copied || undefined}
+            >
+              COPY
+            </span>
+            <span
+              className={cn(
+                !copied && "invisible",
+                copied && "forma-text-swap-active",
+              )}
+              aria-hidden={!copied || undefined}
+            >
+              COPIED ✓
+            </span>
+          </span>
         </button>
+        <span className="sr-only" role="status" aria-live="polite">
+          {copied ? "Copied code to clipboard" : ""}
+        </span>
       </div>
       <pre className="forma-mono overflow-x-auto p-3.5 text-xs leading-relaxed text-[var(--forma-fg)]">
         <code>

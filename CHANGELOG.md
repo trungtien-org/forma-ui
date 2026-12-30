@@ -3,6 +3,30 @@
 All notable changes to **Forma UI** are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/).
 
+## [2.4.0] — 2026-12-30
+
+### Added
+- **12 New Graphic & Typographic Micro-Components (105 → 117 Registry Items):**
+  - `SegmentedControl` (`segmented-control`): GPU-transform sliding indicator with roving `tabIndex`, arrow/Home/End keyboard navigation, and reduced-motion parity.
+  - `NumberStepper` (`number-stepper`): Tabular-nums numeric stepper with min/max/step clamping, press-and-hold repeat, tactile `0.94` press scale, and spinbutton ARIA semantics.
+  - `StatusDot` (`status-dot`): 5-tone geometric status indicator with movement-adaptive shape and reduced-motion-safe pulse.
+  - `IndexCallout` (`callout`): Swiss editorial indexed callout (`01 / NOTE`, `role="note"`) with max 2-layer hairline framing and action slot.
+  - `CopyField` (`copy-field`): Single-line architectural command/URL copy field with width-stable `Copy`/`Copied` grid swap (`70–110ms`) and polite `aria-live` announcement.
+  - `InlineEdit` (`inline-edit`): Zero-layout-shift inline editor with validation, `Enter`/`Escape` handling, and 16px mobile input safety.
+  - `AvatarGroup` (`avatar-group`): Overlapping geometric avatar stack with cutout borders and tabular `+N` overflow counter.
+  - `GeometricRating` (`rating`): Bauhaus/Swiss `1..max` selector using optically balanced squares, circles, triangles, or bars with radiogroup keyboard nav.
+  - `SteppedSparkline` (`sparkline`): Zero-dependency stepped SVG sparkline with pointer/keyboard crosshair scrubber and tabular-nums readout.
+  - `GridMeter` (`meter`): 12-segment calibrated `role="meter"` with automatic normal/inverted `OK / WARN / HIGH / LOW` threshold labels.
+  - `EmptyState` (`empty-state`): Minimalist grid-aligned empty state (`role="status"`) with geometric SVG mark and action slots.
+  - `SplitPane` (`split-pane`): Grid-snapping (`snapColumns`) horizontal/vertical two-pane layout with pointer/keyboard resize, double-click reset, and auto single-column mobile collapse.
+- **Unit Test Suite (`packages/ui/src/__tests__/forma-v24.test.tsx`):** Added full behavior, keyboard, ARIA, edge-case, and reduced-motion coverage for all 12 new components plus `ThemeSpecimenBar` embedded mode and `FormaProvider` `colorScheme` sync.
+
+### Changed
+- **4-Tier Movement-Calibrated Motion & Surface Tokens:** Added `--forma-dur-fast/base/slow/glide`, `--forma-ease-out`, `--forma-ease-glide`, `color-scheme: light/dark` sync, 1-frame `[data-forma-switching="true"]` transition-storm suppression, `.forma-touch-target` (44×44px coarse pointer hit areas), `.forma-text-swap`, `.forma-fold`, and compositor-only `.forma-skeleton` shimmer.
+- **Showcase & Theme Craft Overhaul:** Reduced nested border soup across Hero/KPI/Docs, widened Bauhaus desktop hero copy column (`5/7`), added 1-tap mobile 5-movement quick strip in header, fixed Vietnamese diacritic breathing room on Poster/Brutal accents, wrapped hover transforms in `@media (hover: hover) and (pointer: fine)`, fixed TUI chrome rail width & danger hover exclusion, integrated `SegmentedControl`, `CopyField`, `StatusDot`, and `EmptyState` across `apps/web`, and enabled `"mechanical"` kinetic mode in `StudiosSection`.
+- **7/7 Strict UI Quality Checkers = 0 Issues:** Fixed all 10 baseline findings (`fractional-pixel`, `unpaired-light-utility`, `ios-input-zoom`, `uncapped-fixed-width`, `vh-without-dvh` + `overflow-x: clip`) and upgraded `Input`, `Textarea`, `SecretField`, `CodeBlock`, `Switch`, `Dialog`, `Button`, and `KineticHeadline`.
+- Synchronized all workspaces, registry (`117 items`), CLI/MCP, `skills/catalog.json`, `llms.txt`, `sitemap.xml`, `README.md`, and `/releases` to `v2.4.0`.
+
 ## [2.3.0] — 2026-12-29
 
 ### Added

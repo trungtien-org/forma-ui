@@ -7,7 +7,7 @@ export * from "./provider/FormaProvider";
 // 48 Geometric Swiss SVG Icons
 export * from "./icons";
 
-// 53 Accessible Base UI Components
+// 65 Accessible Base UI Components (53 + 12 v2.4 micro-components)
 export * from "./components/button";
 export * from "./components/action-button";
 export * from "./components/hold-button";
@@ -61,6 +61,18 @@ export * from "./components/toast";
 export * from "./components/breadcrumbs";
 export * from "./components/pagination";
 export * from "./components/code-block";
+export * from "./components/segmented-control";
+export * from "./components/number-stepper";
+export * from "./components/status-dot";
+export * from "./components/callout";
+export * from "./components/copy-field";
+export * from "./components/inline-edit";
+export * from "./components/avatar-group";
+export * from "./components/rating";
+export * from "./components/sparkline";
+export * from "./components/meter";
+export * from "./components/empty-state";
+export * from "./components/split-pane";
 
 // 15 Signature Graphic, Kinetic & TUI Blocks
 export * from "./blocks/split-flap-board";

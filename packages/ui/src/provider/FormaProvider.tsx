@@ -204,14 +204,43 @@ export function FormaProvider({
     [sound],
   );
 
+  const prevThemeModeRef = React.useRef<{ theme: FormaTheme; mode: FormaMode } | null>(null);
+
   React.useEffect(() => {
     if (target !== "root" || typeof document === "undefined") return;
     const root = document.documentElement;
+    const prev = prevThemeModeRef.current;
+    const changed = prev !== null && (prev.theme !== theme || prev.mode !== mode);
+    prevThemeModeRef.current = { theme, mode };
+
+    let raf1 = 0;
+    let raf2 = 0;
+    if (changed) {
+      root.setAttribute("data-forma-switching", "true");
+    }
+
     root.setAttribute("data-forma-theme", theme);
     root.setAttribute("data-forma-mode", mode);
     root.setAttribute("data-forma-density", density);
     root.setAttribute("data-forma-grid", String(gridOverlay));
     root.setAttribute("data-forma-reduced-motion", String(reducedMotion));
+    root.style.colorScheme = mode;
+
+    if (changed && typeof window !== "undefined" && typeof window.requestAnimationFrame === "function") {
+      raf1 = window.requestAnimationFrame(() => {
+        raf2 = window.requestAnimationFrame(() => {
+          root.removeAttribute("data-forma-switching");
+        });
+      });
+      return () => {
+        window.cancelAnimationFrame(raf1);
+        window.cancelAnimationFrame(raf2);
+        root.removeAttribute("data-forma-switching");
+      };
+    }
+    if (changed) {
+      root.removeAttribute("data-forma-switching");
+    }
   }, [target, theme, mode, density, gridOverlay, reducedMotion]);
 
   const value = React.useMemo<FormaContextValue>(

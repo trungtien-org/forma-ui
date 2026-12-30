@@ -132,7 +132,7 @@ export function ProjectChecklist({
           value={draft}
           onChange={(e) => setDraft(e.target.value)}
           placeholder="Add verification item…"
-          className="forma-mono flex-1 bg-transparent px-3 py-2 text-xs text-[var(--forma-fg)] placeholder:text-[var(--forma-muted)] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--forma-focus-ring)]"
+          className="forma-mono flex-1 bg-transparent px-3 py-2 text-base sm:text-sm text-[var(--forma-fg)] placeholder:text-[var(--forma-muted)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--forma-focus-ring)]"
         />
         <button
           type="submit"

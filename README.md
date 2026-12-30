@@ -5,15 +5,15 @@
 ### Swiss Graphic · Bauhaus Dessau · Neo-Brutal · High-Density TUI · Kinetic Poster
 **One unified non-pixel React 19 + Tailwind CSS v4 component library switching instantaneously across 5 iconic visual movements × Light/Dark.**
 
-[![Version](https://img.shields.io/badge/Version-v2.3.0-e1251b?style=flat-square)](./CHANGELOG.md)
+[![Version](https://img.shields.io/badge/Version-v2.4.0-e1251b?style=flat-square)](./CHANGELOG.md)
 [![CI](https://github.com/trungtien-org/forma-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/trungtien-org/forma-ui/actions/workflows/ci.yml)
-[![Registry](https://img.shields.io/badge/shadcn_Registry-105_Items-111111?style=flat-square)](https://trungtien-org.github.io/forma-ui/r/registry.json)
+[![Registry](https://img.shields.io/badge/shadcn_Registry-117_Items-111111?style=flat-square)](https://trungtien-org.github.io/forma-ui/r/registry.json)
 [![Icons](https://img.shields.io/badge/Geometric_Icons-48_SVG-1d4ed8?style=flat-square)](https://trungtien-org.github.io/forma-ui/icons)
 [![React 19](https://img.shields.io/badge/React-19-0e0e0e?style=flat-square&logo=react&logoColor=61dafb)](https://react.dev/)
 [![Tailwind CSS v4](https://img.shields.io/badge/Tailwind_CSS-v4-06b6d4?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-0e7c47?style=flat-square)](./LICENSE)
 
-[**Live Showcase**](https://trungtien-org.github.io/forma-ui/) · [**Components (56)**](https://trungtien-org.github.io/forma-ui/components) · [**Blocks (49)**](https://trungtien-org.github.io/forma-ui/blocks) · [**Live Studios**](https://trungtien-org.github.io/forma-ui/studios) · [**Templates (4)**](https://trungtien-org.github.io/forma-ui/templates) · [**48 SVG Icons**](https://trungtien-org.github.io/forma-ui/icons) · [**Skills & MCP**](https://trungtien-org.github.io/forma-ui/skills) · [**Releases**](https://trungtien-org.github.io/forma-ui/releases) · [**`llms.txt`**](https://trungtien-org.github.io/forma-ui/llms.txt)
+[**Live Showcase**](https://trungtien-org.github.io/forma-ui/) · [**Components (68)**](https://trungtien-org.github.io/forma-ui/components) · [**Blocks (49)**](https://trungtien-org.github.io/forma-ui/blocks) · [**Live Studios**](https://trungtien-org.github.io/forma-ui/studios) · [**Templates (4)**](https://trungtien-org.github.io/forma-ui/templates) · [**48 SVG Icons**](https://trungtien-org.github.io/forma-ui/icons) · [**Skills & MCP**](https://trungtien-org.github.io/forma-ui/skills) · [**Releases**](https://trungtien-org.github.io/forma-ui/releases) · [**`llms.txt`**](https://trungtien-org.github.io/forma-ui/llms.txt)
 
 </div>
 
@@ -23,22 +23,27 @@
 
 ---
 
-## Live Showcase Previews (`v2.3.0`)
+## Live Showcase Previews (`v2.4.0`)
 
-### 01 · Swiss International Style (Light) — Caliper Grid, Mechanical Headline & Departure Split-Flap
-![Forma UI v2.3 Swiss International Light Hero with Departure Split-Flap](./docs/screenshots/hero-swiss-light.png)
+### 01 · Swiss International Style (Light) — Caliper Grid, CopyField & Departure Split-Flap (`117 Live`)
+![Forma UI v2.4 Swiss International Light Hero with Departure Split-Flap](./docs/screenshots/hero-swiss-light.png)
 
 ### 02 · Five Movements Side-by-Side (`01–05`) & One-Click Neo-Brutal Toggle
-![Forma UI v2.3 Five Graphic Movements Side-by-Side Mini-Posters](./docs/screenshots/five-movements-posters.png)
+![Forma UI v2.4 Five Graphic Movements Side-by-Side Mini-Posters](./docs/screenshots/five-movements-posters.png)
 
 ### 03 · Neo-Brutalism (Glare-Free Calibrated Dark) — Obsidian Surface, Warm Chalk Ink & Ochre-Acid
-![Forma UI v2.3 Neo-Brutal Dark Showcase](./docs/screenshots/hero-brutal-dark.png)
+![Forma UI v2.4 Neo-Brutal Dark Showcase](./docs/screenshots/hero-brutal-dark.png)
 
-### 04 · Terminal Developer Portfolio (`TemplateTuiPortfolio`) — Interactive TUI Shell & Project Inspector
-![Forma UI v2.3 Terminal Developer Portfolio Template](./docs/screenshots/template-tui-portfolio.png)
+### 04 · 12 New Graphic & Typographic Micro-Components (`v2.4.0`) — SegmentedControl, NumberStepper, StatusDot & IndexCallout
+![Forma UI v2.4 Graphic & Typographic Micro-Components Grid](./docs/screenshots/micro-components-grid.png)
 
-### 05 · Dedicated Interactive Component Documentation (`/docs/split-flap-board`)
-![Forma UI v2.3 Dedicated SplitFlapBoard Documentation Page](./docs/screenshots/doc-split-flap-board.png)
+### 05 · `SteppedSparkline` on High-Density TUI Dark & `GridMeter` on Bauhaus Dessau
+![Forma UI v2.4 SteppedSparkline on High-Density TUI Dark](./docs/screenshots/doc-sparkline-tui.png)
+
+![Forma UI v2.4 GridMeter and NumberStepper on Bauhaus Dessau](./docs/screenshots/doc-meter-bauhaus.png)
+
+### 06 · Terminal Developer Portfolio (`TemplateTuiPortfolio`) — Interactive TUI Shell & Project Inspector
+![Forma UI v2.4 Terminal Developer Portfolio Template](./docs/screenshots/template-tui-portfolio.png)
 
 ---
 
@@ -62,7 +67,7 @@ Every component and block adapts both **surface tokens** and **structural page l
 
 ### Option 1 (Recommended — Works Immediately) · shadcn Registry JSON
 
-All **105 registry items** ship with rewritten `@/lib/forma/*` and `@/components/ui/forma/*` imports, auto-inferred npm dependencies (`@base-ui/react`, `class-variance-authority`, `clsx`, `tailwind-merge`), and full-URL `registryDependencies`:
+All **117 registry items** ship with rewritten `@/lib/forma/*` and `@/components/ui/forma/*` imports, auto-inferred npm dependencies (`@base-ui/react`, `class-variance-authority`, `clsx`, `tailwind-merge`), and full-URL `registryDependencies`:
 
 ```bash
 # 1. Add core provider & all 5 graphic movement stylesheets
@@ -138,7 +143,7 @@ export function App() {
 
 ### Option 2 · Scoped Packages & Local Build (GitHub / Tarball)
 
-> **Distribution Transparency:** `@trungtien-org/forma-ui` and `@trungtien-org/forma-ui-cli` (`v2.3.0`) are currently distributed via GitHub and local builds/tarballs and have **not** been published on npmjs.org yet. **Never** run unscoped `npm install forma-ui` — that unscoped name on npmjs belongs to an unrelated third-party package.
+> **Distribution Transparency:** `@trungtien-org/forma-ui` and `@trungtien-org/forma-ui-cli` (`v2.4.0`) are currently distributed via GitHub and local builds/tarballs and have **not** been published on npmjs.org yet. **Never** run unscoped `npm install forma-ui` — that unscoped name on npmjs belongs to an unrelated third-party package.
 
 ```bash
 git clone https://github.com/trungtien-org/forma-ui.git
@@ -147,24 +152,24 @@ cd forma-ui && npm install && npm run build
 
 ---
 
-## Complete Catalog (105 Live Registry Items — Every Item Links to `/docs/:slug`)
+## Complete Catalog (117 Live Registry Items — Every Item Links to `/docs/:slug`)
 
 Every item below has a dedicated interactive documentation page at `https://trungtien-org.github.io/forma-ui/docs/<slug>` and a standalone shadcn JSON manifest at `https://trungtien-org.github.io/forma-ui/r/<slug>.json`.
 
 ### 1. Core Foundation (3)
 [`forma-styles`](https://trungtien-org.github.io/forma-ui/docs/forma-styles) · [`forma-provider`](https://trungtien-org.github.io/forma-ui/docs/forma-provider) · [`forma-icons`](https://trungtien-org.github.io/forma-ui/docs/forma-icons) *(48 Geometric 24×24 SVG Icons)*
 
-### 2. Base UI — Actions, Layout & Surfaces (11)
-[`button`](https://trungtien-org.github.io/forma-ui/docs/button) · [`action-button`](https://trungtien-org.github.io/forma-ui/docs/action-button) · [`hold-button`](https://trungtien-org.github.io/forma-ui/docs/hold-button) · [`icon-button`](https://trungtien-org.github.io/forma-ui/docs/icon-button) · [`toggle-group`](https://trungtien-org.github.io/forma-ui/docs/toggle-group) · [`badge`](https://trungtien-org.github.io/forma-ui/docs/badge) · [`card`](https://trungtien-org.github.io/forma-ui/docs/card) · [`separator`](https://trungtien-org.github.io/forma-ui/docs/separator) · [`avatar`](https://trungtien-org.github.io/forma-ui/docs/avatar) · [`kbd`](https://trungtien-org.github.io/forma-ui/docs/kbd) · [`code-block`](https://trungtien-org.github.io/forma-ui/docs/code-block)
+### 2. Base UI — Actions, Layout & Surfaces (13)
+[`button`](https://trungtien-org.github.io/forma-ui/docs/button) · [`action-button`](https://trungtien-org.github.io/forma-ui/docs/action-button) · [`hold-button`](https://trungtien-org.github.io/forma-ui/docs/hold-button) · [`icon-button`](https://trungtien-org.github.io/forma-ui/docs/icon-button) · [`toggle-group`](https://trungtien-org.github.io/forma-ui/docs/toggle-group) · [`badge`](https://trungtien-org.github.io/forma-ui/docs/badge) · [`card`](https://trungtien-org.github.io/forma-ui/docs/card) · [`separator`](https://trungtien-org.github.io/forma-ui/docs/separator) · [`avatar`](https://trungtien-org.github.io/forma-ui/docs/avatar) · [`avatar-group`](https://trungtien-org.github.io/forma-ui/docs/avatar-group) · [`empty-state`](https://trungtien-org.github.io/forma-ui/docs/empty-state) · [`kbd`](https://trungtien-org.github.io/forma-ui/docs/kbd) · [`code-block`](https://trungtien-org.github.io/forma-ui/docs/code-block)
 
-### 3. Base UI — Forms, Inputs & Pickers (17)
-[`input`](https://trungtien-org.github.io/forma-ui/docs/input) · [`input-group`](https://trungtien-org.github.io/forma-ui/docs/input-group) · [`textarea`](https://trungtien-org.github.io/forma-ui/docs/textarea) · [`label`](https://trungtien-org.github.io/forma-ui/docs/label) · [`form-field`](https://trungtien-org.github.io/forma-ui/docs/form-field) · [`otp-input`](https://trungtien-org.github.io/forma-ui/docs/otp-input) · [`secret-field`](https://trungtien-org.github.io/forma-ui/docs/secret-field) · [`tag-input`](https://trungtien-org.github.io/forma-ui/docs/tag-input) · [`file-dropzone`](https://trungtien-org.github.io/forma-ui/docs/file-dropzone) · [`select`](https://trungtien-org.github.io/forma-ui/docs/select) · [`combobox`](https://trungtien-org.github.io/forma-ui/docs/combobox) · [`calendar`](https://trungtien-org.github.io/forma-ui/docs/calendar) · [`date-picker`](https://trungtien-org.github.io/forma-ui/docs/date-picker) · [`checkbox`](https://trungtien-org.github.io/forma-ui/docs/checkbox) · [`switch`](https://trungtien-org.github.io/forma-ui/docs/switch) · [`radio-group`](https://trungtien-org.github.io/forma-ui/docs/radio-group) · [`slider`](https://trungtien-org.github.io/forma-ui/docs/slider)
+### 3. Base UI — Forms, Inputs & Pickers (21)
+[`input`](https://trungtien-org.github.io/forma-ui/docs/input) · [`input-group`](https://trungtien-org.github.io/forma-ui/docs/input-group) · [`textarea`](https://trungtien-org.github.io/forma-ui/docs/textarea) · [`label`](https://trungtien-org.github.io/forma-ui/docs/label) · [`form-field`](https://trungtien-org.github.io/forma-ui/docs/form-field) · [`otp-input`](https://trungtien-org.github.io/forma-ui/docs/otp-input) · [`secret-field`](https://trungtien-org.github.io/forma-ui/docs/secret-field) · [`copy-field`](https://trungtien-org.github.io/forma-ui/docs/copy-field) · [`inline-edit`](https://trungtien-org.github.io/forma-ui/docs/inline-edit) · [`number-stepper`](https://trungtien-org.github.io/forma-ui/docs/number-stepper) · [`rating`](https://trungtien-org.github.io/forma-ui/docs/rating) · [`tag-input`](https://trungtien-org.github.io/forma-ui/docs/tag-input) · [`file-dropzone`](https://trungtien-org.github.io/forma-ui/docs/file-dropzone) · [`select`](https://trungtien-org.github.io/forma-ui/docs/select) · [`combobox`](https://trungtien-org.github.io/forma-ui/docs/combobox) · [`calendar`](https://trungtien-org.github.io/forma-ui/docs/calendar) · [`date-picker`](https://trungtien-org.github.io/forma-ui/docs/date-picker) · [`checkbox`](https://trungtien-org.github.io/forma-ui/docs/checkbox) · [`switch`](https://trungtien-org.github.io/forma-ui/docs/switch) · [`radio-group`](https://trungtien-org.github.io/forma-ui/docs/radio-group) · [`slider`](https://trungtien-org.github.io/forma-ui/docs/slider)
 
-### 4. Base UI — Disclosure, Navigation & Overlays (17)
-[`tabs`](https://trungtien-org.github.io/forma-ui/docs/tabs) · [`accordion`](https://trungtien-org.github.io/forma-ui/docs/accordion) · [`collapsible`](https://trungtien-org.github.io/forma-ui/docs/collapsible) · [`carousel`](https://trungtien-org.github.io/forma-ui/docs/carousel) · [`resizable`](https://trungtien-org.github.io/forma-ui/docs/resizable) · [`scroll-area`](https://trungtien-org.github.io/forma-ui/docs/scroll-area) · [`breadcrumbs`](https://trungtien-org.github.io/forma-ui/docs/breadcrumbs) · [`pagination`](https://trungtien-org.github.io/forma-ui/docs/pagination) · [`dialog`](https://trungtien-org.github.io/forma-ui/docs/dialog) · [`alert-dialog`](https://trungtien-org.github.io/forma-ui/docs/alert-dialog) · [`sheet`](https://trungtien-org.github.io/forma-ui/docs/sheet) · [`drawer`](https://trungtien-org.github.io/forma-ui/docs/drawer) · [`popover`](https://trungtien-org.github.io/forma-ui/docs/popover) · [`hover-card`](https://trungtien-org.github.io/forma-ui/docs/hover-card) · [`tooltip`](https://trungtien-org.github.io/forma-ui/docs/tooltip) · [`dropdown-menu`](https://trungtien-org.github.io/forma-ui/docs/dropdown-menu) · [`context-menu`](https://trungtien-org.github.io/forma-ui/docs/context-menu)
+### 4. Base UI — Disclosure, Navigation & Overlays (19)
+[`tabs`](https://trungtien-org.github.io/forma-ui/docs/tabs) · [`segmented-control`](https://trungtien-org.github.io/forma-ui/docs/segmented-control) · [`accordion`](https://trungtien-org.github.io/forma-ui/docs/accordion) · [`collapsible`](https://trungtien-org.github.io/forma-ui/docs/collapsible) · [`carousel`](https://trungtien-org.github.io/forma-ui/docs/carousel) · [`resizable`](https://trungtien-org.github.io/forma-ui/docs/resizable) · [`split-pane`](https://trungtien-org.github.io/forma-ui/docs/split-pane) · [`scroll-area`](https://trungtien-org.github.io/forma-ui/docs/scroll-area) · [`breadcrumbs`](https://trungtien-org.github.io/forma-ui/docs/breadcrumbs) · [`pagination`](https://trungtien-org.github.io/forma-ui/docs/pagination) · [`dialog`](https://trungtien-org.github.io/forma-ui/docs/dialog) · [`alert-dialog`](https://trungtien-org.github.io/forma-ui/docs/alert-dialog) · [`sheet`](https://trungtien-org.github.io/forma-ui/docs/sheet) · [`drawer`](https://trungtien-org.github.io/forma-ui/docs/drawer) · [`popover`](https://trungtien-org.github.io/forma-ui/docs/popover) · [`hover-card`](https://trungtien-org.github.io/forma-ui/docs/hover-card) · [`tooltip`](https://trungtien-org.github.io/forma-ui/docs/tooltip) · [`dropdown-menu`](https://trungtien-org.github.io/forma-ui/docs/dropdown-menu) · [`context-menu`](https://trungtien-org.github.io/forma-ui/docs/context-menu)
 
-### 5. Base UI — Feedback, Status & Telemetry (8)
-[`alert`](https://trungtien-org.github.io/forma-ui/docs/alert) · [`announcement-bar`](https://trungtien-org.github.io/forma-ui/docs/announcement-bar) · [`toast`](https://trungtien-org.github.io/forma-ui/docs/toast) · [`progress`](https://trungtien-org.github.io/forma-ui/docs/progress) · [`spinner`](https://trungtien-org.github.io/forma-ui/docs/spinner) · [`skeleton`](https://trungtien-org.github.io/forma-ui/docs/skeleton) · [`animated-number`](https://trungtien-org.github.io/forma-ui/docs/animated-number) · [`countdown`](https://trungtien-org.github.io/forma-ui/docs/countdown)
+### 5. Base UI — Feedback, Status & Telemetry (12)
+[`alert`](https://trungtien-org.github.io/forma-ui/docs/alert) · [`callout`](https://trungtien-org.github.io/forma-ui/docs/callout) · [`status-dot`](https://trungtien-org.github.io/forma-ui/docs/status-dot) · [`meter`](https://trungtien-org.github.io/forma-ui/docs/meter) · [`sparkline`](https://trungtien-org.github.io/forma-ui/docs/sparkline) · [`announcement-bar`](https://trungtien-org.github.io/forma-ui/docs/announcement-bar) · [`toast`](https://trungtien-org.github.io/forma-ui/docs/toast) · [`progress`](https://trungtien-org.github.io/forma-ui/docs/progress) · [`spinner`](https://trungtien-org.github.io/forma-ui/docs/spinner) · [`skeleton`](https://trungtien-org.github.io/forma-ui/docs/skeleton) · [`animated-number`](https://trungtien-org.github.io/forma-ui/docs/animated-number) · [`countdown`](https://trungtien-org.github.io/forma-ui/docs/countdown)
 
 ### 6. Signature Graphic, Kinetic & TUI Blocks (15)
 [`split-flap-board`](https://trungtien-org.github.io/forma-ui/docs/split-flap-board) · [`swiss-railway-clock`](https://trungtien-org.github.io/forma-ui/docs/swiss-railway-clock) · [`swiss-grid-system`](https://trungtien-org.github.io/forma-ui/docs/swiss-grid-system) · [`kinetic-headline`](https://trungtien-org.github.io/forma-ui/docs/kinetic-headline) · [`command-palette-tui`](https://trungtien-org.github.io/forma-ui/docs/command-palette-tui) · [`index-table`](https://trungtien-org.github.io/forma-ui/docs/index-table) · [`data-ticker-bar`](https://trungtien-org.github.io/forma-ui/docs/data-ticker-bar) · [`bauhaus-badge-matrix`](https://trungtien-org.github.io/forma-ui/docs/bauhaus-badge-matrix) · [`tui-status-bar`](https://trungtien-org.github.io/forma-ui/docs/tui-status-bar) · [`tui-pane`](https://trungtien-org.github.io/forma-ui/docs/tui-pane) · [`editorial-poster-card`](https://trungtien-org.github.io/forma-ui/docs/editorial-poster-card) · [`metric-specimen`](https://trungtien-org.github.io/forma-ui/docs/metric-specimen) · [`theme-specimen-bar`](https://trungtien-org.github.io/forma-ui/docs/theme-specimen-bar) · [`split-flap-studio`](https://trungtien-org.github.io/forma-ui/docs/split-flap-studio) · [`swiss-poster-composer`](https://trungtien-org.github.io/forma-ui/docs/swiss-poster-composer)
@@ -237,13 +242,13 @@ Exposes **8 live JSON-RPC tools**: `list_components`, `search_components`, `get_
 
 ## Accessibility & Quality Benchmarks
 
-| Verification Gate | Status (`v2.3.0`) | Details |
+| Verification Gate | Status (`v2.4.0`) | Details |
 |---|---|---|
 | **Knowns UI Skills Checkers (`5/5`)** | **0 errors · 0 warnings** | `knu-accessibility`, `knu-alignment`, `knu-data-presentation`, `knu-motion-choreography`, `knu-surface-theming` audited across all `packages/ui/src` & `apps/web/src` files |
 | **Keyboard & Focus Visible** | **10/10 theme × mode pairs** | Universal high-contrast `:focus-visible` ring (`--forma-focus-ring`), native `<button>`/`<a>` semantics, global `[1–5]` movement + `[M]` mode + `[G]` grid + `[⌘K]` palette hotkeys |
 | **OS Reduced Motion** | **0 running animations** | `FormaProvider` automatically reads & subscribes to `prefers-reduced-motion: reduce`, paired with CSS kill rules |
 | **Bilingual EN / VI Typography** | **Zero diacritic clipping** | Dynamic `<html lang="en|vi">`, word-level kinetic segmentation, generous leading for stacked marks (`Ế, Ệ, Ổ, Ộ, Ữ, Ẫ, Ỷ, Đ`), minimum readable `11px`/`12px` mono |
-| **Live Showcase Coverage** | **105 / 105 (100%)** | Automated `scripts/verify-showcase-coverage.mjs` enforces every registry item has a live interactive demo + `/docs/:slug` page |
+| **Live Showcase Coverage** | **117 / 117 (100%)** | Automated `scripts/verify-showcase-coverage.mjs` enforces every registry item has a live interactive demo + `/docs/:slug` page |
 | **Real `shadcn` & Out-of-Repo Smoke** | **PASS (exit 0)** | Fresh Vite + React 19 + Tailwind v4 install from `/tmp` (`tsc --noEmit && vite build`) + CLI & MCP executed outside monorepo from `/tmp` |
 | **Playwright Visual QA** | **PASS (Desktop + 390px Mobile)** | Visually inspected across all 5 movements × Light/Dark, EN/VI, `/docs/:slug`, Templates, `/releases`, 404, and 390px mobile (0 horizontal overflow) |
 
@@ -255,7 +260,7 @@ Exposes **8 live JSON-RPC tools**: `list_components`, `search_components`, `get_
 npm install
 npm run dev              # Launch bilingual EN/VI showcase on http://localhost:5174
 npm run typecheck        # Strict TypeScript across packages/ui, packages/cli, apps/web
-npm test                 # Vitest (UI) + Node test runner (CLI/MCP + Registry integrity) + 105/105 coverage guard
+npm test                 # Vitest (UI) + Node test runner (CLI/MCP + Registry integrity) + 117/117 coverage guard
 npm run build            # Build UI, regenerate registry/llms.txt/sitemap.xml, bundle CLI assets, build web
 npm run build:registry   # Regenerate apps/web/public/r/*.json, llms.txt & sitemap.xml
 ```

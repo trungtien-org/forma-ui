@@ -169,7 +169,7 @@ export function InteractiveTerminal({
           value={input}
           onChange={(e) => setInput(e.target.value)}
           placeholder="Type 'help' or 'theme brutal'…"
-          className="min-w-0 flex-1 bg-transparent text-[var(--forma-term-fg)] placeholder:text-[var(--forma-term-muted)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--forma-term-accent)]"
+          className="min-w-0 flex-1 bg-transparent text-base sm:text-xs text-[var(--forma-term-fg)] placeholder:text-[var(--forma-term-muted)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--forma-term-accent)]"
         />
       </form>
     </div>

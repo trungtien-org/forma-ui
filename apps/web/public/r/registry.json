@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "forma-ui",
-  "version": "2.3.0",
+  "version": "2.4.0",
   "homepage": "https://trungtien-org.github.io/forma-ui",
   "items": [
     {
@@ -204,6 +204,23 @@
       ]
     },
     {
+      "name": "avatar-group",
+      "type": "registry:ui",
+      "title": "AvatarGroup",
+      "description": "Geometric overlapping avatar stack with concentric cutout borders, theme-aware shapes, and tabular +N overflow counter.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/forma-ui/r/avatar.json",
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
+      ],
+      "files": [
+        {
+          "path": "ui/forma/avatar-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "avatar",
       "type": "registry:ui",
       "title": "Avatar",
@@ -285,6 +302,24 @@
       "files": [
         {
           "path": "ui/forma/calendar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "callout",
+      "type": "registry:ui",
+      "title": "IndexCallout",
+      "description": "Swiss editorial indexed callout block (e.g. 01 / NOTE) with semantic tones, max 2-layer hairline framing, and optional action slot.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
+      ],
+      "files": [
+        {
+          "path": "ui/forma/callout.tsx",
           "type": "registry:ui"
         }
       ]
@@ -409,6 +444,22 @@
       ]
     },
     {
+      "name": "copy-field",
+      "type": "registry:ui",
+      "title": "CopyField",
+      "description": "Single-line architectural command/code copy field with width-stable Copied swap (70-110ms), polite live announcement, and click-to-select.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
+      ],
+      "files": [
+        {
+          "path": "ui/forma/copy-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "countdown",
       "type": "registry:ui",
       "title": "Countdown",
@@ -501,6 +552,22 @@
       ]
     },
     {
+      "name": "empty-state",
+      "type": "registry:ui",
+      "title": "EmptyState",
+      "description": "Minimalist grid-aligned empty state container with geometric mark, index code, concise copy, and action slot.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
+      ],
+      "files": [
+        {
+          "path": "ui/forma/empty-state.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "file-dropzone",
       "type": "registry:ui",
       "title": "FileDropzone",
@@ -588,6 +655,22 @@
       ]
     },
     {
+      "name": "inline-edit",
+      "type": "registry:ui",
+      "title": "InlineEdit",
+      "description": "Zero-layout-shift inline headline and label editor with Enter save, Escape cancel, mobile 16px input safety, and polite status announcements.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
+      ],
+      "files": [
+        {
+          "path": "ui/forma/inline-edit.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "input-group",
       "type": "registry:ui",
       "title": "InputGroup",
@@ -647,6 +730,38 @@
       "files": [
         {
           "path": "ui/forma/label.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "meter",
+      "type": "registry:ui",
+      "title": "GridMeter",
+      "description": "Segmented grid-calibrated meter with automatic low/mid/high semantic thresholds, native meter ARIA semantics, and tabular-nums telemetry.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
+      ],
+      "files": [
+        {
+          "path": "ui/forma/meter.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "number-stepper",
+      "type": "registry:ui",
+      "title": "NumberStepper",
+      "description": "Precision tabular-nums numeric stepper with min/max/step bounds, press-and-hold repeat, tactile 0.94 press scale, and keyboard spinbutton support.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
+      ],
+      "files": [
+        {
+          "path": "ui/forma/number-stepper.tsx",
           "type": "registry:ui"
         }
       ]
@@ -738,6 +853,22 @@
       ]
     },
     {
+      "name": "rating",
+      "type": "registry:ui",
+      "title": "GeometricRating",
+      "description": "Bauhaus/Swiss geometric 1-5 rating selector using pure squares, circles, triangles, or calibration bars with full radiogroup keyboard navigation.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
+      ],
+      "files": [
+        {
+          "path": "ui/forma/rating.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "resizable",
       "type": "registry:ui",
       "title": "Resizable",
@@ -783,6 +914,22 @@
       "files": [
         {
           "path": "ui/forma/secret-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "segmented-control",
+      "type": "registry:ui",
+      "title": "SegmentedControl",
+      "description": "Grid-locked single-select segmented control with GPU transform sliding indicator, arrow-key navigation, and reduced-motion parity.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
+      ],
+      "files": [
+        {
+          "path": "ui/forma/segmented-control.tsx",
           "type": "registry:ui"
         }
       ]
@@ -878,6 +1025,22 @@
       ]
     },
     {
+      "name": "sparkline",
+      "type": "registry:ui",
+      "title": "SteppedSparkline",
+      "description": "Zero-dependency stepped SVG sparkline with interactive pointer/keyboard scrubber, tabular-nums readout, and movement-aware stroke tokens.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
+      ],
+      "files": [
+        {
+          "path": "ui/forma/sparkline.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "spinner",
       "type": "registry:ui",
       "title": "Spinner",
@@ -889,6 +1052,38 @@
       "files": [
         {
           "path": "ui/forma/spinner.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "split-pane",
+      "type": "registry:ui",
+      "title": "SplitPane",
+      "description": "Grid-snapping two-pane layout with pointer drag, keyboard arrow/Home/End control, double-click reset, and automatic single-column mobile collapse.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
+      ],
+      "files": [
+        {
+          "path": "ui/forma/split-pane.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "status-dot",
+      "type": "registry:ui",
+      "title": "StatusDot",
+      "description": "Razor-sharp geometric status indicator across 5 semantic tones with optional reduced-motion-safe pulse and movement-adaptive shape.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
+      ],
+      "files": [
+        {
+          "path": "ui/forma/status-dot.tsx",
           "type": "registry:ui"
         }
       ]

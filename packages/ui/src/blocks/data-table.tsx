@@ -155,7 +155,7 @@ export function DataTable<T extends Record<string, unknown>>({
               setPage(1);
             }}
             placeholder="Filter rows… [J/K nav]"
-            className="forma-inset forma-mono h-7 w-48 bg-[var(--forma-surface)] px-2 text-[11px] text-[var(--forma-fg)] placeholder:text-[var(--forma-muted)] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--forma-focus-ring)]"
+            className="forma-inset forma-mono h-8 sm:h-7 w-48 bg-[var(--forma-surface)] px-2 text-base sm:text-sm text-[var(--forma-fg)] placeholder:text-[var(--forma-muted)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--forma-focus-ring)]"
           />
         ) : null}
       </div>

@@ -151,8 +151,8 @@ function FormaShell({
       metaDesc.setAttribute(
         "content",
         locale === "vi"
-          ? "Forma UI v2.3: Hệ thống thiết kế React 19 + Tailwind CSS v4 với 5 trường phái đồ họa (Swiss, Bauhaus, Brutal, TUI, Poster), 105 mục chuẩn shadcn, bảng lật Split-Flap và đồng hồ SBB."
-          : "Forma UI v2.3: Open-source React 19 + Tailwind CSS v4 design system spanning 5 graphic movements (Swiss, Bauhaus, Brutal, TUI, Kinetic Poster) with 105 shadcn-ready items.",
+          ? "Forma UI v2.4: Hệ thống thiết kế React 19 + Tailwind CSS v4 với 5 trường phái đồ họa (Swiss, Bauhaus, Brutal, TUI, Poster), 117 mục chuẩn shadcn, bảng lật Split-Flap và đồng hồ SBB."
+          : "Forma UI v2.4: Open-source React 19 + Tailwind CSS v4 design system spanning 5 graphic movements (Swiss, Bauhaus, Brutal, TUI, Kinetic Poster) with 117 shadcn-ready items.",
       );
     }
   }, [locale, route]);
@@ -342,9 +342,9 @@ function FormaShell({
 
   return (
     <div className="forma-app-shell min-h-screen flex flex-col">
-      {/* Top Architectural Bar — Compact 56px single-row on mobile (< lg), full architectural bar on desktop */}
+      {/* Top Architectural Bar — Compact single-row on mobile (< lg) + 1-tap movement swatch strip */}
       <header className="forma-topbar sticky top-0 z-40 border-b-[var(--forma-border-width)] border-[var(--forma-border)] bg-[var(--forma-surface)]">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 py-2.5 lg:py-3 flex flex-col gap-3">
+        <div className="forma-container px-4 sm:px-6 py-2.5 lg:py-3 flex flex-col gap-2.5">
           <div className="flex items-center justify-between gap-3">
             <a
               href={getSectionHref("overview")}
@@ -383,8 +383,16 @@ function FormaShell({
                   aria-current={activeNavSection === item.id ? "page" : undefined}
                   className={
                     activeNavSection === item.id
-                      ? "forma-mono whitespace-nowrap bg-[var(--forma-fg)] text-[var(--forma-bg)] px-2 py-1.5 text-xs font-bold uppercase tracking-[0.05em]"
+                      ? "forma-mono whitespace-nowrap px-2 py-1.5 text-xs font-bold uppercase tracking-[0.05em]"
                       : "forma-mono whitespace-nowrap px-2 py-1.5 text-xs font-semibold uppercase tracking-[0.05em] text-[var(--forma-muted)] hover:text-[var(--forma-fg)] hover:bg-[var(--forma-surface-alt)]"
+                  }
+                  style={
+                    activeNavSection === item.id
+                      ? {
+                          backgroundColor: "var(--forma-nav-active-bg)",
+                          color: "var(--forma-nav-active-fg)",
+                        }
+                      : undefined
                   }
                 >
                   {item.label}
@@ -427,9 +435,68 @@ function FormaShell({
             </div>
           </div>
 
-          {/* Desktop Theme Specimen Bar */}
+          {/* Desktop Theme Specimen Bar (embedded removes redundant outer frame border) */}
           <div className="hidden lg:block">
-            <ThemeSpecimenBar locale={locale} />
+            <ThemeSpecimenBar locale={locale} variant="embedded" />
+          </div>
+
+          {/* Mobile 1-tap 5-Movement Quick Strip (< lg) */}
+          <div
+            role="group"
+            aria-label={locale === "vi" ? "Đổi nhanh trường phái" : "Quick switch movement"}
+            className="flex lg:hidden items-center justify-between gap-2 border-t border-[var(--forma-border-subtle)] pt-1.5"
+          >
+            <div className="flex flex-nowrap items-center gap-1 overflow-visible">
+              {FORMA_THEMES.map((id, idx) => {
+                const active = theme === id;
+                const dotColor =
+                  id === "swiss"
+                    ? "#e1251b"
+                    : id === "bauhaus"
+                      ? "#1d4ed8"
+                      : id === "brutal"
+                        ? "#ffe500"
+                        : id === "tui"
+                          ? "#22e584"
+                          : "#ff4d00";
+                return (
+                  <button
+                    key={id}
+                    type="button"
+                    aria-pressed={active}
+                    aria-label={
+                      locale === "vi"
+                        ? FORMA_THEME_META[id].nameVi
+                        : FORMA_THEME_META[id].name
+                    }
+                    onClick={() => setTheme(id)}
+                    className={
+                      active
+                        ? "forma-touch-target-y forma-mono inline-flex h-7 min-w-[44px] shrink-0 cursor-pointer items-center justify-center gap-1 border border-[var(--forma-border)] bg-[var(--forma-accent)] px-2 text-[10px] font-bold uppercase text-[var(--forma-accent-fg)]"
+                        : "forma-touch-target-y forma-mono inline-flex h-7 min-w-[44px] shrink-0 cursor-pointer items-center justify-center gap-1 border border-[var(--forma-border-subtle)] bg-[var(--forma-surface-alt)] px-2 text-[10px] font-bold uppercase text-[var(--forma-fg)]"
+                    }
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="block h-2 w-2 shrink-0 border border-current/40"
+                      style={{
+                        backgroundColor: dotColor,
+                        borderRadius: id === "bauhaus" || id === "poster" ? "9999px" : "0px",
+                      }}
+                    />
+                    <span>{`0${idx + 1}`}</span>
+                  </button>
+                );
+              })}
+            </div>
+            <button
+              type="button"
+              onClick={toggleMode}
+              aria-label="Toggle Light/Dark mode"
+              className="forma-touch-target-y forma-mono h-7 min-w-[44px] shrink-0 cursor-pointer border border-[var(--forma-border)] bg-[var(--forma-surface-alt)] px-2.5 text-[10px] font-bold uppercase text-[var(--forma-fg)]"
+            >
+              {mode === "light" ? "DARK" : "LIGHT"}
+            </button>
           </div>
 
           {/* Mobile Collapsible Navigation & Theme Panel */}
@@ -465,7 +532,7 @@ function FormaShell({
       </header>
 
       {/* Main Content */}
-      <main className="mx-auto w-full max-w-[1440px] flex-1 px-4 sm:px-6 py-8 sm:py-10">
+      <main className="forma-container flex-1 px-4 sm:px-6 py-8 sm:py-10">
         {route.page === "overview" ? (
           <OverviewSection
             locale={locale}
@@ -525,7 +592,7 @@ function FormaShell({
       </main>
 
       {/* Persistent Architectural Footer with Real External & Internal Links */}
-      <footer className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 pb-6 flex flex-col gap-3">
+      <footer className="forma-container px-4 sm:px-6 pb-6 flex flex-col gap-3">
         <div className="forma-frame bg-[var(--forma-surface)] px-4 py-3 flex flex-wrap items-center justify-between gap-3 forma-mono text-xs">
           <div className="flex flex-wrap items-center gap-3 text-[var(--forma-muted)]">
             <span className="font-bold text-[var(--forma-fg)]">
@@ -584,7 +651,7 @@ function FormaShell({
             { keys: "G", label: gridOverlay ? "Grid:ON" : "Grid:OFF" },
             { keys: "⌘K", label: locale === "vi" ? "Lệnh" : "Palette" },
           ]}
-          rightTelemetry="105/105 LIVE · REACT 19 · TAILWIND V4"
+          rightTelemetry="117/117 LIVE · REACT 19 · TAILWIND V4"
         />
       </footer>
 

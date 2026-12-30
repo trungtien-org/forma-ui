@@ -1,8 +1,8 @@
 import * as React from "react";
 import {
   Badge,
-  Button,
   KineticHeadline,
+  SegmentedControl,
   SplitFlapStudio,
   SwissPosterComposer,
   SwissRailwayClock,
@@ -74,19 +74,20 @@ export function StudiosSection({ locale }: { locale: Locale }) {
             shortcut="[HOVER]"
             active
           >
-            <div className="flex flex-wrap gap-1.5 mb-5">
-              {(["shear", "wave", "track-expand", "split-invert"] as const).map(
-                (eff) => (
-                  <Button
-                    key={eff}
-                    size="sm"
-                    variant={effect === eff ? "primary" : "outline"}
-                    onClick={() => setEffect(eff)}
-                  >
-                    {eff}
-                  </Button>
-                ),
-              )}
+            <div className="mb-5">
+              <SegmentedControl
+                size="sm"
+                ariaLabel={locale === "vi" ? "Hiệu ứng chữ động" : "Kinetic typography effect"}
+                value={effect}
+                onValueChange={setEffect}
+                options={[
+                  { value: "shear", label: "shear" },
+                  { value: "wave", label: "wave" },
+                  { value: "track-expand", label: "track-expand" },
+                  { value: "split-invert", label: "split-invert" },
+                  { value: "mechanical", label: "mechanical" },
+                ]}
+              />
             </div>
             <div className="forma-panel p-6">
               <KineticHeadline
@@ -120,18 +121,17 @@ export function StudiosSection({ locale }: { locale: Locale }) {
                 station="BASEL SBB"
                 speed={clockSpeed}
               />
-              <div className="flex gap-1.5">
-                {[1, 6, 15].map((spd) => (
-                  <Button
-                    key={spd}
-                    size="sm"
-                    variant={clockSpeed === spd ? "primary" : "outline"}
-                    onClick={() => setClockSpeed(spd)}
-                  >
-                    {spd}×
-                  </Button>
-                ))}
-              </div>
+              <SegmentedControl
+                size="sm"
+                ariaLabel={locale === "vi" ? "Tốc độ đồng hồ" : "Clock speed"}
+                value={String(clockSpeed)}
+                onValueChange={(v) => setClockSpeed(Number(v))}
+                options={[
+                  { value: "1", label: "1×" },
+                  { value: "6", label: "6×" },
+                  { value: "15", label: "15×" },
+                ]}
+              />
             </div>
           </TuiPane>
         </div>
