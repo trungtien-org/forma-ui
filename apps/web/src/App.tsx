@@ -446,7 +446,7 @@ function FormaShell({
             aria-label={locale === "vi" ? "Đổi nhanh trường phái" : "Quick switch movement"}
             className="flex lg:hidden items-center justify-between gap-2 border-t border-[var(--forma-border-subtle)] pt-1.5"
           >
-            <div className="flex items-center gap-1.5 overflow-x-auto">
+            <div className="flex flex-nowrap items-center gap-1 overflow-visible">
               {FORMA_THEMES.map((id, idx) => {
                 const active = theme === id;
                 const dotColor =
@@ -472,8 +472,8 @@ function FormaShell({
                     onClick={() => setTheme(id)}
                     className={
                       active
-                        ? "forma-touch-target forma-mono inline-flex h-7 shrink-0 cursor-pointer items-center gap-1 border border-[var(--forma-border)] bg-[var(--forma-accent)] px-2 text-[10px] font-bold uppercase text-[var(--forma-accent-fg)]"
-                        : "forma-touch-target forma-mono inline-flex h-7 shrink-0 cursor-pointer items-center gap-1 border border-[var(--forma-border-subtle)] bg-[var(--forma-surface-alt)] px-2 text-[10px] font-bold uppercase text-[var(--forma-fg)]"
+                        ? "forma-touch-target-y forma-mono inline-flex h-7 min-w-[44px] shrink-0 cursor-pointer items-center justify-center gap-1 border border-[var(--forma-border)] bg-[var(--forma-accent)] px-2 text-[10px] font-bold uppercase text-[var(--forma-accent-fg)]"
+                        : "forma-touch-target-y forma-mono inline-flex h-7 min-w-[44px] shrink-0 cursor-pointer items-center justify-center gap-1 border border-[var(--forma-border-subtle)] bg-[var(--forma-surface-alt)] px-2 text-[10px] font-bold uppercase text-[var(--forma-fg)]"
                     }
                   >
                     <span
@@ -493,7 +493,7 @@ function FormaShell({
               type="button"
               onClick={toggleMode}
               aria-label="Toggle Light/Dark mode"
-              className="forma-touch-target forma-mono h-7 shrink-0 cursor-pointer border border-[var(--forma-border)] bg-[var(--forma-surface-alt)] px-2 text-[10px] font-bold uppercase text-[var(--forma-fg)]"
+              className="forma-touch-target-y forma-mono h-7 min-w-[44px] shrink-0 cursor-pointer border border-[var(--forma-border)] bg-[var(--forma-surface-alt)] px-2.5 text-[10px] font-bold uppercase text-[var(--forma-fg)]"
             >
               {mode === "light" ? "DARK" : "LIGHT"}
             </button>

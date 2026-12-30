@@ -134,7 +134,7 @@ export function CommandPaletteTui({
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={handleKeyDown}
             placeholder={placeholder}
-            className="forma-mono w-full bg-transparent text-sm text-[var(--forma-fg)] placeholder:text-[var(--forma-muted)] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--forma-focus-ring)]"
+            className="forma-mono w-full bg-transparent text-base sm:text-sm text-[var(--forma-fg)] placeholder:text-[var(--forma-muted)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--forma-focus-ring)]"
           />
           <Kbd>ESC</Kbd>
         </div>

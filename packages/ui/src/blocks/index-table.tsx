@@ -121,7 +121,7 @@ export function IndexTable<T extends Record<string, unknown>>({
                 }}
                 placeholder="Filter…"
                 aria-label="Filter table rows"
-                className="forma-inset forma-mono h-7 w-40 px-2 text-xs text-[var(--forma-fg)] placeholder:text-[var(--forma-muted)]"
+                className="forma-inset forma-mono h-8 w-40 px-2 text-base sm:text-sm text-[var(--forma-fg)] placeholder:text-[var(--forma-muted)]"
               />
             ) : null}
             <span className="hidden sm:inline-flex items-center gap-1 forma-mono text-[11px] text-[var(--forma-muted)]">

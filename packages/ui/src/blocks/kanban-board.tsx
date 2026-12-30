@@ -94,7 +94,7 @@ export function KanbanBoard({
           value={draft}
           onChange={(e) => setDraft(e.target.value)}
           placeholder="Add new task to 01 SPECIFICATION…"
-          className="forma-inset forma-mono h-8 min-w-[200px] flex-1 bg-[var(--forma-surface)] px-3 text-xs text-[var(--forma-fg)] placeholder:text-[var(--forma-muted)] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--forma-focus-ring)]"
+          className="forma-inset forma-mono h-9 sm:h-8 min-w-[200px] flex-1 bg-[var(--forma-surface)] px-3 text-base sm:text-sm text-[var(--forma-fg)] placeholder:text-[var(--forma-muted)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--forma-focus-ring)]"
         />
         <button
           type="submit"

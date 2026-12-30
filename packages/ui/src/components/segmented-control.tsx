@@ -225,7 +225,7 @@ export function SegmentedControl<T extends string = string>({
               onClick={() => selectValue(opt.value)}
               onKeyDown={(e) => handleKeyDown(e, idx)}
               className={cn(
-                "forma-touch-target forma-mono relative z-10 inline-flex min-w-0 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap font-bold uppercase tracking-[0.06em] transition-[color,background-color] duration-[var(--forma-dur-fast)] ease-[var(--forma-ease-out)] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--forma-focus-ring)] disabled:cursor-not-allowed disabled:opacity-40",
+                "forma-touch-target-y forma-mono relative z-10 inline-flex min-w-[44px] cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap font-bold uppercase tracking-[0.06em] transition-[color,background-color] duration-[var(--forma-dur-fast)] ease-[var(--forma-ease-out)] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--forma-focus-ring)] disabled:cursor-not-allowed disabled:opacity-40",
                 size === "sm" ? "h-7 px-2.5 text-[11px]" : "h-8 px-3 text-xs",
                 isSelected
                   ? cn(

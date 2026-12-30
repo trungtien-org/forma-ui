@@ -170,7 +170,7 @@ export function NumberStepper({
   return (
     <div
       className={cn(
-        "inline-flex min-w-0 flex-col gap-1",
+        "inline-flex w-fit self-start min-w-0 flex-col items-start gap-1",
         disabled && "opacity-50",
         className,
       )}
@@ -183,7 +183,7 @@ export function NumberStepper({
       ) : null}
       <div
         className={cn(
-          "inline-flex min-w-0 items-stretch bg-[var(--forma-surface)] border-[var(--forma-border-width)] border-[var(--forma-border)] rounded-[var(--forma-radius)]",
+          "inline-flex w-fit min-w-0 items-stretch bg-[var(--forma-surface)] border-[var(--forma-border-width)] border-[var(--forma-border)] rounded-[var(--forma-radius)]",
           theme === "brutal" && "shadow-[4px_4px_0px_#000000]",
           theme === "tui" && "bg-[var(--forma-bg)]",
           theme === "poster" && "border-l-4 border-l-[var(--forma-secondary)]",

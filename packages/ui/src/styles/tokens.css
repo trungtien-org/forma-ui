@@ -494,6 +494,16 @@ body,
     position: absolute;
     inset: -8px;
   }
+  /* Vertical-only expansion for adjacent inline buttons / segmented controls (0px horizontal overlap) */
+  .forma-touch-target-y {
+    position: relative;
+  }
+  .forma-touch-target-y::before {
+    content: "";
+    position: absolute;
+    inset-block: -8px;
+    inset-inline: 0;
+  }
 }
 
 /* Width-stable kinetic text swap (Copy -> Copied in same CSS grid cell) */

@@ -8,7 +8,6 @@ import {
   CodeBlock,
   CopyField,
   FORMA_THEMES,
-  FORMA_THEME_META,
   Kinetic404,
   SegmentedControl,
   StatusDot,
@@ -165,9 +164,15 @@ export function ComponentDetailPage({
                 options={FORMA_THEMES.map((id) => ({
                   value: id,
                   label:
-                    locale === "vi"
-                      ? FORMA_THEME_META[id].nameVi
-                      : FORMA_THEME_META[id].name,
+                    id === "swiss"
+                      ? "SWISS"
+                      : id === "bauhaus"
+                        ? "BAUHAUS"
+                        : id === "brutal"
+                          ? "BRUTAL"
+                          : id === "tui"
+                            ? "TUI"
+                            : "POSTER",
                 }))}
               />
               <button

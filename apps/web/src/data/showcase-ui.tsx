@@ -147,7 +147,7 @@ function PaginationDemo() {
 }
 
 function AnimatedNumberDemo() {
-  const [val, setVal] = React.useState(104);
+  const [val, setVal] = React.useState(117);
   return (
     <div className="flex flex-wrap items-center justify-between gap-3">
       <AnimatedNumber
@@ -160,8 +160,8 @@ function AnimatedNumberDemo() {
         <Button size="sm" variant="outline" onClick={() => setVal((n) => n + 12)}>
           +12
         </Button>
-        <Button size="sm" variant="primary" onClick={() => setVal(104)}>
-          104
+        <Button size="sm" variant="primary" onClick={() => setVal(117)}>
+          117
         </Button>
       </div>
     </div>
@@ -178,7 +178,7 @@ function ToastDemo() {
         onClick={() =>
           push({
             title: "Registry Verified",
-            description: "104/104 items live in showcase",
+            description: "117/117 items live in showcase",
             tone: "success",
           })
         }
@@ -667,7 +667,7 @@ export const SHOWCASE_UI_ITEMS: ShowcaseItem[] = [
     jsx: `<Alert tone="accent" code="SPEC 04" title="Zero Runtime Bloat">Pure CSS variables.</Alert>`,
     render: () => (
       <Alert tone="accent" code="SPEC 04" title="Zero Pixel Art · Pure Vector">
-        All 104 items run cleanly across Light &amp; Dark movements.
+        All 117 items run cleanly across Light &amp; Dark movements.
       </Alert>
     ),
   },
@@ -678,11 +678,11 @@ export const SHOWCASE_UI_ITEMS: ShowcaseItem[] = [
     title: "AnnouncementBar",
     descriptionEn: "Exhibition-grade ticker ribbon with bulletin code, CTA button, and dismiss control.",
     descriptionVi: "Dải băng thông báo kiểu triển lãm kèm nút hành động và nút đóng.",
-    jsx: `<AnnouncementBar code="V2.0" message="Forma UI v2.0 — 104 items live!" ctaLabel="Explore" />`,
+    jsx: `<AnnouncementBar code="V2.4" message="Forma UI v2.4 — 117 items live!" ctaLabel="Explore" />`,
     render: () => (
       <AnnouncementBar
-        code="V2.0"
-        message="Forma UI v2.0 ships 104 Swiss/Bauhaus/TUI items."
+        code="V2.4"
+        message="Forma UI v2.4 ships 117 Swiss/Bauhaus/TUI items."
         ctaLabel="Docs"
         dismissible={false}
       />
@@ -695,7 +695,7 @@ export const SHOWCASE_UI_ITEMS: ShowcaseItem[] = [
     title: "AnimatedNumber",
     descriptionEn: "Tabular-nums rolling numeric counter with prefix, suffix, and reduced-motion support.",
     descriptionVi: "Con số kỹ thuật tabular-nums chuyển động mượt kèm tiền tố/hậu tố.",
-    jsx: `<AnimatedNumber value={104} prefix="#" suffix=" ITEMS" />`,
+    jsx: `<AnimatedNumber value={117} prefix="#" suffix=" ITEMS" />`,
     render: () => <AnimatedNumberDemo />,
   },
   {
@@ -905,13 +905,13 @@ export const SHOWCASE_UI_ITEMS: ShowcaseItem[] = [
     title: "Breadcrumbs",
     descriptionEn: "Monospace structural path trail with crisp slash delimiters.",
     descriptionVi: "Đường dẫn phân cấp monospace sắc nét.",
-    jsx: `<Breadcrumbs items={[{ label: "FORMA" }, { label: "REGISTRY" }, { label: "V2.0" }]} />`,
+    jsx: `<Breadcrumbs items={[{ label: "FORMA" }, { label: "REGISTRY" }, { label: "V2.4" }]} />`,
     render: () => (
       <Breadcrumbs
         items={[
           { label: "FORMA" },
           { label: "CATALOG" },
-          { label: "104 ITEMS" },
+          { label: "117 ITEMS" },
         ]}
       />
     ),
