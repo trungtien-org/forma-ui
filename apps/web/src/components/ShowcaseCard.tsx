@@ -26,20 +26,24 @@ export function ShowcaseCard({
   docHref,
 }: ShowcaseCardProps) {
   const [showCode, setShowCode] = React.useState(false);
-  const [copiedCmd, setCopiedCmd] = React.useState(false);
+  const [copiedCmd, setCopiedCmd] = React.useState<"idle" | "ok" | "error">("idle");
 
   const shadcnCmd = `npx shadcn@latest add ${REGISTRY_BASE}/${item.slug}.json`;
   const cliCmd = `node packages/cli/dist/index.js add ${item.slug}`;
   const catLabel = CATEGORY_LABELS[item.category][locale];
 
   const copyShadcn = async () => {
+    let ok = false;
     try {
-      await navigator.clipboard?.writeText(shadcnCmd);
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        await navigator.clipboard.writeText(shadcnCmd);
+        ok = true;
+      }
     } catch {
-      // ignore
+      ok = false;
     }
-    setCopiedCmd(true);
-    window.setTimeout(() => setCopiedCmd(false), 1500);
+    setCopiedCmd(ok ? "ok" : "error");
+    window.setTimeout(() => setCopiedCmd("idle"), 1800);
   };
 
   return (
@@ -137,16 +141,24 @@ export function ShowcaseCard({
             title={shadcnCmd}
             className="forma-touch-target cursor-pointer font-medium text-[var(--forma-fg)] hover:text-[var(--forma-accent)] hover:underline"
           >
-            {copiedCmd
+            {copiedCmd === "ok"
               ? locale === "vi"
                 ? "Đã chép lệnh ✓"
                 : "Copied ✓"
-              : locale === "vi"
-                ? "Chép lệnh shadcn"
-                : "Copy shadcn"}
+              : copiedCmd === "error"
+                ? locale === "vi"
+                  ? "Không truy cập clipboard"
+                  : "Clipboard blocked"
+                : locale === "vi"
+                  ? "Chép lệnh shadcn"
+                  : "Copy shadcn"}
           </button>
           <span className="sr-only" role="status" aria-live="polite">
-            {copiedCmd ? `Copied install command for ${item.slug}` : ""}
+            {copiedCmd === "ok"
+              ? `Copied install command for ${item.slug}`
+              : copiedCmd === "error"
+                ? `Could not access clipboard for ${item.slug}`
+                : ""}
           </span>
 
           <button

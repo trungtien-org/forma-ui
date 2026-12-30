@@ -33,6 +33,75 @@ const SHADCN_QUICK_ADD =
   "npx shadcn@latest add https://trungtien-org.github.io/forma-ui/r/forma-provider.json";
 
 type PosterScale = "compact" | "standard" | "exhibition";
+type PosterLayoutMode = "split" | "art-left" | "stacked";
+
+function escapeXml(str: string): string {
+  return str
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function buildWorkshopSvg({
+  headline,
+  subhead,
+  theme,
+  mode,
+  layout,
+  scale,
+}: {
+  headline: string;
+  subhead: string;
+  theme: FormaTheme;
+  mode: "light" | "dark";
+  layout: PosterLayoutMode;
+  scale: PosterScale;
+}): string {
+  const palette: Record<FormaTheme, { bg: string; fg: string; accent: string; secondary: string; tertiary: string }> = {
+    swiss:
+      mode === "dark"
+        ? { bg: "#0b0b0c", fg: "#f4f3ef", accent: "#e1251b", secondary: "#f4f3ef", tertiary: "#26262a" }
+        : { bg: "#ffffff", fg: "#0e0e0e", accent: "#e1251b", secondary: "#111111", tertiary: "#efede7" },
+    bauhaus:
+      mode === "dark"
+        ? { bg: "#221e18", fg: "#f5ebd6", accent: "#e63939", secondary: "#2563eb", tertiary: "#f2c200" }
+        : { bg: "#fbf5e6", fg: "#141210", accent: "#d62828", secondary: "#1d4ed8", tertiary: "#f2c200" },
+    brutal:
+      mode === "dark"
+        ? { bg: "#1c1c20", fg: "#f3f1ea", accent: "#e8cf24", secondary: "#ff6b4a", tertiary: "#252420" }
+        : { bg: "#ffffff", fg: "#000000", accent: "#ffe500", secondary: "#ff5a36", tertiary: "#fff4b8" },
+    tui:
+      mode === "dark"
+        ? { bg: "#0e141c", fg: "#d7f5e5", accent: "#22e584", secondary: "#ffb000", tertiary: "#131c26" }
+        : { bg: "#e8f0ea", fg: "#071d12", accent: "#065f46", secondary: "#b45309", tertiary: "#cfdcd2" },
+    poster:
+      mode === "dark"
+        ? { bg: "#0b1026", fg: "#ffffff", accent: "#ff4d00", secondary: "#0038ff", tertiary: "#121a3d" }
+        : { bg: "#ffffff", fg: "#07070b", accent: "#ff4d00", secondary: "#0038ff", tertiary: "#ececf8" },
+  };
+  const p = palette[theme];
+  const fontSize = scale === "exhibition" ? 56 : scale === "compact" ? 38 : 48;
+  const textX = layout === "art-left" ? 380 : 48;
+  const artX = layout === "art-left" ? 48 : layout === "stacked" ? 260 : 540;
+  const artY = layout === "stacked" ? 290 : 120;
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" width="900" height="560">
+  <rect width="900" height="560" fill="${p.bg}"/>
+  <rect x="20" y="20" width="860" height="520" fill="none" stroke="${p.fg}" stroke-width="2"/>
+  <text x="48" y="64" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700" fill="${p.accent}">FORMA UI · ${theme.toUpperCase()} (${mode.toUpperCase()}) · ${layout.toUpperCase()}</text>
+  <line x1="48" y1="80" x2="852" y2="80" stroke="${p.fg}" stroke-width="1.5"/>
+  <text x="${textX}" y="176" font-family="Space Grotesk, Be Vietnam Pro, sans-serif" font-size="${fontSize}" font-weight="700" fill="${p.fg}">${escapeXml(headline.slice(0, 44))}</text>
+  <text x="${textX}" y="226" font-family="Be Vietnam Pro, sans-serif" font-size="18" fill="${p.fg}" opacity="0.78">${escapeXml(subhead.slice(0, 74))}</text>
+  <g transform="translate(${artX} ${artY})">
+    <rect x="0" y="0" width="160" height="160" fill="${p.tertiary}" stroke="${p.fg}" stroke-width="2"/>
+    <circle cx="195" cy="80" r="68" fill="${p.secondary}" stroke="${p.fg}" stroke-width="2"/>
+    <rect x="16" y="106" width="110" height="72" fill="${p.accent}" stroke="${p.fg}" stroke-width="2"/>
+  </g>
+  <line x1="48" y1="490" x2="852" y2="490" stroke="${p.fg}" stroke-width="1.5"/>
+  <text x="48" y="520" font-family="IBM Plex Mono, monospace" font-size="12" fill="${p.fg}" opacity="0.75">GENERATED LOCALLY BY FORMA UI POSTER WORKSHOP</text>
+</svg>`;
+}
 
 const SCALE_SIZE_CLASS: Record<PosterScale, string> = {
   compact: "text-3xl sm:text-4xl lg:text-[2.75rem]",
@@ -561,9 +630,49 @@ export function OverviewSection({
   const [headline, setHeadline] = React.useState<string>(t.workshop.defaultHeadline);
   const [subhead, setSubhead] = React.useState<string>(t.workshop.defaultSubhead);
   const [posterScale, setPosterScale] = React.useState<PosterScale>("standard");
+  const [posterLayout, setPosterLayout] = React.useState<PosterLayoutMode>("split");
+  const [exportStatus, setExportStatus] = React.useState<{ ok: boolean; msg: string } | null>(null);
   const [departureIdx, setDepartureIdx] = React.useState(0);
   const [fastClock, setFastClock] = React.useState(false);
   const [labTab, setLabTab] = React.useState<"type" | "ruler">("type");
+
+  const handleExportPosterSvg = () => {
+    try {
+      const svg = buildWorkshopSvg({
+        headline: headline.trim() || t.workshop.defaultHeadline,
+        subhead,
+        theme,
+        mode,
+        layout: posterLayout,
+        scale: posterScale,
+      });
+      const filename = `forma-poster-${theme}-${posterLayout}.svg`;
+      const blob = new Blob([svg], { type: "image/svg+xml;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+      setExportStatus({
+        ok: true,
+        msg:
+          locale === "vi"
+            ? `Đã xuất tệp cục bộ: ${filename} (${svg.length} bytes)`
+            : `Exported local file: ${filename} (${svg.length} bytes)`,
+      });
+    } catch {
+      setExportStatus({
+        ok: false,
+        msg:
+          locale === "vi"
+            ? "Không thể tạo tệp SVG trên trình duyệt này."
+            : "Could not generate SVG download in this browser.",
+      });
+    }
+  };
 
   // Sync default copy when user switches locale unless they customized it
   React.useEffect(() => {
@@ -677,55 +786,101 @@ export function OverviewSection({
           </div>
 
           {/* Asymmetric Poster Body: Monumental Typography interlocked with Original Geometric Artwork */}
-          <div className="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-6 items-center py-2">
-            <div className="md:col-span-7 flex flex-col gap-4 min-w-0">
+          <div
+            data-poster-layout={posterLayout}
+            className={
+              posterLayout === "stacked"
+                ? "relative z-10 flex flex-col gap-6 py-2"
+                : "relative z-10 grid grid-cols-1 md:grid-cols-12 gap-6 items-center py-2"
+            }
+          >
+            <div
+              className={
+                posterLayout === "stacked"
+                  ? "flex flex-col gap-4 min-w-0"
+                  : posterLayout === "art-left"
+                    ? "md:col-span-7 md:order-2 flex flex-col gap-4 min-w-0"
+                    : "md:col-span-7 flex flex-col gap-4 min-w-0"
+              }
+            >
               <h1
                 className={`forma-display font-bold text-[var(--forma-fg)] break-words m-0 ${SCALE_SIZE_CLASS[posterScale]}`}
                 style={{ lineHeight: SCALE_LEADING[posterScale] }}
               >
                 {headline.trim() || t.workshop.defaultHeadline}
               </h1>
-              <p className="m-0 max-w-[44ch] text-sm sm:text-base text-[var(--forma-muted)] leading-relaxed">
+              <p className="m-0 max-w-[48ch] text-sm sm:text-base text-[var(--forma-muted)] leading-relaxed">
                 {subhead}
               </p>
             </div>
 
-            <div className="md:col-span-5 flex items-center justify-center min-w-0">
-              <div className="w-full max-w-[280px] sm:max-w-[320px]">
+            <div
+              className={
+                posterLayout === "stacked"
+                  ? "flex items-center justify-start min-w-0"
+                  : posterLayout === "art-left"
+                    ? "md:col-span-5 md:order-1 flex items-center justify-center min-w-0"
+                    : "md:col-span-5 flex items-center justify-center min-w-0"
+              }
+            >
+              <div
+                className={
+                  posterLayout === "stacked"
+                    ? "w-full max-w-[260px]"
+                    : "w-full max-w-[280px] sm:max-w-[320px]"
+                }
+              >
                 <PosterGeometricArtwork theme={theme} scale={posterScale} />
               </div>
             </div>
           </div>
 
           {/* Poster Bottom Action Rail */}
-          <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--forma-border)] pt-4">
-            <div className="flex flex-wrap items-center gap-2.5">
-              <Button
-                variant="primary"
-                size="md"
-                onClick={() => onNavigate("components")}
-              >
-                {t.workshop.ctaBrowse} →
-              </Button>
-              <Button
-                variant="outline"
-                size="md"
-                onClick={() => onNavigate("studios")}
-              >
-                {t.workshop.ctaStudios}
-              </Button>
-            </div>
+          <div className="relative z-10 flex flex-col gap-2.5 border-t border-[var(--forma-border)] pt-4">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <Button
+                  variant="primary"
+                  size="md"
+                  onClick={() => onNavigate("components")}
+                >
+                  {t.workshop.ctaBrowse} →
+                </Button>
+                <Button
+                  variant="outline"
+                  size="md"
+                  data-testid="poster-export-svg"
+                  onClick={handleExportPosterSvg}
+                >
+                  {locale === "vi" ? "Xuất SVG" : "Export SVG"}
+                </Button>
+              </div>
 
-            <a
-              href={getDocHref("button")}
-              onClick={(e) => {
-                e.preventDefault();
-                onOpenDoc("button");
-              }}
-              className="forma-mono text-xs font-semibold text-[var(--forma-muted)] hover:text-[var(--forma-accent)] hover:underline"
-            >
-              {locale === "vi" ? "Thử tài liệu Button →" : "Inspect Button docs →"}
-            </a>
+              <a
+                href={getDocHref("button")}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onOpenDoc("button");
+                }}
+                className="forma-mono text-xs font-semibold text-[var(--forma-muted)] hover:text-[var(--forma-accent)] hover:underline"
+              >
+                {locale === "vi" ? "Thử tài liệu Button →" : "Inspect Button docs →"}
+              </a>
+            </div>
+            {exportStatus ? (
+              <div
+                data-testid="poster-export-status"
+                role={exportStatus.ok ? "status" : "alert"}
+                className={
+                  exportStatus.ok
+                    ? "forma-mono text-xs font-semibold text-[var(--forma-success)]"
+                    : "forma-mono text-xs font-semibold text-[var(--forma-danger)]"
+                }
+              >
+                {exportStatus.ok ? "✓ " : "! "}
+                {exportStatus.msg}
+              </div>
+            ) : null}
           </div>
         </div>
 
@@ -812,8 +967,25 @@ export function OverviewSection({
               </div>
             </div>
 
-            {/* 3. Type Scale & Layout Rhythm */}
+            {/* 3. Poster Layout, Type Scale & Layout Rhythm */}
             <div className="flex flex-col gap-3">
+              <div className="flex flex-col gap-1.5">
+                <span className="text-xs font-semibold text-[var(--forma-fg)]">
+                  {locale === "vi" ? "Bố cục áp phích" : "Poster Layout"}
+                </span>
+                <SegmentedControl
+                  size="sm"
+                  ariaLabel={locale === "vi" ? "Bố cục áp phích" : "Poster layout"}
+                  value={posterLayout}
+                  onValueChange={setPosterLayout}
+                  options={[
+                    { value: "split", label: locale === "vi" ? "Chữ trái" : "Split" },
+                    { value: "art-left", label: locale === "vi" ? "Hình trái" : "Art Left" },
+                    { value: "stacked", label: locale === "vi" ? "Xếp dọc" : "Stacked" },
+                  ]}
+                />
+              </div>
+
               <div className="flex flex-col gap-1.5">
                 <span className="text-xs font-semibold text-[var(--forma-fg)]">
                   {t.workshop.scaleLabel}
@@ -887,10 +1059,13 @@ export function OverviewSection({
 
             <button
               type="button"
+              data-testid="workshop-reset"
               onClick={() => {
                 setHeadline(t.workshop.defaultHeadline);
                 setSubhead(t.workshop.defaultSubhead);
                 setPosterScale("standard");
+                setPosterLayout("split");
+                setExportStatus(null);
                 setDensity("balanced");
                 setTheme("swiss");
                 setMode("light");

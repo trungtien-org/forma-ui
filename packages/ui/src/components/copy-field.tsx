@@ -38,6 +38,7 @@ export function CopyField({
 }: CopyFieldProps) {
   const { theme, playSound } = useForma();
   const [copied, setCopied] = React.useState(false);
+  const [copyError, setCopyError] = React.useState<string | null>(null);
   const [hasCopiedOnce, setHasCopiedOnce] = React.useState(false);
   const timerRef = React.useRef<number | null>(null);
   const codeRef = React.useRef<HTMLElement | null>(null);
@@ -49,11 +50,39 @@ export function CopyField({
   }, []);
 
   const handleCopy = async () => {
+    setCopyError(null);
+    let ok = false;
     try {
-      await navigator.clipboard?.writeText(value);
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        await navigator.clipboard.writeText(value);
+        ok = true;
+      }
     } catch {
-      // Clipboard API may be unavailable in restricted contexts
+      ok = false;
     }
+
+    if (!ok && typeof document !== "undefined" && typeof document.execCommand === "function") {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = value;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+      } catch {
+        ok = false;
+      }
+    }
+
+    if (!ok) {
+      setCopied(false);
+      setCopyError("Clipboard blocked — select text to copy manually.");
+      return;
+    }
+
     playSound("confirm");
     setHasCopiedOnce(true);
     setCopied(true);
@@ -156,6 +185,11 @@ export function CopyField({
           </span>
         </button>
       </div>
+      {copyError ? (
+        <span className="forma-mono text-[11px] font-semibold text-[var(--forma-danger)]" role="alert">
+          {copyError}
+        </span>
+      ) : null}
       <span className="sr-only" role="status" aria-live="polite">
         {copied ? "Copied to clipboard" : ""}
       </span>

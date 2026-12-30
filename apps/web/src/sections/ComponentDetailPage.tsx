@@ -91,6 +91,14 @@ export function ComponentDetailPage({
   const shadcnCmd = `npx shadcn@latest add ${REGISTRY_BASE}/${item.slug}.json`;
   const cliCmd = `node packages/cli/dist/index.js add ${item.slug}`;
   const catLabel = CATEGORY_LABELS[item.category][locale];
+  const isPlaygroundModified = stageTheme !== globalTheme || stageMode !== globalMode;
+  const indentedJsx = item.jsx
+    .split("\n")
+    .map((line) => `  ${line}`)
+    .join("\n");
+  const liveUsageCode = isPlaygroundModified
+    ? `<FormaProvider theme="${stageTheme}" mode="${stageMode}">\n${indentedJsx}\n</FormaProvider>`
+    : item.jsx;
 
   return (
     <TooltipProvider>
@@ -188,17 +196,30 @@ export function ComponentDetailPage({
                     ? "Nền sáng"
                     : "Light"}
               </button>
-              {stageTheme !== globalTheme || stageMode !== globalMode ? (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setGlobalTheme(stageTheme);
-                    setGlobalMode(stageMode);
-                  }}
-                  className="forma-touch-target cursor-pointer text-xs font-semibold text-[var(--forma-accent)] hover:underline"
-                >
-                  {locale === "vi" ? "Áp dụng toàn trang" : "Apply to page"}
-                </button>
+              {isPlaygroundModified ? (
+                <>
+                  <button
+                    type="button"
+                    data-testid="playground-reset"
+                    onClick={() => {
+                      setStageTheme(globalTheme);
+                      setStageMode(globalMode);
+                    }}
+                    className="forma-touch-target cursor-pointer border border-[var(--forma-border-subtle)] bg-[var(--forma-bg)] px-2.5 py-1.5 text-xs font-medium text-[var(--forma-muted)] hover:border-[var(--forma-border)] hover:text-[var(--forma-fg)]"
+                  >
+                    {locale === "vi" ? "Đặt lại" : "Reset"}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setGlobalTheme(stageTheme);
+                      setGlobalMode(stageMode);
+                    }}
+                    className="forma-touch-target cursor-pointer text-xs font-semibold text-[var(--forma-accent)] hover:underline"
+                  >
+                    {locale === "vi" ? "Áp dụng toàn trang" : "Apply to page"}
+                  </button>
+                </>
               ) : null}
             </div>
           </div>
@@ -229,7 +250,7 @@ export function ComponentDetailPage({
                 language="tsx"
                 filename={`${item.slug}.tsx`}
                 showLineNumbers
-                code={item.jsx}
+                code={liveUsageCode}
               />
             </section>
 

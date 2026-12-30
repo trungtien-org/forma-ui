@@ -422,4 +422,23 @@ describe("Forma UI v2.4 — 12 Micro-Components & Craft Upgrade", () => {
     fireEvent.click(screen.getByRole("radio", { name: "8 col" }));
     expect(screen.getByText(/8 cols/)).toBeInTheDocument();
   });
+
+  it("CopyField reports honest error alert instead of fake copied state when clipboard fails", async () => {
+    Object.defineProperty(navigator, "clipboard", {
+      value: { writeText: vi.fn().mockRejectedValue(new Error("denied")) },
+      configurable: true,
+    });
+    const onCopied = vi.fn();
+    render(
+      <FormaProvider target="self" theme="swiss">
+        <CopyField value="npx shadcn@latest add test" label="FailTest" onCopied={onCopied} />
+      </FormaProvider>,
+    );
+
+    await act(async () => {
+      fireEvent.click(screen.getByRole("button", { name: /copy failtest/i }));
+    });
+    expect(onCopied).not.toHaveBeenCalled();
+    expect(screen.getByRole("alert")).toHaveTextContent(/clipboard blocked/i);
+  });
 });

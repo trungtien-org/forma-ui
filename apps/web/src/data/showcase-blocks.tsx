@@ -57,21 +57,22 @@ import type { ShowcaseItem } from "./types";
 
 function CommandPaletteDemo() {
   const [open, setOpen] = React.useState(false);
+  const [lastCmd, setLastCmd] = React.useState<string>("None yet");
   return (
     <div className="flex flex-wrap items-center gap-3">
       <Button size="sm" variant="primary" shortcut="⌘K" onClick={() => setOpen(true)}>
         Launch TUI Command Palette
       </Button>
-      <span className="forma-mono text-[11px] text-[var(--forma-muted)]">
-        FUZZY SEARCH · KEYBOARD NAV
+      <span className="forma-mono text-xs text-[var(--forma-muted)]">
+        Last: <strong className="text-[var(--forma-fg)]">{lastCmd}</strong>
       </span>
       <CommandPaletteTui
         open={open}
         onOpenChange={setOpen}
         commands={[
-          { id: "1", label: "Inspect 12-Column Swiss Grid", group: "GRID", shortcut: "G", onSelect: () => {} },
-          { id: "2", label: "Switch to Bauhaus Dessau", group: "THEME", onSelect: () => {} },
-          { id: "3", label: "Export DIN √2 Poster SVG", group: "EXPORT", shortcut: "⌘E", onSelect: () => {} },
+          { id: "1", label: "Inspect 12-Column Swiss Grid", group: "GRID", shortcut: "G", onSelect: () => setLastCmd("Inspect 12-Column Swiss Grid") },
+          { id: "2", label: "Switch to Bauhaus Dessau", group: "THEME", onSelect: () => setLastCmd("Switch to Bauhaus Dessau") },
+          { id: "3", label: "Export DIN √2 Poster SVG", group: "EXPORT", shortcut: "⌘E", onSelect: () => setLastCmd("Export DIN √2 Poster SVG") },
         ]}
       />
     </div>
@@ -196,7 +197,7 @@ export const SHOWCASE_BLOCK_ITEMS: ShowcaseItem[] = [
         items={[
           { label: "SWISS", value: "12-COL", delta: "0PX", tone: "neutral" },
           { label: "BAUHAUS", value: "1925", delta: "TRIAD", tone: "up" },
-          { label: "REGISTRY", value: "104 ITEMS", delta: "100%", tone: "up" },
+          { label: "REGISTRY", value: "119 ITEMS", delta: "100%", tone: "up" },
         ]}
       />
     ),
@@ -213,7 +214,7 @@ export const SHOWCASE_BLOCK_ITEMS: ShowcaseItem[] = [
       <BauhausBadgeMatrix
         cells={[
           { id: "1", shape: "triangle", label: "MOVEMENTS", value: "05×2", caption: "Light & Dark" },
-          { id: "2", shape: "square", label: "REGISTRY", value: "104", caption: "100% Live" },
+          { id: "2", shape: "square", label: "REGISTRY", value: "119", caption: "100% Live" },
           { id: "3", shape: "circle", label: "ICONS", value: "48", caption: "24×24 SVG" },
         ]}
       />
@@ -251,7 +252,7 @@ export const SHOWCASE_BLOCK_ITEMS: ShowcaseItem[] = [
           { keys: "⌘K", label: "CMD" },
           { keys: "G", label: "GRID" },
         ]}
-        rightTelemetry="104 LIVE"
+        rightTelemetry="119 LIVE"
       />
     ),
   },
@@ -281,13 +282,13 @@ export const SHOWCASE_BLOCK_ITEMS: ShowcaseItem[] = [
     title: "MetricSpecimen",
     descriptionEn: "Bold tabular KPI specimen card with Swiss hairline divider and trend indicator.",
     descriptionVi: "Thẻ chỉ số KPI tabular-nums sắc nét kèm chỉ báo xu hướng.",
-    jsx: `<MetricSpecimen index="KPI-01" label="COVERAGE" value="104/104" delta="+96%" tone="up" />`,
+    jsx: `<MetricSpecimen index="KPI-01" label="COVERAGE" value="119/119" delta="LIVE" tone="up" />`,
     render: () => (
       <MetricSpecimen
         index="KPI-01"
         label="LIVE SHOWCASE COVERAGE"
-        value="104/104"
-        delta="+51 NEW"
+        value="119/119"
+        delta="SYNCED"
         tone="up"
       />
     ),
