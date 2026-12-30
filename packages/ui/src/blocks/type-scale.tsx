@@ -91,16 +91,18 @@ export function TypeScale({
             </span>
           </div>
 
-          <SegmentedControl
-            size="sm"
-            ariaLabel={locale === "vi" ? "Tỷ lệ thang chữ" : "Type scale ratio"}
-            value={ratioId}
-            onValueChange={setRatioId}
-            options={(Object.keys(RATIOS) as TypeScaleRatioId[]).map((id) => ({
-              value: id,
-              label: locale === "vi" ? RATIOS[id].labelVi : RATIOS[id].label,
-            }))}
-          />
+          <div className="max-w-full overflow-x-auto">
+            <SegmentedControl
+              size="sm"
+              ariaLabel={locale === "vi" ? "Tỷ lệ thang chữ" : "Type scale ratio"}
+              value={ratioId}
+              onValueChange={setRatioId}
+              options={(Object.keys(RATIOS) as TypeScaleRatioId[]).map((id) => ({
+                value: id,
+                label: locale === "vi" ? RATIOS[id].labelVi : RATIOS[id].label,
+              }))}
+            />
+          </div>
         </div>
 
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
