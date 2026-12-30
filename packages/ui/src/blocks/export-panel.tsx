@@ -8,7 +8,7 @@
  * registryDependencies="forma-provider"
  */
 import * as React from "react";
-import { cn } from "../lib/cn";
+import { cn, writeClipboardText } from "../lib/cn";
 import { useForma } from "../provider/FormaProvider";
 
 export type ExportFormat = "svg" | "json" | "css";
@@ -25,6 +25,15 @@ export function ExportPanel({
   const { theme, mode, playSound } = useForma();
   const [format, setFormat] = React.useState<ExportFormat>("css");
   const [copied, setCopied] = React.useState(false);
+  const [actionError, setActionError] = React.useState<string | null>(null);
+  const [downloadNote, setDownloadNote] = React.useState<string | null>(null);
+  const timerRef = React.useRef<number | null>(null);
+
+  React.useEffect(() => {
+    return () => {
+      if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+    };
+  }, []);
 
   const payload = React.useMemo(() => {
     if (format === "svg") {
@@ -48,31 +57,50 @@ export function ExportPanel({
   }, [format, theme, mode]);
 
   const handleCopy = async () => {
-    playSound("confirm");
-    try {
-      await navigator.clipboard?.writeText(payload);
-    } catch {
-      // ignore
+    if (timerRef.current !== null) {
+      window.clearTimeout(timerRef.current);
+      timerRef.current = null;
     }
+    setActionError(null);
+    const ok = await writeClipboardText(payload);
+    if (!ok) {
+      setCopied(false);
+      setActionError("Clipboard unavailable — select snippet above to copy manually or retry.");
+      return;
+    }
+    playSound("confirm");
     setCopied(true);
-    window.setTimeout(() => setCopied(false), 1500);
+    timerRef.current = window.setTimeout(() => {
+      timerRef.current = null;
+      setCopied(false);
+    }, 1500);
   };
 
   const handleDownload = () => {
-    playSound("confirm");
-    const mime =
-      format === "svg"
-        ? "image/svg+xml"
-        : format === "json"
-          ? "application/json"
-          : "text/css";
-    const blob = new Blob([payload], { type: mime });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `${artifactName}-${theme}.${format}`;
-    a.click();
-    URL.revokeObjectURL(url);
+    setActionError(null);
+    try {
+      const mime =
+        format === "svg"
+          ? "image/svg+xml;charset=utf-8"
+          : format === "json"
+            ? "application/json;charset=utf-8"
+            : "text/css;charset=utf-8";
+      const filename = `${artifactName}-${theme}.${format}`;
+      const blob = new Blob([payload], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      playSound("confirm");
+      setDownloadNote(`Downloaded ${filename} (${payload.length} bytes)`);
+    } catch {
+      setDownloadNote(null);
+      setActionError("Could not generate file download in this browser.");
+    }
   };
 
   return (
@@ -92,6 +120,8 @@ export function ExportPanel({
               onClick={() => {
                 playSound("keyClick");
                 setFormat(fmt);
+                setActionError(null);
+                setDownloadNote(null);
               }}
               className={cn(
                 "cursor-pointer px-2.5 py-0.5 text-[11px] font-bold uppercase",
@@ -110,13 +140,31 @@ export function ExportPanel({
         <code>{payload}</code>
       </pre>
 
+      {actionError ? (
+        <div
+          role="alert"
+          className="forma-mono border-t border-[var(--forma-border-subtle)] bg-[var(--forma-surface)] px-3 py-1.5 text-[11px] font-semibold text-[var(--forma-danger)]"
+        >
+          {actionError}
+        </div>
+      ) : null}
+
+      {downloadNote ? (
+        <div
+          role="status"
+          className="forma-mono border-t border-[var(--forma-border-subtle)] bg-[var(--forma-surface)] px-3 py-1.5 text-[11px] font-semibold text-[var(--forma-success)]"
+        >
+          ✓ {downloadNote}
+        </div>
+      ) : null}
+
       <div className="flex items-center justify-end gap-2 border-t border-[var(--forma-border)] bg-[var(--forma-surface-alt)] px-3 py-2">
         <button
           type="button"
           onClick={handleCopy}
           className="forma-interactive forma-mono bg-[var(--forma-surface)] px-3 py-1.5 text-[11px] font-bold uppercase text-[var(--forma-fg)]"
         >
-          {copied ? "COPIED ✓" : "COPY SNIPPET"}
+          {copied ? "COPIED ✓" : actionError ? "RETRY COPY" : "COPY SNIPPET"}
         </button>
         <button
           type="button"

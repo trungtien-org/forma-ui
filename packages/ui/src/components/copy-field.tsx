@@ -8,7 +8,7 @@
  * registryDependencies="forma-provider"
  */
 import * as React from "react";
-import { cn } from "../lib/cn";
+import { cn, writeClipboardText } from "../lib/cn";
 import { useForma } from "../provider/FormaProvider";
 
 export interface CopyFieldProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -50,36 +50,16 @@ export function CopyField({
   }, []);
 
   const handleCopy = async () => {
+    if (timerRef.current !== null) {
+      window.clearTimeout(timerRef.current);
+      timerRef.current = null;
+    }
     setCopyError(null);
-    let ok = false;
-    try {
-      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
-        await navigator.clipboard.writeText(value);
-        ok = true;
-      }
-    } catch {
-      ok = false;
-    }
-
-    if (!ok && typeof document !== "undefined" && typeof document.execCommand === "function") {
-      try {
-        const ta = document.createElement("textarea");
-        ta.value = value;
-        ta.setAttribute("readonly", "");
-        ta.style.position = "fixed";
-        ta.style.opacity = "0";
-        document.body.appendChild(ta);
-        ta.select();
-        ok = document.execCommand("copy");
-        document.body.removeChild(ta);
-      } catch {
-        ok = false;
-      }
-    }
+    const ok = await writeClipboardText(value);
 
     if (!ok) {
       setCopied(false);
-      setCopyError("Clipboard blocked — select text to copy manually.");
+      setCopyError("Clipboard unavailable — select text to copy manually or retry.");
       return;
     }
 
@@ -87,8 +67,10 @@ export function CopyField({
     setHasCopiedOnce(true);
     setCopied(true);
     onCopied?.(value);
-    if (timerRef.current !== null) window.clearTimeout(timerRef.current);
-    timerRef.current = window.setTimeout(() => setCopied(false), copiedDurationMs);
+    timerRef.current = window.setTimeout(() => {
+      timerRef.current = null;
+      setCopied(false);
+    }, copiedDurationMs);
   };
 
   const handleSelectText = () => {

@@ -4,6 +4,7 @@ import {
   AppShell,
   AudioDeck,
   AuthCard,
+  Badge,
   BauhausBadgeMatrix,
   Button,
   CommandPaletteTui,
@@ -17,6 +18,7 @@ import {
   FloatingDock,
   FocusTimer,
   FolderDeck,
+  FormaProvider,
   FullChat,
   IndexTable,
   InteractiveTerminal,
@@ -52,27 +54,115 @@ import {
   UptimeHeatmap,
   WeatherGridCard,
   WindowFrame,
+  type FormaTheme,
 } from "@trungtien-org/forma-ui";
 import type { ShowcaseItem } from "./types";
 
 function CommandPaletteDemo() {
   const [open, setOpen] = React.useState(false);
-  const [lastCmd, setLastCmd] = React.useState<string>("None yet");
+  const [stageTheme, setStageTheme] = React.useState<FormaTheme>("swiss");
+  const [stageGrid, setStageGrid] = React.useState(false);
+  const [exportStatus, setExportStatus] = React.useState<string | null>(null);
+
+  const exportStageSvg = () => {
+    try {
+      const svg = `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 240" width="420" height="240">\n  <rect width="420" height="240" fill="${stageTheme === "bauhaus" ? "#fbf5e6" : "#ffffff"}"/>\n  <rect x="14" y="14" width="392" height="212" fill="none" stroke="#111111" stroke-width="2"/>\n  <text x="28" y="64" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700" fill="${stageTheme === "bauhaus" ? "#1d4ed8" : "#e1251b"}">SCOPED STAGE · ${stageTheme.toUpperCase()}</text>\n  <text x="28" y="116" font-family="Space Grotesk, sans-serif" font-size="28" font-weight="700" fill="#111111">Command Palette Export</text>\n  <text x="28" y="160" font-family="IBM Plex Mono, monospace" font-size="12" fill="#555555">GRID: ${stageGrid ? "12-COL ON" : "OFF"}</text>\n</svg>`;
+      const filename = `forma-command-stage-${stageTheme}.svg`;
+      const blob = new Blob([svg], { type: "image/svg+xml;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      setExportStatus(`Exported ${filename} (${svg.length} bytes)`);
+    } catch {
+      setExportStatus("Export failed in this browser.");
+    }
+  };
+
   return (
-    <div className="flex flex-wrap items-center gap-3">
-      <Button size="sm" variant="primary" shortcut="⌘K" onClick={() => setOpen(true)}>
-        Launch TUI Command Palette
-      </Button>
-      <span className="forma-mono text-xs text-[var(--forma-muted)]">
-        Last: <strong className="text-[var(--forma-fg)]">{lastCmd}</strong>
-      </span>
+    <div className="flex flex-col gap-3">
+      <div className="flex flex-wrap items-center gap-3">
+        <Button size="sm" variant="primary" onClick={() => setOpen(true)}>
+          Launch TUI Command Palette
+        </Button>
+        <span className="forma-mono text-xs text-[var(--forma-muted)]">
+          Controls scoped preview below (zero page side-effects)
+        </span>
+      </div>
+
+      <FormaProvider
+        target="self"
+        theme={stageTheme}
+        mode="light"
+        gridOverlay={stageGrid}
+      >
+        <div
+          data-testid="cmd-palette-stage"
+          data-stage-theme={stageTheme}
+          data-stage-grid={String(stageGrid)}
+          className="forma-frame p-4 flex flex-wrap items-center justify-between gap-3 bg-[var(--forma-surface)]"
+        >
+          <div className="flex flex-col gap-1">
+            <div className="flex items-center gap-2">
+              <Badge variant="accent">{stageTheme.toUpperCase()}</Badge>
+              <Badge variant="outline">GRID: {stageGrid ? "ON" : "OFF"}</Badge>
+            </div>
+            <span className="forma-display text-base font-bold text-[var(--forma-fg)]">
+              Scoped Stage Target ({stageTheme})
+            </span>
+          </div>
+          <Button
+            size="sm"
+            variant="outline"
+            onClick={() => {
+              setStageTheme("swiss");
+              setStageGrid(false);
+              setExportStatus(null);
+            }}
+          >
+            Reset Stage
+          </Button>
+        </div>
+      </FormaProvider>
+
+      {exportStatus ? (
+        <span role="status" className="forma-mono text-xs font-semibold text-[var(--forma-success)]">
+          ✓ {exportStatus}
+        </span>
+      ) : null}
+
       <CommandPaletteTui
         open={open}
         onOpenChange={setOpen}
         commands={[
-          { id: "1", label: "Inspect 12-Column Swiss Grid", group: "GRID", shortcut: "G", onSelect: () => setLastCmd("Inspect 12-Column Swiss Grid") },
-          { id: "2", label: "Switch to Bauhaus Dessau", group: "THEME", onSelect: () => setLastCmd("Switch to Bauhaus Dessau") },
-          { id: "3", label: "Export DIN √2 Poster SVG", group: "EXPORT", shortcut: "⌘E", onSelect: () => setLastCmd("Export DIN √2 Poster SVG") },
+          {
+            id: "grid",
+            label: stageGrid ? "Hide 12-Column Swiss Grid" : "Inspect 12-Column Swiss Grid",
+            group: "GRID",
+            onSelect: () => setStageGrid((g) => !g),
+          },
+          {
+            id: "bauhaus",
+            label: "Switch to Bauhaus Dessau",
+            group: "THEME",
+            onSelect: () => setStageTheme("bauhaus"),
+          },
+          {
+            id: "swiss",
+            label: "Switch to Swiss Grid",
+            group: "THEME",
+            onSelect: () => setStageTheme("swiss"),
+          },
+          {
+            id: "export",
+            label: "Export DIN √2 Poster SVG",
+            group: "EXPORT",
+            onSelect: exportStageSvg,
+          },
         ]}
       />
     </div>

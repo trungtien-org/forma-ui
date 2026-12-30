@@ -109,6 +109,7 @@ import {
   ToggleGroupItem,
   Tooltip,
   useFormaToast,
+  writeClipboardText,
 } from "@trungtien-org/forma-ui";
 import type { ShowcaseItem } from "./types";
 
@@ -234,65 +235,159 @@ function FormaProviderScopedDemo() {
   );
 }
 
+function escapeDemoXml(str: string): string {
+  return str
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function downloadLocalSvg(filename: string, svgMarkup: string): { ok: boolean; bytes: number } {
+  try {
+    const blob = new Blob([svgMarkup], { type: "image/svg+xml;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+    return { ok: true, bytes: svgMarkup.length };
+  } catch {
+    return { ok: false, bytes: 0 };
+  }
+}
+
 function ButtonDemo() {
-  const [lastVariant, setLastVariant] = React.useState<string>("none");
-  const [count, setCount] = React.useState(0);
-  const trigger = (name: string) => {
-    setLastVariant(name);
-    setCount((c) => c + 1);
-  };
+  const [items, setItems] = React.useState<string[]>(["01 · Swiss Sheet", "02 · Bauhaus Plate"]);
+  const [compact, setCompact] = React.useState(false);
+  const [showGrid, setShowGrid] = React.useState(false);
+  const [accentIdx, setAccentIdx] = React.useState(0);
+  const tags = ["DIN A2", "12-COL", "4PX BASE"];
+
   return (
     <div className="flex flex-col gap-3">
       <div className="flex flex-wrap gap-2">
-        <Button variant="primary" shortcut="↵" onClick={() => trigger("primary")}>Primary</Button>
-        <Button variant="secondary" onClick={() => trigger("secondary")}>Secondary</Button>
-        <Button variant="outline" onClick={() => trigger("outline")}>Outline</Button>
-        <Button variant="tertiary" onClick={() => trigger("tertiary")}>Tertiary</Button>
-        <Button variant="danger" onClick={() => trigger("danger")}>Danger</Button>
-        <Button variant="ghost" onClick={() => trigger("ghost")}>Ghost</Button>
+        <Button
+          variant="primary"
+          onClick={() =>
+            setItems((prev) => [
+              ...prev,
+              `${String(prev.length + 1).padStart(2, "0")} · Specimen ${prev.length + 1}`,
+            ])
+          }
+        >
+          Primary (+Item)
+        </Button>
+        <Button variant="secondary" onClick={() => setCompact((v) => !v)}>
+          Secondary ({compact ? "Expand" : "Compact"})
+        </Button>
+        <Button variant="outline" onClick={() => setShowGrid((v) => !v)}>
+          Outline ({showGrid ? "Hide Grid" : "Grid"})
+        </Button>
+        <Button variant="tertiary" onClick={() => setAccentIdx((i) => (i + 1) % tags.length)}>
+          Tertiary ({tags[accentIdx]})
+        </Button>
+        <Button
+          variant="danger"
+          disabled={items.length === 0}
+          onClick={() => setItems((prev) => prev.slice(0, -1))}
+        >
+          Danger (Remove)
+        </Button>
+        <Button
+          variant="ghost"
+          onClick={() => {
+            setItems(["01 · Swiss Sheet", "02 · Bauhaus Plate"]);
+            setCompact(false);
+            setShowGrid(false);
+            setAccentIdx(0);
+          }}
+        >
+          Ghost (Reset)
+        </Button>
       </div>
-      <div className="flex flex-wrap items-center justify-between gap-2 forma-mono text-xs text-[var(--forma-muted)]">
-        <span data-testid="button-demo-status">
-          Triggered: <strong className="text-[var(--forma-fg)]">{lastVariant}</strong> ({count})
-        </span>
-        {count > 0 ? (
-          <button
-            type="button"
-            onClick={() => {
-              setLastVariant("none");
-              setCount(0);
-            }}
-            className="cursor-pointer font-semibold text-[var(--forma-accent)] hover:underline"
-          >
-            Reset
-          </button>
-        ) : null}
+
+      <div
+        data-testid="button-demo-stage"
+        data-compact={String(compact)}
+        data-grid={String(showGrid)}
+        className="border border-[var(--forma-border-subtle)] bg-[var(--forma-surface)] p-3 flex flex-col gap-2"
+        style={
+          showGrid
+            ? {
+                backgroundImage:
+                  "linear-gradient(to right, rgba(225,37,27,0.16) 1px, transparent 1px)",
+                backgroundSize: "25% 100%",
+              }
+            : undefined
+        }
+      >
+        <div className="flex items-center justify-between text-xs forma-mono text-[var(--forma-muted)]">
+          <span>STAGE ITEMS ({items.length})</span>
+          <Badge variant="outline">{tags[accentIdx]}</Badge>
+        </div>
+        {items.length === 0 ? (
+          <div className="forma-mono text-xs text-[var(--forma-muted)]">Stage empty — click Primary (+Item) or Ghost (Reset).</div>
+        ) : (
+          <ul className={`list-none m-0 p-0 grid ${compact ? "grid-cols-2 gap-1" : "grid-cols-1 gap-1.5"}`}>
+            {items.map((label) => (
+              <li
+                key={label}
+                className="forma-mono border border-[var(--forma-border-subtle)] bg-[var(--forma-bg)] px-2 py-1 text-xs text-[var(--forma-fg)]"
+              >
+                {label}
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
     </div>
   );
 }
 
 function HoldButtonDemo() {
-  const [purges, setPurges] = React.useState(0);
+  const INITIAL_CACHE = ["cache-zrh.json", "cache-bsl.json", "cache-sgn.json"];
+  const [cacheItems, setCacheItems] = React.useState<string[]>(INITIAL_CACHE);
   return (
-    <div className="flex flex-wrap items-center gap-3">
-      <HoldButton durationMs={700} onConfirm={() => setPurges((n) => n + 1)}>
-        HOLD 0.7s TO PURGE
-      </HoldButton>
-      <span className="forma-mono text-xs text-[var(--forma-muted)]" data-testid="hold-demo-status">
-        {purges === 0
-          ? "Press & hold mouse/touch or Space"
-          : `Confirmed locally (${purges}×)`}
-      </span>
-      {purges > 0 ? (
-        <button
-          type="button"
-          onClick={() => setPurges(0)}
-          className="forma-mono cursor-pointer text-xs font-semibold text-[var(--forma-accent)] hover:underline"
+    <div className="flex flex-col gap-3">
+      <div className="flex flex-wrap items-center gap-3">
+        <HoldButton
+          durationMs={700}
+          disabled={cacheItems.length === 0}
+          onConfirm={() => setCacheItems([])}
         >
-          Reset
-        </button>
-      ) : null}
+          HOLD 0.7s TO PURGE ({cacheItems.length})
+        </HoldButton>
+        {cacheItems.length === 0 ? (
+          <Button size="sm" variant="outline" onClick={() => setCacheItems(INITIAL_CACHE)}>
+            Restore 3 demo items
+          </Button>
+        ) : (
+          <span className="forma-mono text-xs text-[var(--forma-muted)]">
+            Press &amp; hold mouse/touch or Space
+          </span>
+        )}
+      </div>
+      <div
+        data-testid="hold-demo-cache"
+        className="flex flex-wrap gap-1.5 forma-mono text-xs"
+      >
+        {cacheItems.length === 0 ? (
+          <span className="text-[var(--forma-success)] font-semibold">✓ Demo cache purged (0 items)</span>
+        ) : (
+          cacheItems.map((f) => (
+            <span
+              key={f}
+              className="border border-[var(--forma-border-subtle)] bg-[var(--forma-surface)] px-2 py-0.5 text-[var(--forma-fg)]"
+            >
+              {f}
+            </span>
+          ))
+        )}
+      </div>
     </div>
   );
 }
@@ -300,10 +395,10 @@ function HoldButtonDemo() {
 function IconButtonDemo() {
   const [tool, setTool] = React.useState<"grid" | "terminal" | "cross">("grid");
   return (
-    <div className="flex flex-wrap items-center gap-3">
+    <div className="flex flex-col gap-3">
       <div className="flex items-center gap-2">
         <IconButton
-          label="Grid overlay"
+          label="Grid view"
           aria-pressed={tool === "grid"}
           variant={tool === "grid" ? "primary" : "outline"}
           onClick={() => setTool("grid")}
@@ -311,7 +406,7 @@ function IconButtonDemo() {
           <ColumnsIcon size={16} />
         </IconButton>
         <IconButton
-          label="Terminal"
+          label="Terminal view"
           aria-pressed={tool === "terminal"}
           variant={tool === "terminal" ? "primary" : "outline"}
           onClick={() => setTool("terminal")}
@@ -319,7 +414,7 @@ function IconButtonDemo() {
           <TerminalIcon size={16} />
         </IconButton>
         <IconButton
-          label="Swiss cross"
+          label="Emblem view"
           aria-pressed={tool === "cross"}
           variant={tool === "cross" ? "primary" : "outline"}
           onClick={() => setTool("cross")}
@@ -327,25 +422,62 @@ function IconButtonDemo() {
           <SwissCrossIcon size={16} />
         </IconButton>
       </div>
-      <span className="forma-mono text-xs text-[var(--forma-muted)]">
-        Active tool: <strong className="text-[var(--forma-fg)] uppercase">{tool}</strong>
-      </span>
+      <div className="border border-[var(--forma-border-subtle)] bg-[var(--forma-surface)] p-3 text-xs">
+        {tool === "grid" ? (
+          <div className="grid grid-cols-4 gap-1.5 forma-mono text-center">
+            {["C1", "C2", "C3", "C4"].map((c) => (
+              <div key={c} className="bg-[var(--forma-surface-alt)] py-1.5 font-semibold">{c}</div>
+            ))}
+          </div>
+        ) : tool === "terminal" ? (
+          <div className="forma-mono text-[var(--forma-fg)]">$ forma inspect --cols 12 --unit 4px</div>
+        ) : (
+          <div className="flex items-center justify-center gap-2 forma-mono font-bold text-[var(--forma-accent)]">
+            <SwissCrossIcon size={16} />
+            <span>SWISS REGISTRATION MARK</span>
+          </div>
+        )}
+      </div>
     </div>
   );
 }
 
 function ToggleGroupDemo() {
   const [val, setVal] = React.useState<string[]>(["grid"]);
+  const mode = val[0] ?? "grid";
+  const rows = [
+    { code: "01", name: "Swiss Grid", ratio: "1:1.414" },
+    { code: "02", name: "Bauhaus", ratio: "Triad" },
+    { code: "03", name: "Terminal TUI", ratio: "Mono" },
+  ];
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3">
+    <div className="flex flex-col gap-3">
       <ToggleGroup value={val} onValueChange={(next) => setVal(next.length ? next : ["grid"])}>
         <ToggleGroupItem value="grid">GRID</ToggleGroupItem>
         <ToggleGroupItem value="list">LIST</ToggleGroupItem>
         <ToggleGroupItem value="tui">TUI</ToggleGroupItem>
       </ToggleGroup>
-      <span className="forma-mono text-xs text-[var(--forma-muted)]">
-        Mode: <strong className="text-[var(--forma-fg)] uppercase">{val[0]}</strong>
-      </span>
+      <div
+        className={
+          mode === "grid"
+            ? "grid grid-cols-3 gap-2"
+            : "flex flex-col gap-1"
+        }
+      >
+        {rows.map((r) => (
+          <div
+            key={r.code}
+            className={
+              mode === "tui"
+                ? "forma-mono border border-dashed border-[var(--forma-border)] bg-[var(--forma-bg)] px-2.5 py-1 text-xs flex justify-between"
+                : "border border-[var(--forma-border-subtle)] bg-[var(--forma-surface)] p-2 text-xs flex justify-between gap-2"
+            }
+          >
+            <span className="font-semibold">{mode === "tui" ? `[${r.code}] ${r.name}` : r.name}</span>
+            <span className="forma-mono text-[var(--forma-muted)]">{r.ratio}</span>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }
@@ -420,14 +552,17 @@ function FormFieldValidationDemo() {
 function RadioGroupDemo() {
   const [ratio, setRatio] = React.useState("din");
   return (
-    <div className="flex flex-col gap-2.5">
+    <div className="flex flex-wrap items-center justify-between gap-4">
       <RadioGroup value={ratio} onValueChange={(v) => setRatio(String(v))}>
         <RadioItem value="din" label="DIN ISO 216 (1 : 1.414)" description="Swiss poster ratio" />
         <RadioItem value="phi" label="Golden Section (1 : 1.618)" description="Harmonic balance" />
       </RadioGroup>
-      <span className="forma-mono text-xs text-[var(--forma-muted)]">
-        Selected ratio: <strong className="text-[var(--forma-fg)] uppercase">{ratio}</strong>
-      </span>
+      <div
+        className="border border-[var(--forma-border)] bg-[var(--forma-surface-alt)] flex items-center justify-center forma-mono text-[11px] font-bold text-[var(--forma-fg)] w-24 transition-all"
+        style={{ aspectRatio: ratio === "din" ? "1 / 1.414" : "1 / 1.618" }}
+      >
+        {ratio === "din" ? "1 : 1.414" : "1 : 1.618"}
+      </div>
     </div>
   );
 }
@@ -554,87 +689,260 @@ function DialogDemo() {
 }
 
 function AlertDialogDemo() {
-  const [state, setState] = React.useState<"idle" | "confirmed">("idle");
+  const [accentHex, setAccentHex] = React.useState("#1d4ed8");
+  const isModified = accentHex !== "#e1251b";
   return (
-    <div className="flex flex-wrap items-center gap-3">
-      <AlertDialog>
-        <AlertDialogTrigger render={<Button size="sm" variant="danger" />}>
-          Open AlertDialog
-        </AlertDialogTrigger>
-        <AlertDialogContent
-          title="Reset workspace tokens? (Local Demo)"
-          description="Confirms destructive local demo state only; no server data is affected."
-          onConfirm={() => setState("confirmed")}
-        />
-      </AlertDialog>
-      <span className="forma-mono text-xs text-[var(--forma-muted)]" data-testid="alert-dialog-status">
-        {state === "confirmed" ? "✓ Reset confirmed locally" : "Awaiting confirmation"}
-      </span>
-      {state === "confirmed" ? (
-        <button
-          type="button"
-          onClick={() => setState("idle")}
-          className="forma-mono cursor-pointer text-xs font-semibold text-[var(--forma-accent)] hover:underline"
-        >
-          Reset
-        </button>
-      ) : null}
+    <div className="flex flex-col gap-3">
+      <div
+        data-testid="alert-dialog-token-box"
+        data-token-value={accentHex}
+        className="flex flex-wrap items-center justify-between gap-2 border border-[var(--forma-border-subtle)] bg-[var(--forma-surface)] px-3 py-2 text-xs forma-mono"
+      >
+        <span className="inline-flex items-center gap-2">
+          <span
+            aria-hidden="true"
+            className="inline-block h-3.5 w-3.5 border border-[var(--forma-border)]"
+            style={{ backgroundColor: accentHex }}
+          />
+          <span>--demo-accent: {accentHex}</span>
+        </span>
+        <Badge variant={isModified ? "accent" : "outline"}>
+          {isModified ? "MODIFIED" : "DEFAULT"}
+        </Badge>
+      </div>
+      <div className="flex flex-wrap items-center gap-2">
+        <AlertDialog>
+          <AlertDialogTrigger render={<Button size="sm" variant="danger" disabled={!isModified} />}>
+            Reset Token
+          </AlertDialogTrigger>
+          <AlertDialogContent
+            title="Reset demo accent token? (Local Demo)"
+            description="Restores --demo-accent from #1d4ed8 back to the default Swiss Signal Red #e1251b."
+            onConfirm={() => setAccentHex("#e1251b")}
+          />
+        </AlertDialog>
+        {!isModified ? (
+          <Button size="sm" variant="outline" onClick={() => setAccentHex("#1d4ed8")}>
+            Modify Token (#1d4ed8)
+          </Button>
+        ) : null}
+      </div>
     </div>
   );
 }
 
 function DropdownMenuDemo() {
-  const [lastAction, setLastAction] = React.useState("None");
+  const [stageTitle, setStageTitle] = React.useState("Zürich Grid 01");
+  const [gridOn, setGridOn] = React.useState(false);
+  const [exportNote, setExportNote] = React.useState<{ ok: boolean; text: string } | null>(null);
+
+  const handleExportSvg = () => {
+    const svg = `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 297" width="420" height="297">\n  <rect width="420" height="297" fill="#ffffff"/>\n  <rect x="16" y="16" width="388" height="265" fill="none" stroke="#111111" stroke-width="2"/>\n  <text x="32" y="64" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="700" fill="#e1251b">DIN SPECIMEN · GRID ${gridOn ? "ON" : "OFF"}</text>\n  <text x="32" y="132" font-family="Space Grotesk, Be Vietnam Pro, sans-serif" font-size="30" font-weight="700" fill="#0e0e0e">${escapeDemoXml(stageTitle)}</text>\n</svg>`;
+    const res = downloadLocalSvg("forma-dropdown-specimen.svg", svg);
+    setExportNote(
+      res.ok
+        ? { ok: true, text: `Exported forma-dropdown-specimen.svg (${res.bytes} bytes)` }
+        : { ok: false, text: "Export failed in this browser." },
+    );
+  };
+
+  const handleReset = () => {
+    setStageTitle("Zürich Grid 01");
+    setGridOn(false);
+    setExportNote(null);
+  };
+
   return (
-    <div className="flex flex-wrap items-center gap-3">
-      <DropdownMenu>
-        <DropdownMenuTrigger render={<Button size="sm" variant="outline" />}>
-          Actions Menu ▾
-        </DropdownMenuTrigger>
-        <DropdownMenuContent>
-          <DropdownMenuItem shortcut="⌘E" onClick={() => setLastAction("Export DIN SVG")}>
-            Export DIN SVG
-          </DropdownMenuItem>
-          <DropdownMenuItem shortcut="G" onClick={() => setLastAction("Toggle Grid")}>
-            Toggle Grid
-          </DropdownMenuItem>
-          <DropdownMenuSeparator />
-          <DropdownMenuItem danger shortcut="⌫" onClick={() => setLastAction("Reset Stage")}>
-            Reset Stage
-          </DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
-      <span className="forma-mono text-xs text-[var(--forma-muted)]" data-testid="dropdown-demo-status">
-        Last: <strong className="text-[var(--forma-fg)]">{lastAction}</strong>
-      </span>
+    <div className="flex flex-col gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <Input
+          aria-label="Dropdown stage title"
+          value={stageTitle}
+          onChange={(e) => setStageTitle(e.target.value)}
+          className="max-w-[220px]"
+        />
+        <DropdownMenu>
+          <DropdownMenuTrigger render={<Button size="sm" variant="outline" />}>
+            Stage Actions ▾
+          </DropdownMenuTrigger>
+          <DropdownMenuContent>
+            <DropdownMenuItem onClick={handleExportSvg}>
+              Export DIN SVG
+            </DropdownMenuItem>
+            <DropdownMenuItem onClick={() => setGridOn((g) => !g)}>
+              {gridOn ? "Hide 12-Col Grid" : "Toggle 12-Col Grid"}
+            </DropdownMenuItem>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem danger onClick={handleReset}>
+              Reset Stage
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </div>
+
+      {/* Real mini specimen stage modified directly by menu actions */}
+      <div
+        data-testid="dropdown-stage"
+        data-grid-active={String(gridOn)}
+        className="border border-[var(--forma-border)] bg-[var(--forma-surface)] p-4 flex flex-col gap-1.5"
+        style={
+          gridOn
+            ? {
+                backgroundImage:
+                  "linear-gradient(to right, rgba(225,37,27,0.22) 1px, transparent 1px)",
+                backgroundSize: "calc(100% / 12) 100%",
+              }
+            : undefined
+        }
+      >
+        <div className="flex items-center justify-between forma-mono text-[11px]">
+          <span className="font-bold text-[var(--forma-accent)]">SPECIMEN STAGE</span>
+          <span className="text-[var(--forma-muted)]">GRID: {gridOn ? "12-COL ON" : "OFF"}</span>
+        </div>
+        <div className="forma-display text-lg font-bold text-[var(--forma-fg)]">
+          {stageTitle || "Zürich Grid 01"}
+        </div>
+      </div>
+
+      {exportNote ? (
+        <div
+          data-testid="dropdown-export-status"
+          role={exportNote.ok ? "status" : "alert"}
+          className={`forma-mono text-xs font-semibold ${exportNote.ok ? "text-[var(--forma-success)]" : "text-[var(--forma-danger)]"}`}
+        >
+          {exportNote.ok ? "✓ " : "! "}
+          {exportNote.text}
+        </div>
+      ) : null}
     </div>
   );
 }
 
 function ContextMenuDemo() {
-  const [lastAction, setLastAction] = React.useState("Right-click or Shift+F10");
+  const SPECIMENS = [
+    { id: "01", label: "01 · Swiss Raster", jsx: `<SwissGridSystem columns={12} code="01 · SWISS" />` },
+    { id: "02", label: "02 · Bauhaus Triad", jsx: `<BauhausBadgeMatrix cells={triadCells} />` },
+  ];
+  const [selectedId, setSelectedId] = React.useState<string | null>("01");
+  const [gridOn, setGridOn] = React.useState(false);
+  const [copyState, setCopyState] = React.useState<{ kind: "idle" | "ok" | "error"; msg: string }>({
+    kind: "idle",
+    msg: "",
+  });
+  const timerRef = React.useRef<number | null>(null);
+
+  React.useEffect(() => {
+    return () => {
+      if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+    };
+  }, []);
+
+  const selectedItem = SPECIMENS.find((s) => s.id === selectedId) ?? null;
+
+  const handleCopySelected = async () => {
+    if (timerRef.current !== null) {
+      window.clearTimeout(timerRef.current);
+      timerRef.current = null;
+    }
+    if (!selectedItem) {
+      setCopyState({ kind: "error", msg: "Select a specimen first before copying JSX." });
+      return;
+    }
+    const ok = await writeClipboardText(selectedItem.jsx);
+    if (!ok) {
+      setCopyState({ kind: "error", msg: "Clipboard unavailable — select JSX manually or retry." });
+      return;
+    }
+    setCopyState({ kind: "ok", msg: `Copied JSX for ${selectedItem.label}` });
+    timerRef.current = window.setTimeout(() => {
+      timerRef.current = null;
+      setCopyState({ kind: "idle", msg: "" });
+    }, 2000);
+  };
+
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex flex-col gap-3">
       <ContextMenu>
         <ContextMenuTrigger>
-          <div className="forma-panel forma-mono cursor-context-menu border border-dashed border-[var(--forma-border)] px-4 py-4 text-center text-xs font-bold uppercase text-[var(--forma-muted)]">
-            RIGHT-CLICK INSIDE THIS SWISS ZONE
+          <div
+            tabIndex={0}
+            data-testid="context-stage"
+            data-grid-active={String(gridOn)}
+            data-selected-item={selectedId ?? "none"}
+            className="cursor-context-menu border border-dashed border-[var(--forma-border)] bg-[var(--forma-surface)] p-4 flex flex-col gap-2.5 focus-visible:outline-2 focus-visible:outline-[var(--forma-focus-ring)]"
+            style={
+              gridOn
+                ? {
+                    backgroundImage:
+                      "linear-gradient(to right, rgba(225,37,27,0.2) 1px, transparent 1px)",
+                    backgroundSize: "calc(100% / 12) 100%",
+                  }
+                : undefined
+            }
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2 forma-mono text-[11px] text-[var(--forma-muted)]">
+              <span>RIGHT-CLICK OR SHIFT+F10 FOR MENU</span>
+              <span>GRID: {gridOn ? "ON" : "OFF"} · SEL: {selectedId ?? "NONE"}</span>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              {SPECIMENS.map((item) => {
+                const isSel = selectedId === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    aria-pressed={isSel}
+                    onClick={() => setSelectedId(item.id)}
+                    className={
+                      isSel
+                        ? "cursor-pointer border border-[var(--forma-border)] bg-[var(--forma-accent)] px-3 py-2 text-left forma-mono text-xs font-bold text-[var(--forma-accent-fg)]"
+                        : "cursor-pointer border border-[var(--forma-border-subtle)] bg-[var(--forma-bg)] px-3 py-2 text-left forma-mono text-xs font-medium text-[var(--forma-fg)]"
+                    }
+                  >
+                    {item.label}
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </ContextMenuTrigger>
         <ContextMenuContent>
-          <ContextMenuItem shortcut="⌘C" onClick={() => setLastAction("Copied JSX locally")}>
-            Copy Component JSX
+          <ContextMenuItem onClick={handleCopySelected}>
+            Copy Selected JSX
           </ContextMenuItem>
-          <ContextMenuItem shortcut="G" onClick={() => setLastAction("Inspecting 12-Col Grid")}>
-            Inspect 12-Col Grid
+          <ContextMenuItem onClick={() => setGridOn((g) => !g)}>
+            {gridOn ? "Hide Grid Overlay" : "Toggle Grid Overlay"}
           </ContextMenuItem>
           <ContextMenuSeparator />
-          <ContextMenuItem danger shortcut="⌫" onClick={() => setLastAction("Selection cleared")}>
+          <ContextMenuItem danger onClick={() => setSelectedId(null)}>
             Clear Selection
           </ContextMenuItem>
         </ContextMenuContent>
       </ContextMenu>
-      <span className="forma-mono text-xs text-[var(--forma-muted)]">{lastAction}</span>
+
+      {/* Mobile/touch accessible mirror actions so touch users can also trigger without right-click */}
+      <div className="flex flex-wrap items-center gap-2 text-xs">
+        <Button size="sm" variant="outline" onClick={handleCopySelected}>
+          Copy JSX
+        </Button>
+        <Button size="sm" variant="outline" onClick={() => setGridOn((g) => !g)}>
+          {gridOn ? "Hide Grid" : "Toggle Grid"}
+        </Button>
+        <Button size="sm" variant="ghost" onClick={() => setSelectedId(null)}>
+          Clear Selection
+        </Button>
+      </div>
+
+      {copyState.kind !== "idle" ? (
+        <div
+          data-testid="context-copy-status"
+          role={copyState.kind === "error" ? "alert" : "status"}
+          className={`forma-mono text-xs font-semibold ${copyState.kind === "error" ? "text-[var(--forma-danger)]" : "text-[var(--forma-success)]"}`}
+        >
+          {copyState.kind === "error" ? "! " : "✓ "}
+          {copyState.msg}
+        </div>
+      ) : null}
     </div>
   );
 }

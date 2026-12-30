@@ -8,7 +8,7 @@
  * registryDependencies="forma-provider"
  */
 import * as React from "react";
-import { cn } from "../lib/cn";
+import { cn, writeClipboardText } from "../lib/cn";
 import { useForma } from "../provider/FormaProvider";
 
 export interface PromptTemplateItem {
@@ -42,8 +42,8 @@ const DEFAULT_PROMPTS: PromptTemplateItem[] = [
     id: "p3",
     code: "PRM-03",
     category: "AUDIT",
-    title: "WCAG AAA Contrast & Vietnamese Audit",
-    prompt: "Audit all Light/Dark movement tokens for WCAG contrast >= 7:1 and verify Vietnamese diacritic legibility at 11px–64px.",
+    title: "Contrast & Vietnamese Diacritic Audit",
+    prompt: "Audit all Light/Dark movement tokens for strong readability and verify Vietnamese diacritic legibility at 11px–64px.",
   },
 ];
 
@@ -56,6 +56,14 @@ export function PromptLibrary({
   const [query, setQuery] = React.useState("");
   const [category, setCategory] = React.useState<string>("ALL");
   const [copiedId, setCopiedId] = React.useState<string | null>(null);
+  const [errorId, setErrorId] = React.useState<string | null>(null);
+  const timerRef = React.useRef<number | null>(null);
+
+  React.useEffect(() => {
+    return () => {
+      if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+    };
+  }, []);
 
   const categories = React.useMemo(
     () => ["ALL", ...Array.from(new Set(items.map((i) => i.category)))],
@@ -76,14 +84,23 @@ export function PromptLibrary({
   }, [items, query, category]);
 
   const copyPrompt = async (item: PromptTemplateItem) => {
-    playSound("confirm");
-    try {
-      await navigator.clipboard?.writeText(item.prompt);
-    } catch {
-      // ignore
+    if (timerRef.current !== null) {
+      window.clearTimeout(timerRef.current);
+      timerRef.current = null;
     }
+    setErrorId(null);
+    const ok = await writeClipboardText(item.prompt);
+    if (!ok) {
+      setCopiedId(null);
+      setErrorId(item.id);
+      return;
+    }
+    playSound("confirm");
     setCopiedId(item.id);
-    window.setTimeout(() => setCopiedId(null), 1500);
+    timerRef.current = window.setTimeout(() => {
+      timerRef.current = null;
+      setCopiedId(null);
+    }, 1500);
   };
 
   return (
@@ -142,12 +159,24 @@ export function PromptLibrary({
                 onClick={() => copyPrompt(item)}
                 className="forma-interactive forma-mono bg-[var(--forma-surface-alt)] px-2.5 py-1 text-[11px] font-bold uppercase text-[var(--forma-fg)]"
               >
-                {copiedId === item.id ? "COPIED ✓" : "COPY PROMPT"}
+                {copiedId === item.id
+                  ? "COPIED ✓"
+                  : errorId === item.id
+                    ? "RETRY COPY"
+                    : "COPY PROMPT"}
               </button>
             </div>
             <p className="forma-mono bg-[var(--forma-bg)] border border-[var(--forma-border-subtle)] px-3 py-2 text-[11px] text-[var(--forma-muted)] leading-relaxed">
               {item.prompt}
             </p>
+            {errorId === item.id ? (
+              <span
+                role="alert"
+                className="forma-mono text-[11px] font-semibold text-[var(--forma-danger)]"
+              >
+                Clipboard unavailable — select prompt text above to copy manually or retry.
+              </span>
+            ) : null}
           </div>
         ))}
       </div>

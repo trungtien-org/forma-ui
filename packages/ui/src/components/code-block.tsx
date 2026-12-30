@@ -8,7 +8,7 @@
  * registryDependencies="forma-provider"
  */
 import * as React from "react";
-import { cn } from "../lib/cn";
+import { cn, writeClipboardText } from "../lib/cn";
 
 export interface CodeBlockProps {
   code: string;
@@ -26,18 +26,35 @@ export function CodeBlock({
   className,
 }: CodeBlockProps) {
   const [copied, setCopied] = React.useState(false);
+  const [copyError, setCopyError] = React.useState<string | null>(null);
   const [hasCopiedOnce, setHasCopiedOnce] = React.useState(false);
+  const timerRef = React.useRef<number | null>(null);
   const lines = code.replace(/\n$/, "").split("\n");
 
+  React.useEffect(() => {
+    return () => {
+      if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+    };
+  }, []);
+
   const handleCopy = async () => {
-    try {
-      await navigator.clipboard?.writeText(code);
-    } catch {
-      // Clipboard unavailable in restricted context
+    if (timerRef.current !== null) {
+      window.clearTimeout(timerRef.current);
+      timerRef.current = null;
+    }
+    setCopyError(null);
+    const ok = await writeClipboardText(code);
+    if (!ok) {
+      setCopied(false);
+      setCopyError("Clipboard unavailable — select code to copy manually or retry.");
+      return;
     }
     setHasCopiedOnce(true);
     setCopied(true);
-    window.setTimeout(() => setCopied(false), 1800);
+    timerRef.current = window.setTimeout(() => {
+      timerRef.current = null;
+      setCopied(false);
+    }, 1800);
   };
 
   return (
@@ -59,7 +76,7 @@ export function CodeBlock({
               )}
               aria-hidden={copied || undefined}
             >
-              COPY
+              {copyError ? "RETRY COPY" : "COPY"}
             </span>
             <span
               className={cn(
@@ -76,6 +93,14 @@ export function CodeBlock({
           {copied ? "Copied code to clipboard" : ""}
         </span>
       </div>
+      {copyError ? (
+        <div
+          role="alert"
+          className="forma-mono border-b border-[var(--forma-border-subtle)] bg-[var(--forma-surface-alt)] px-3 py-1.5 text-[11px] font-semibold text-[var(--forma-danger)]"
+        >
+          {copyError}
+        </div>
+      ) : null}
       <pre className="forma-mono overflow-x-auto p-3.5 text-xs leading-relaxed text-[var(--forma-fg)]">
         <code>
           {lines.map((line, idx) => (

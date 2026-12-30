@@ -4,6 +4,7 @@ import {
   Dialog,
   DialogContent,
   DialogTrigger,
+  writeClipboardText,
 } from "@trungtien-org/forma-ui";
 import type { Locale } from "../i18n";
 import { CATEGORY_LABELS, type ShowcaseItem } from "../data/types";
@@ -27,23 +28,33 @@ export function ShowcaseCard({
 }: ShowcaseCardProps) {
   const [showCode, setShowCode] = React.useState(false);
   const [copiedCmd, setCopiedCmd] = React.useState<"idle" | "ok" | "error">("idle");
+  const timerRef = React.useRef<number | null>(null);
+
+  React.useEffect(() => {
+    return () => {
+      if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+    };
+  }, []);
 
   const shadcnCmd = `npx shadcn@latest add ${REGISTRY_BASE}/${item.slug}.json`;
   const cliCmd = `node packages/cli/dist/index.js add ${item.slug}`;
   const catLabel = CATEGORY_LABELS[item.category][locale];
 
   const copyShadcn = async () => {
-    let ok = false;
-    try {
-      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
-        await navigator.clipboard.writeText(shadcnCmd);
-        ok = true;
-      }
-    } catch {
-      ok = false;
+    if (timerRef.current !== null) {
+      window.clearTimeout(timerRef.current);
+      timerRef.current = null;
     }
-    setCopiedCmd(ok ? "ok" : "error");
-    window.setTimeout(() => setCopiedCmd("idle"), 1800);
+    const ok = await writeClipboardText(shadcnCmd);
+    if (!ok) {
+      setCopiedCmd("error");
+      return;
+    }
+    setCopiedCmd("ok");
+    timerRef.current = window.setTimeout(() => {
+      timerRef.current = null;
+      setCopiedCmd("idle");
+    }, 1800);
   };
 
   return (

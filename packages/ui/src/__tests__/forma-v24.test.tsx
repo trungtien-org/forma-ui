@@ -2,8 +2,10 @@ import { describe, it, expect, vi, afterEach } from "vitest";
 import { render, screen, fireEvent, act } from "@testing-library/react";
 import {
   AvatarGroup,
+  CodeBlock,
   CopyField,
   EmptyState,
+  ExportPanel,
   FormaProvider,
   GeometricRating,
   GridMeter,
@@ -11,6 +13,8 @@ import {
   InlineEdit,
   LayoutRuler,
   NumberStepper,
+  PromptLibrary,
+  SecretField,
   SegmentedControl,
   SplitPane,
   StatusDot,
@@ -423,22 +427,120 @@ describe("Forma UI v2.4 — 12 Micro-Components & Craft Upgrade", () => {
     expect(screen.getByText(/8 cols/)).toBeInTheDocument();
   });
 
-  it("CopyField reports honest error alert instead of fake copied state when clipboard fails", async () => {
+  it("CopyField reports honest error alert instead of fake copied state when clipboard rejects or is unavailable, and stale timer does not mask error", async () => {
+    vi.useFakeTimers();
+    const writeText = vi
+      .fn()
+      .mockResolvedValueOnce(undefined)
+      .mockRejectedValueOnce(new Error("denied"));
     Object.defineProperty(navigator, "clipboard", {
-      value: { writeText: vi.fn().mockRejectedValue(new Error("denied")) },
+      value: { writeText },
       configurable: true,
     });
     const onCopied = vi.fn();
     render(
       <FormaProvider target="self" theme="swiss">
-        <CopyField value="npx shadcn@latest add test" label="FailTest" onCopied={onCopied} />
+        <CopyField
+          value="npx shadcn@latest add test"
+          label="FailTest"
+          copiedDurationMs={1000}
+          onCopied={onCopied}
+        />
+      </FormaProvider>,
+    );
+
+    // 1st click resolves
+    await act(async () => {
+      fireEvent.click(screen.getByRole("button", { name: /copy failtest/i }));
+    });
+    expect(onCopied).toHaveBeenCalledTimes(1);
+
+    // 2nd click rejects before 1st timer expires -> must cancel old timer and keep error alert visible
+    await act(async () => {
+      fireEvent.click(screen.getByRole("button"));
+    });
+    expect(onCopied).toHaveBeenCalledTimes(1);
+    expect(screen.getByRole("alert")).toHaveTextContent(/clipboard unavailable/i);
+
+    // Advancing past old timer must NOT clear the error alert
+    act(() => {
+      vi.advanceTimersByTime(1500);
+    });
+    expect(screen.getByRole("alert")).toHaveTextContent(/clipboard unavailable/i);
+
+    // Unavailable clipboard (undefined) also fails honestly
+    Object.defineProperty(navigator, "clipboard", {
+      value: undefined,
+      configurable: true,
+    });
+    await act(async () => {
+      fireEvent.click(screen.getByRole("button"));
+    });
+    expect(screen.getByRole("alert")).toHaveTextContent(/clipboard unavailable/i);
+  });
+
+  it("CodeBlock, SecretField, ExportPanel & PromptLibrary handle clipboard resolve, reject, and unavailable honestly", async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, "clipboard", {
+      value: { writeText },
+      configurable: true,
+    });
+
+    const { unmount } = render(
+      <FormaProvider target="self" theme="swiss">
+        <CodeBlock code="const x = 1;" filename="sample.ts" />
+        <SecretField label="DEMO TOKEN" defaultValue="demo_sample_1234" />
+        <ExportPanel artifactName="demo" />
+        <PromptLibrary />
+      </FormaProvider>,
+    );
+
+    // Resolve path: verify exact clipboard payloads
+    await act(async () => {
+      fireEvent.click(screen.getAllByRole("button", { name: /^copy$/i })[0]);
+    });
+    expect(writeText).toHaveBeenLastCalledWith("const x = 1;");
+
+    await act(async () => {
+      fireEvent.click(screen.getAllByRole("button", { name: /^copy$/i })[0]);
+    });
+    expect(writeText).toHaveBeenLastCalledWith("demo_sample_1234");
+
+    await act(async () => {
+      fireEvent.click(screen.getByRole("button", { name: /copy snippet/i }));
+    });
+    expect(writeText.mock.calls.at(-1)?.[0]).toContain('--forma-unit: 4px;');
+
+    await act(async () => {
+      fireEvent.click(screen.getAllByRole("button", { name: /copy prompt/i })[0]);
+    });
+    expect(writeText.mock.calls.at(-1)?.[0]).toContain("FormaProvider");
+
+    // Reject path: every component shows real alert and NEVER shows COPIED
+    writeText.mockRejectedValue(new Error("permission denied"));
+    unmount();
+
+    render(
+      <FormaProvider target="self" theme="swiss">
+        <CodeBlock code="const y = 2;" filename="fail.ts" />
+        <SecretField label="DEMO TOKEN 2" defaultValue="demo_sample_5678" />
+        <ExportPanel artifactName="fail" />
+        <PromptLibrary />
       </FormaProvider>,
     );
 
     await act(async () => {
-      fireEvent.click(screen.getByRole("button", { name: /copy failtest/i }));
+      fireEvent.click(screen.getAllByRole("button", { name: /^copy$/i })[0]);
+      fireEvent.click(screen.getAllByRole("button", { name: /^copy$/i })[1]);
+      fireEvent.click(screen.getByRole("button", { name: /copy snippet/i }));
+      fireEvent.click(screen.getAllByRole("button", { name: /copy prompt/i })[0]);
     });
-    expect(onCopied).not.toHaveBeenCalled();
-    expect(screen.getByRole("alert")).toHaveTextContent(/clipboard blocked/i);
+
+    const alerts = screen.getAllByRole("alert");
+    expect(alerts.length).toBeGreaterThanOrEqual(4);
+    for (const el of screen.queryAllByText("COPIED ✓")) {
+      expect(el).toHaveAttribute("aria-hidden", "true");
+    }
+    expect(screen.getAllByRole("button", { name: /retry/i }).length).toBeGreaterThanOrEqual(4);
   });
 });

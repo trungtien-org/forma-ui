@@ -309,12 +309,14 @@ function buildWorkshopSvg({
   const p = getExportPalette(theme, mode);
   const displayFont =
     theme === "tui"
-      ? "IBM Plex Mono, ui-monospace, monospace"
-      : "Space Grotesk, Be Vietnam Pro, system-ui, sans-serif";
+      ? "IBM Plex Mono, Be Vietnam Pro, Noto Sans, ui-monospace, sans-serif"
+      : "Space Grotesk, Be Vietnam Pro, Noto Sans, system-ui, sans-serif";
   const bodyFont =
     theme === "tui"
-      ? "IBM Plex Mono, ui-monospace, monospace"
-      : "Be Vietnam Pro, system-ui, sans-serif";
+      ? "IBM Plex Mono, Be Vietnam Pro, Noto Sans, ui-monospace, sans-serif"
+      : "Be Vietnam Pro, Noto Sans, system-ui, sans-serif";
+  const kickerColor =
+    theme === "brutal" && mode === "light" ? p.fg : p.accent;
 
   const width = 960;
   const height = layout === "stacked" ? 760 : 620;
@@ -377,7 +379,7 @@ function buildWorkshopSvg({
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" role="img" aria-label="${escapeXml(headline)}">
   <rect width="${width}" height="${height}" fill="${p.bg}"/>
   <rect x="24" y="24" width="${width - 48}" height="${height - 48}" fill="none" stroke="${p.border}" stroke-width="${borderWidth}"/>
-  <text x="56" y="72" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="14" font-weight="700" letter-spacing="1.2" fill="${p.accent}">${escapeXml(kicker)}</text>
+  <text x="56" y="72" font-family="IBM Plex Mono, Be Vietnam Pro, Noto Sans, sans-serif" font-size="14" font-weight="700" letter-spacing="1.2" fill="${kickerColor}">${escapeXml(kicker)}</text>
   <text x="${width - 56}" y="72" text-anchor="end" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="14" font-weight="600" fill="${p.muted}">${escapeXml(date)}</text>
   <line x1="56" y1="92" x2="${width - 56}" y2="92" stroke="${p.border}" stroke-width="${borderWidth}"/>
   <text x="${textX}" y="${headlineStartY}" font-family="${displayFont}" font-size="${fontSize}" font-weight="700" fill="${p.fg}">${headlineTspans}</text>
