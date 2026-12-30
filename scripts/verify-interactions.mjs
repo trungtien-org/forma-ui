@@ -161,9 +161,19 @@ async function main() {
 
         const svgOut = path.join(OUT_DIR, `exported-poster-${movement}.svg`);
         fs.writeFileSync(svgOut, svgContent, "utf8");
-        const svgPage = await browser.newPage({ viewport: { width: 960, height: 620 } });
+        const svgPage = await browser.newPage({ viewport: { width: 990, height: 700 } });
         await svgPage.goto(`file://${svgOut}`, { waitUntil: "load" });
         assert.equal(await svgPage.locator("parsererror").count(), 0, `${movement} SVG XML parsererror`);
+        const svgDims = await svgPage.evaluate(() => {
+          const el = document.documentElement;
+          const w = Number(el.getAttribute("width"));
+          const h = Number(el.getAttribute("height"));
+          return { w, h, ratio: Math.max(w, h) / Math.min(w, h) };
+        });
+        assert.ok(
+          Math.abs(svgDims.ratio - Math.SQRT2) < 0.005,
+          `${movement} SVG ratio ${svgDims.ratio.toFixed(5)} must match DIN ISO 216 √2 (${Math.SQRT2.toFixed(5)})`,
+        );
         const bounds = await svgPage.evaluate(() => {
           const texts = Array.from(document.querySelectorAll("text"));
           let maxRight = 0;
@@ -175,12 +185,57 @@ async function main() {
           }
           return { maxRight: Math.round(maxRight), maxBottom: Math.round(maxBottom) };
         });
-        assert.ok(bounds.maxRight <= 944, `${movement} SVG text overflows right edge: ${bounds.maxRight}px > 944px`);
-        assert.ok(bounds.maxBottom <= 605, `${movement} SVG text overflows bottom edge: ${bounds.maxBottom}px > 605px`);
+        assert.ok(bounds.maxRight <= svgDims.w - 24, `${movement} SVG text overflows right edge: ${bounds.maxRight}px > ${svgDims.w - 24}px`);
+        assert.ok(bounds.maxBottom <= svgDims.h - 24, `${movement} SVG text overflows bottom edge: ${bounds.maxBottom}px > ${svgDims.h - 24}px`);
         await svgPage.screenshot({ path: path.join(OUT_DIR, `exported-svg-${movement}.png`) });
         await svgPage.close();
-        exportedSummary.push({ movement, bytes: svgContent.length, ...bounds });
+        exportedSummary.push({ movement, bytes: svgContent.length, dims: `${svgDims.w}x${svgDims.h}`, ratio: Number(svgDims.ratio.toFixed(5)), ...bounds });
       }
+
+      // Also test unspaced 60-char Vietnamese + <>& string + Portrait Stacked (700x990 √2) -> ZERO silent character truncation!
+      const unspacedToken = "TriểnLãmChữViệtẾỘỮẪ&<LướiKhôngDấuCách>2026FormaPosterSpecimenEnd";
+      await headlineInput.fill(unspacedToken);
+      await page.getByRole("radio", { name: "Xếp dọc" }).click();
+      await page.locator('[data-testid="workshop-movement-swiss"]').click();
+      const [unspacedDl] = await Promise.all([
+        page.waitForEvent("download"),
+        page.locator('[data-testid="poster-export-svg"]').click(),
+      ]);
+      const unspacedSvg = fs.readFileSync(await unspacedDl.path(), "utf8");
+      const unspacedPath = path.join(OUT_DIR, "exported-poster-unspaced-portrait.svg");
+      fs.writeFileSync(unspacedPath, unspacedSvg, "utf8");
+      const uPage = await browser.newPage({ viewport: { width: 700, height: 990 } });
+      await uPage.goto(`file://${unspacedPath}`, { waitUntil: "load" });
+      assert.equal(await uPage.locator("parsererror").count(), 0);
+      const uCheck = await uPage.evaluate((expectedToken) => {
+        const el = document.documentElement;
+        const w = Number(el.getAttribute("width"));
+        const h = Number(el.getAttribute("height"));
+        const rawText = (el.textContent || "").replace(/\s+/g, "");
+        const texts = Array.from(document.querySelectorAll("text"));
+        let maxRight = 0;
+        let maxBottom = 0;
+        for (const t of texts) {
+          const b = t.getBBox();
+          maxRight = Math.max(maxRight, b.x + b.width);
+          maxBottom = Math.max(maxBottom, b.y + b.height);
+        }
+        return {
+          w,
+          h,
+          ratio: Math.max(w, h) / Math.min(w, h),
+          containsFullToken: rawText.includes(expectedToken),
+          hasEllipsis: rawText.includes("…"),
+          maxRight: Math.round(maxRight),
+          maxBottom: Math.round(maxBottom),
+        };
+      }, unspacedToken);
+      assert.ok(Math.abs(uCheck.ratio - Math.SQRT2) < 0.005, `Portrait SVG must be √2, got ${uCheck.ratio}`);
+      assert.equal(uCheck.containsFullToken, true, "Unspaced long string must NOT lose any character in exported SVG");
+      assert.equal(uCheck.hasEllipsis, false, "Exported SVG must NOT silently truncate with ellipsis");
+      assert.ok(uCheck.maxRight <= uCheck.w - 24 && uCheck.maxBottom <= uCheck.h - 24, `Unspaced portrait text out of bounds: ${JSON.stringify(uCheck)}`);
+      await uPage.screenshot({ path: path.join(OUT_DIR, "exported-svg-unspaced-portrait.png") });
+      await uPage.close();
 
       // Verify print media isolates ONLY the poster sheet
       await page.emulateMedia({ media: "print" });
@@ -226,6 +281,7 @@ async function main() {
       ]);
       const svg = fs.readFileSync(await dl.path(), "utf8");
       assert.equal(dl.suggestedFilename(), "forma-dropdown-specimen.svg");
+      assert.ok(svg.includes('width="420" height="297"'), "Dropdown DIN SVG must be exact DIN 420x297 (√2)");
       assert.ok(svg.includes("Basel &amp; &lt;Grid&gt;") && svg.includes("GRID ON"), "Downloaded SVG must reflect edited title & grid state");
 
       // Reset Stage -> restores both title and grid=false
@@ -296,6 +352,7 @@ async function main() {
       ]);
       const svg = fs.readFileSync(await dl.path(), "utf8");
       assert.equal(dl.suggestedFilename(), "forma-command-stage-bauhaus.svg");
+      assert.ok(svg.includes('width="420" height="297"'), "CommandPalette DIN SVG must be exact DIN 420x297 (√2)");
       assert.ok(svg.includes("SCOPED STAGE · BAUHAUS") && svg.includes("GRID: 12-COL ON"));
       return { scopedTheme: "bauhaus", scopedGrid: true, exported: dl.suggestedFilename() };
     });

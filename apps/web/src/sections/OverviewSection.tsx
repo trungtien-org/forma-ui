@@ -44,29 +44,34 @@ function escapeXml(str: string): string {
     .replace(/'/g, "&apos;");
 }
 
-function wrapTextLines(text: string, maxCharsPerLine: number, maxLines: number): string[] {
-  const words = text.trim().split(/\s+/).filter(Boolean);
-  if (words.length === 0) return [""];
+function wrapTextPreserveAll(text: string, maxCharsPerLine: number): string[] {
+  const safeMax = Math.max(8, maxCharsPerLine);
+  const rawWords = text.trim().split(/\s+/).filter(Boolean);
+  if (rawWords.length === 0) return [""];
+
+  const tokens: string[] = [];
+  for (const word of rawWords) {
+    if (word.length <= safeMax) {
+      tokens.push(word);
+    } else {
+      for (let i = 0; i < word.length; i += safeMax) {
+        tokens.push(word.slice(i, i + safeMax));
+      }
+    }
+  }
+
   const lines: string[] = [];
   let current = "";
-
-  for (const word of words) {
-    const candidate = current ? `${current} ${word}` : word;
-    if (candidate.length <= maxCharsPerLine) {
+  for (const token of tokens) {
+    const candidate = current ? `${current} ${token}` : token;
+    if (candidate.length <= safeMax) {
       current = candidate;
     } else {
       if (current) lines.push(current);
-      if (word.length > maxCharsPerLine) {
-        current = word.slice(0, maxCharsPerLine - 1) + "…";
-      } else {
-        current = word;
-      }
-      if (lines.length >= maxLines - 1) break;
+      current = token;
     }
   }
-  if (current && lines.length < maxLines) {
-    lines.push(current);
-  }
+  if (current) lines.push(current);
   return lines;
 }
 
@@ -283,7 +288,10 @@ function buildExportArtworkGroup(theme: FormaTheme, p: ExportPalette): string {
 }
 
 /**
- * Generates a 100% self-contained, XML-escaped exhibition poster SVG (zero nav, toolbar, or grid overlay).
+ * Generates a 100% self-contained, XML-escaped DIN ISO 216 (1 : √2) exhibition poster SVG.
+ * - Landscape (`split` / `art-left`): 990 × 700 (ratio 1.41429 = √2 within 0.005%)
+ * - Portrait (`stacked`): 700 × 990 (ratio 1.41429 = √2 within 0.005%)
+ * - Zero silent text truncation: long unspaced strings wrap cleanly across lines and scale to fit.
  */
 function buildWorkshopSvg({
   kicker,
@@ -318,47 +326,54 @@ function buildWorkshopSvg({
   const kickerColor =
     theme === "brutal" && mode === "light" ? p.fg : p.accent;
 
-  const width = 960;
-  const height = layout === "stacked" ? 760 : 620;
   const isStacked = layout === "stacked";
   const isArtLeft = layout === "art-left";
 
-  const fontSize =
+  // Exact DIN ISO 216 (1 : √2) canvas dimensions
+  const width = isStacked ? 700 : 990;
+  const height = isStacked ? 990 : 700;
+
+  const displayHeadline = theme === "poster" || theme === "tui" ? headline.toUpperCase() : headline;
+
+  // Compute adaptive fontSize + wrapping so 100% of characters fit without ever truncating
+  const availableTextWidth = isStacked ? width - 112 : 476;
+  let fontSize =
     scale === "exhibition"
       ? isStacked
-        ? 54
-        : 46
+        ? 50
+        : 44
       : scale === "compact"
         ? 34
         : isStacked
-          ? 46
+          ? 44
           : 40;
-  const lineHeight = Math.round(fontSize * 1.18);
-  const maxHeadlineChars = isStacked
-    ? scale === "exhibition"
-      ? 26
-      : 32
-    : scale === "exhibition"
-      ? 16
-      : scale === "compact"
-        ? 23
-        : 19;
 
-  const displayHeadline = theme === "poster" || theme === "tui" ? headline.toUpperCase() : headline;
-  const headlineLines = wrapTextLines(displayHeadline, maxHeadlineChars, 4);
-  const subheadLines = wrapTextLines(subhead, isStacked ? 62 : 40, 3);
+  const maxHeadlineHeight = isStacked ? 320 : 290;
+  let maxHeadlineChars = Math.max(10, Math.floor(availableTextWidth / (fontSize * 0.72)));
+  let headlineLines = wrapTextPreserveAll(displayHeadline, maxHeadlineChars);
+  let lineHeight = Math.round(fontSize * 1.18);
 
-  const textX = isArtLeft ? 430 : 56;
-  const headlineStartY = isStacked ? 168 : 194;
+  while (headlineLines.length * lineHeight > maxHeadlineHeight && fontSize > 18) {
+    fontSize -= 2;
+    lineHeight = Math.round(fontSize * 1.18);
+    maxHeadlineChars = Math.max(10, Math.floor(availableTextWidth / (fontSize * 0.72)));
+    headlineLines = wrapTextPreserveAll(displayHeadline, maxHeadlineChars);
+  }
+
+  const subheadChars = Math.max(24, Math.floor(availableTextWidth / (17 * 0.56)));
+  const subheadLines = wrapTextPreserveAll(subhead, subheadChars);
+
+  const textX = isArtLeft ? 454 : 56;
+  const headlineStartY = isStacked ? 168 : 200;
   const subheadStartY = headlineStartY + headlineLines.length * lineHeight + 22;
 
   const artTransform = isStacked
-    ? "translate(320 390) scale(1)"
+    ? "translate(174 560) scale(1.1)"
     : isArtLeft
-      ? "translate(52 162) scale(1.06)"
-      : "translate(568 162) scale(1.06)";
+      ? "translate(54 202) scale(1.08)"
+      : "translate(592 202) scale(1.08)";
 
-  const footerY = height - 64;
+  const footerY = height - 62;
   const borderWidth = theme === "brutal" ? 3 : theme === "bauhaus" || theme === "poster" ? 2 : 1.5;
 
   const headlineTspans = headlineLines
@@ -371,7 +386,16 @@ function buildWorkshopSvg({
   const subheadTspans = subheadLines
     .map(
       (line, idx) =>
-        `<tspan x="${textX}" dy="${idx === 0 ? 0 : 26}">${escapeXml(line)}</tspan>`,
+        `<tspan x="${textX}" dy="${idx === 0 ? 0 : 24}">${escapeXml(line)}</tspan>`,
+    )
+    .join("");
+
+  const venueMaxChars = isStacked ? 28 : 54;
+  const venueLines = wrapTextPreserveAll(venue, venueMaxChars);
+  const venueTspans = venueLines
+    .map(
+      (line, idx) =>
+        `<tspan x="56" dy="${idx === 0 ? 0 : 18}">${escapeXml(line)}</tspan>`,
     )
     .join("");
 
@@ -383,13 +407,13 @@ function buildWorkshopSvg({
   <text x="${width - 56}" y="72" text-anchor="end" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="14" font-weight="600" fill="${p.muted}">${escapeXml(date)}</text>
   <line x1="56" y1="92" x2="${width - 56}" y2="92" stroke="${p.border}" stroke-width="${borderWidth}"/>
   <text x="${textX}" y="${headlineStartY}" font-family="${displayFont}" font-size="${fontSize}" font-weight="700" fill="${p.fg}">${headlineTspans}</text>
-  <text x="${textX}" y="${subheadStartY}" font-family="${bodyFont}" font-size="18" fill="${p.muted}">${subheadTspans}</text>
+  <text x="${textX}" y="${subheadStartY}" font-family="${bodyFont}" font-size="17" fill="${p.muted}">${subheadTspans}</text>
   <g transform="${artTransform}">
     ${buildExportArtworkGroup(theme, p)}
   </g>
-  <line x1="56" y1="${footerY - 26}" x2="${width - 56}" y2="${footerY - 26}" stroke="${p.border}" stroke-width="${borderWidth}"/>
-  <text x="56" y="${footerY}" font-family="${bodyFont}" font-size="14" font-weight="600" fill="${p.fg}">${escapeXml(venue)}</text>
-  <text x="${width - 56}" y="${footerY}" text-anchor="end" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13" font-weight="700" fill="${p.muted}">DIN ISO 216 · ${escapeXml(theme.toUpperCase())}</text>
+  <line x1="56" y1="${footerY - 28}" x2="${width - 56}" y2="${footerY - 28}" stroke="${p.border}" stroke-width="${borderWidth}"/>
+  <text x="56" y="${footerY}" font-family="${bodyFont}" font-size="14" font-weight="600" fill="${p.fg}">${venueTspans}</text>
+  <text x="${width - 56}" y="${footerY}" text-anchor="end" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13" font-weight="700" fill="${p.muted}">DIN ISO 216 · ${width}×${height} (√2) · ${escapeXml(theme.toUpperCase())}</text>
 </svg>`;
 }
 
@@ -945,7 +969,7 @@ export function OverviewSection({
                 }
               >
                 <h1
-                  className={`forma-display font-bold text-[var(--forma-fg)] break-words m-0 ${SCALE_SIZE_CLASS[posterScale]}`}
+                  className={`forma-display font-bold text-[var(--forma-fg)] [overflow-wrap:anywhere] m-0 ${SCALE_SIZE_CLASS[posterScale]}`}
                   style={{ lineHeight: SCALE_LEADING[posterScale] }}
                 >
                   {headline.trim() || t.workshop.defaultHeadline}
