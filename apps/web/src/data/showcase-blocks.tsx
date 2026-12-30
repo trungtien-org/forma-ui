@@ -4,6 +4,7 @@ import {
   AppShell,
   AudioDeck,
   AuthCard,
+  Badge,
   BauhausBadgeMatrix,
   Button,
   CommandPaletteTui,
@@ -17,6 +18,7 @@ import {
   FloatingDock,
   FocusTimer,
   FolderDeck,
+  FormaProvider,
   FullChat,
   IndexTable,
   InteractiveTerminal,
@@ -24,6 +26,7 @@ import {
   Kinetic404,
   KineticHeadline,
   Leaderboard,
+  LayoutRuler,
   MarketingShowcase,
   MetricSpecimen,
   NotificationCenter,
@@ -47,29 +50,119 @@ import {
   Timeline,
   TuiPane,
   TuiStatusBar,
+  TypeScale,
   UptimeHeatmap,
   WeatherGridCard,
   WindowFrame,
+  type FormaTheme,
 } from "@trungtien-org/forma-ui";
 import type { ShowcaseItem } from "./types";
 
 function CommandPaletteDemo() {
   const [open, setOpen] = React.useState(false);
+  const [stageTheme, setStageTheme] = React.useState<FormaTheme>("swiss");
+  const [stageGrid, setStageGrid] = React.useState(false);
+  const [exportStatus, setExportStatus] = React.useState<string | null>(null);
+
+  const exportStageSvg = () => {
+    try {
+      const svg = `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 297" width="420" height="297">\n  <rect width="420" height="297" fill="${stageTheme === "bauhaus" ? "#fbf5e6" : "#ffffff"}"/>\n  <rect x="14" y="14" width="392" height="269" fill="none" stroke="#111111" stroke-width="2"/>\n  <text x="28" y="64" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700" fill="${stageTheme === "bauhaus" ? "#1d4ed8" : "#e1251b"}">SCOPED STAGE · ${stageTheme.toUpperCase()}</text>\n  <text x="28" y="126" font-family="Space Grotesk, sans-serif" font-size="28" font-weight="700" fill="#111111">Command Palette Export</text>\n  <text x="28" y="176" font-family="IBM Plex Mono, monospace" font-size="12" fill="#555555">GRID: ${stageGrid ? "12-COL ON" : "OFF"} · DIN ISO 216 (420×297)</text>\n</svg>`;
+      const filename = `forma-command-stage-${stageTheme}.svg`;
+      const blob = new Blob([svg], { type: "image/svg+xml;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      setExportStatus(`Exported ${filename} (${svg.length} bytes)`);
+    } catch {
+      setExportStatus("Export failed in this browser.");
+    }
+  };
+
   return (
-    <div className="flex flex-wrap items-center gap-3">
-      <Button size="sm" variant="primary" shortcut="⌘K" onClick={() => setOpen(true)}>
-        Launch TUI Command Palette
-      </Button>
-      <span className="forma-mono text-[11px] text-[var(--forma-muted)]">
-        FUZZY SEARCH · KEYBOARD NAV
-      </span>
+    <div className="flex flex-col gap-3">
+      <div className="flex flex-wrap items-center gap-3">
+        <Button size="sm" variant="primary" onClick={() => setOpen(true)}>
+          Launch TUI Command Palette
+        </Button>
+        <span className="forma-mono text-xs text-[var(--forma-muted)]">
+          Controls scoped preview below (zero page side-effects)
+        </span>
+      </div>
+
+      <FormaProvider
+        target="self"
+        theme={stageTheme}
+        mode="light"
+        gridOverlay={stageGrid}
+      >
+        <div
+          data-testid="cmd-palette-stage"
+          data-stage-theme={stageTheme}
+          data-stage-grid={String(stageGrid)}
+          className="forma-frame p-4 flex flex-wrap items-center justify-between gap-3 bg-[var(--forma-surface)]"
+        >
+          <div className="flex flex-col gap-1">
+            <div className="flex items-center gap-2">
+              <Badge variant="accent">{stageTheme.toUpperCase()}</Badge>
+              <Badge variant="outline">GRID: {stageGrid ? "ON" : "OFF"}</Badge>
+            </div>
+            <span className="forma-display text-base font-bold text-[var(--forma-fg)]">
+              Scoped Stage Target ({stageTheme})
+            </span>
+          </div>
+          <Button
+            size="sm"
+            variant="outline"
+            onClick={() => {
+              setStageTheme("swiss");
+              setStageGrid(false);
+              setExportStatus(null);
+            }}
+          >
+            Reset Stage
+          </Button>
+        </div>
+      </FormaProvider>
+
+      {exportStatus ? (
+        <span role="status" className="forma-mono text-xs font-semibold text-[var(--forma-success)]">
+          ✓ {exportStatus}
+        </span>
+      ) : null}
+
       <CommandPaletteTui
         open={open}
         onOpenChange={setOpen}
         commands={[
-          { id: "1", label: "Inspect 12-Column Swiss Grid", group: "GRID", shortcut: "G", onSelect: () => {} },
-          { id: "2", label: "Switch to Bauhaus Dessau", group: "THEME", onSelect: () => {} },
-          { id: "3", label: "Export DIN √2 Poster SVG", group: "EXPORT", shortcut: "⌘E", onSelect: () => {} },
+          {
+            id: "grid",
+            label: stageGrid ? "Hide 12-Column Swiss Grid" : "Inspect 12-Column Swiss Grid",
+            group: "GRID",
+            onSelect: () => setStageGrid((g) => !g),
+          },
+          {
+            id: "bauhaus",
+            label: "Switch to Bauhaus Dessau",
+            group: "THEME",
+            onSelect: () => setStageTheme("bauhaus"),
+          },
+          {
+            id: "swiss",
+            label: "Switch to Swiss Grid",
+            group: "THEME",
+            onSelect: () => setStageTheme("swiss"),
+          },
+          {
+            id: "export",
+            label: "Export DIN √2 Poster SVG",
+            group: "EXPORT",
+            onSelect: exportStageSvg,
+          },
         ]}
       />
     </div>
@@ -194,7 +287,7 @@ export const SHOWCASE_BLOCK_ITEMS: ShowcaseItem[] = [
         items={[
           { label: "SWISS", value: "12-COL", delta: "0PX", tone: "neutral" },
           { label: "BAUHAUS", value: "1925", delta: "TRIAD", tone: "up" },
-          { label: "REGISTRY", value: "104 ITEMS", delta: "100%", tone: "up" },
+          { label: "REGISTRY", value: "119 ITEMS", delta: "100%", tone: "up" },
         ]}
       />
     ),
@@ -211,7 +304,7 @@ export const SHOWCASE_BLOCK_ITEMS: ShowcaseItem[] = [
       <BauhausBadgeMatrix
         cells={[
           { id: "1", shape: "triangle", label: "MOVEMENTS", value: "05×2", caption: "Light & Dark" },
-          { id: "2", shape: "square", label: "REGISTRY", value: "104", caption: "100% Live" },
+          { id: "2", shape: "square", label: "REGISTRY", value: "119", caption: "100% Live" },
           { id: "3", shape: "circle", label: "ICONS", value: "48", caption: "24×24 SVG" },
         ]}
       />
@@ -249,7 +342,7 @@ export const SHOWCASE_BLOCK_ITEMS: ShowcaseItem[] = [
           { keys: "⌘K", label: "CMD" },
           { keys: "G", label: "GRID" },
         ]}
-        rightTelemetry="104 LIVE"
+        rightTelemetry="119 LIVE"
       />
     ),
   },
@@ -279,13 +372,13 @@ export const SHOWCASE_BLOCK_ITEMS: ShowcaseItem[] = [
     title: "MetricSpecimen",
     descriptionEn: "Bold tabular KPI specimen card with Swiss hairline divider and trend indicator.",
     descriptionVi: "Thẻ chỉ số KPI tabular-nums sắc nét kèm chỉ báo xu hướng.",
-    jsx: `<MetricSpecimen index="KPI-01" label="COVERAGE" value="104/104" delta="+96%" tone="up" />`,
+    jsx: `<MetricSpecimen index="KPI-01" label="COVERAGE" value="119/119" delta="LIVE" tone="up" />`,
     render: () => (
       <MetricSpecimen
         index="KPI-01"
         label="LIVE SHOWCASE COVERAGE"
-        value="104/104"
-        delta="+51 NEW"
+        value="119/119"
+        delta="SYNCED"
         tone="up"
       />
     ),
@@ -322,6 +415,28 @@ export const SHOWCASE_BLOCK_ITEMS: ShowcaseItem[] = [
     jsx: `<SwissPosterComposer locale="en" />`,
     span: "full",
     render: (locale) => <SwissPosterComposer locale={locale} />,
+  },
+  {
+    slug: "type-scale",
+    kind: "block",
+    category: "signature",
+    title: "TypeScale",
+    descriptionEn: "Interactive harmonic typographic scale specimen (DIN √2, 4:3, 5:4) with live Vietnamese diacritic clearance.",
+    descriptionVi: "Thang cỡ chữ hài hòa tương tác (DIN √2, 4:3, 5:4) kiểm tra trực tiếp dấu tiếng Việt.",
+    jsx: `<TypeScale locale="en" defaultRatio="din" />`,
+    span: "full",
+    render: (locale) => <TypeScale locale={locale} />,
+  },
+  {
+    slug: "layout-ruler",
+    kind: "block",
+    category: "signature",
+    title: "LayoutRuler",
+    descriptionEn: "Interactive Swiss architectural grid and caliper ruler for asymmetric column spans and gutter rhythm.",
+    descriptionVi: "Thước đo lưới kiến trúc Thụy Sĩ tương tác cho bố cục cột bất đối xứng và nhịp rãnh.",
+    jsx: `<LayoutRuler locale="en" defaultColumns={12} defaultSplit={8} />`,
+    span: "full",
+    render: (locale) => <LayoutRuler locale={locale} />,
   },
 
   // 8 Data & Operations Blocks

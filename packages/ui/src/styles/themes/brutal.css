@@ -162,22 +162,21 @@ html[lang="vi"][data-forma-theme="brutal"],
 }
 
 [data-forma-theme="brutal"] .forma-section-head {
-  border: 3px solid var(--forma-border);
-  background-color: var(--forma-accent);
-  color: var(--forma-accent-fg);
-  box-shadow: 6px 6px 0px #000000;
-  padding: 16px 20px;
+  border-left: 6px solid var(--forma-border);
+  padding: 4px 0 4px 16px;
+  background-color: transparent;
+  box-shadow: none;
 }
 
 [data-forma-theme="brutal"] .forma-section-head h2,
 [data-forma-theme="brutal"] .forma-section-head p {
-  color: #111111;
+  color: inherit;
 }
 
 [data-forma-theme="brutal"][data-forma-mode="dark"] .forma-section-head {
-  background-color: #24221a;
-  border-left: 8px solid #e8cf24;
-  box-shadow: 6px 6px 0px #000000;
+  background-color: transparent;
+  border-left: 6px solid #e8cf24;
+  box-shadow: none;
 }
 
 [data-forma-theme="brutal"][data-forma-mode="dark"] .forma-section-head h2 {
@@ -196,18 +195,24 @@ html[lang="vi"][data-forma-theme="brutal"],
   box-shadow: var(--forma-shadow);
 }
 
-[data-forma-theme="brutal"] .forma-panel {
-  border: 3px solid var(--forma-border);
+[data-forma-theme="brutal"] .forma-specimen-row {
+  border: 2px solid var(--forma-border);
   box-shadow: 4px 4px 0px #000000;
-  background-color: var(--forma-accent);
-  color: #000000;
+  background-color: var(--forma-surface);
+}
+
+[data-forma-theme="brutal"] .forma-panel {
+  border: 2px solid var(--forma-border);
+  box-shadow: 3px 3px 0px #000000;
+  background-color: var(--forma-surface-alt);
+  color: var(--forma-fg);
 }
 
 [data-forma-theme="brutal"][data-forma-mode="dark"] .forma-panel {
-  background-color: #24221b;
+  background-color: #201f1b;
   color: #f3f1ea;
   border-color: #8f8a7c;
-  box-shadow: 4px 4px 0px #000000;
+  box-shadow: 3px 3px 0px #000000;
 }
 
 [data-forma-theme="brutal"] .forma-specimen-bar button[aria-pressed="true"] {

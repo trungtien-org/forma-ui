@@ -1,18 +1,15 @@
+import * as React from "react";
 import {
-  Badge,
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
   CodeBlock,
   CopyField,
   FORMA_THEMES,
+  FORMA_THEME_META,
+  FormaProvider,
   Kinetic404,
   SegmentedControl,
-  StatusDot,
   TooltipProvider,
   useForma,
+  type FormaMode,
   type FormaTheme,
 } from "@trungtien-org/forma-ui";
 import type { Locale, NavSection } from "../i18n";
@@ -60,7 +57,17 @@ export function ComponentDetailPage({
   getSectionHref,
   getDocHref,
 }: ComponentDetailPageProps) {
-  const { theme, setTheme, mode, toggleMode } = useForma();
+  const { theme: globalTheme, mode: globalMode, setTheme: setGlobalTheme, setMode: setGlobalMode } =
+    useForma();
+
+  // Playground stage has its own scoped movement & mode so docs prose below stays calm & legible
+  const [stageTheme, setStageTheme] = React.useState<FormaTheme>(globalTheme);
+  const [stageMode, setStageMode] = React.useState<FormaMode>(globalMode);
+
+  React.useEffect(() => {
+    setStageTheme(globalTheme);
+    setStageMode(globalMode);
+  }, [globalTheme, globalMode, slug]);
 
   const itemIndex = ALL_SHOWCASE_ITEMS.findIndex((i) => i.slug === slug);
   const item = itemIndex >= 0 ? ALL_SHOWCASE_ITEMS[itemIndex] : null;
@@ -84,14 +91,22 @@ export function ComponentDetailPage({
   const shadcnCmd = `npx shadcn@latest add ${REGISTRY_BASE}/${item.slug}.json`;
   const cliCmd = `node packages/cli/dist/index.js add ${item.slug}`;
   const catLabel = CATEGORY_LABELS[item.category][locale];
+  const isPlaygroundModified = stageTheme !== globalTheme || stageMode !== globalMode;
+  const indentedJsx = item.jsx
+    .split("\n")
+    .map((line) => `  ${line}`)
+    .join("\n");
+  const liveUsageCode = isPlaygroundModified
+    ? `<FormaProvider theme="${stageTheme}" mode="${stageMode}">\n${indentedJsx}\n</FormaProvider>`
+    : item.jsx;
 
   return (
     <TooltipProvider>
-      <div className="flex flex-col gap-8">
+      <div className="flex flex-col gap-10 max-w-6xl mx-auto">
         {/* Breadcrumb */}
         <nav
           aria-label="Breadcrumb"
-          className="forma-mono flex flex-wrap items-center gap-2 text-xs text-[var(--forma-muted)]"
+          className="flex flex-wrap items-center gap-2 text-xs text-[var(--forma-muted)]"
         >
           <a
             href={getSectionHref("overview")}
@@ -113,252 +128,269 @@ export function ComponentDetailPage({
             className="hover:text-[var(--forma-fg)] hover:underline"
           >
             {parentSection === "blocks"
-              ? "Blocks"
+              ? locale === "vi"
+                ? "Khối giao diện"
+                : "Blocks"
               : locale === "vi"
-                ? "Base UI"
+                ? "Thành phần"
                 : "Components"}
           </a>
           <span aria-hidden="true">/</span>
-          <span className="font-bold text-[var(--forma-fg)]" aria-current="page">
+          <span className="font-semibold text-[var(--forma-fg)]" aria-current="page">
             {item.title}
           </span>
         </nav>
 
-        {/* Detail Header */}
-        <header className="forma-section-head border-b border-[var(--forma-border)] pb-6">
-          <div className="flex flex-wrap items-center gap-2">
-            <Badge variant="accent">
-              #{String(itemIndex + 1).padStart(3, "0")} / {ALL_SHOWCASE_ITEMS.length}
-            </Badge>
-            <Badge variant="outline">{catLabel}</Badge>
-            <code className="forma-mono text-xs font-semibold text-[var(--forma-muted)]">
-              {item.slug}
-            </code>
+        {/* Calm Editorial Docs Header */}
+        <header className="flex flex-col gap-3 border-b border-[var(--forma-border-subtle)] pb-6">
+          <div className="flex flex-wrap items-center gap-2 text-xs">
+            <span className="forma-mono forma-tabular font-semibold text-[var(--forma-accent)]">
+              {String(itemIndex + 1).padStart(3, "0")} / {ALL_SHOWCASE_ITEMS.length}
+            </span>
+            <span className="text-[var(--forma-muted)]">·</span>
+            <span className="text-[var(--forma-muted)]">{catLabel}</span>
+            <span className="text-[var(--forma-muted)]">·</span>
+            <code className="forma-mono text-[var(--forma-muted)]">{item.slug}</code>
           </div>
-          <h1 className="forma-display text-3xl sm:text-5xl font-bold text-[var(--forma-fg)]">
+          <h1 className="forma-display text-3xl sm:text-5xl font-bold text-[var(--forma-fg)] m-0">
             {item.title}
           </h1>
-          <p className="max-w-3xl text-sm sm:text-base text-[var(--forma-muted)] leading-relaxed">
+          <p className="forma-docs-prose max-w-3xl text-base text-[var(--forma-muted)] m-0">
             {locale === "vi" ? item.descriptionVi : item.descriptionEn}
           </p>
         </header>
 
-        {/* Live Interactive Preview Stage */}
-        <section className="forma-frame bg-[var(--forma-surface)] flex flex-col">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--forma-border)] bg-[var(--forma-surface-alt)] px-4 py-3">
-            <StatusDot
-              tone="success"
-              pulse
-              label={
-                locale === "vi"
-                  ? "XEM TRỰC TIẾP · 5 TRƯỜNG PHÁI"
-                  : "LIVE PREVIEW · 5 MOVEMENTS"
-              }
-            />
-            <div className="flex flex-wrap items-center gap-2 min-w-0 max-w-full">
+        {/* Isolated Interactive Playground Stage (decoupled from calm reading docs below) */}
+        <section
+          aria-label={locale === "vi" ? "Sân khấu tương tác trực tiếp" : "Interactive playground"}
+          className="border border-[var(--forma-border)] bg-[var(--forma-surface)] flex flex-col"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--forma-border-subtle)] px-4 py-3">
+            <div className="flex flex-wrap items-center gap-2 min-w-0">
               <SegmentedControl
                 size="sm"
-                ariaLabel={locale === "vi" ? "Chọn trường phái" : "Select movement"}
-                value={theme}
-                onValueChange={(next: FormaTheme) => setTheme(next)}
+                ariaLabel={locale === "vi" ? "Trường phái xem thử" : "Preview movement"}
+                value={stageTheme}
+                onValueChange={(next: FormaTheme) => {
+                  setStageTheme(next);
+                  if (next === "tui") setStageMode("dark");
+                }}
                 options={FORMA_THEMES.map((id) => ({
                   value: id,
-                  label:
-                    id === "swiss"
-                      ? "SWISS"
-                      : id === "bauhaus"
-                        ? "BAUHAUS"
-                        : id === "brutal"
-                          ? "BRUTAL"
-                          : id === "tui"
-                            ? "TUI"
-                            : "POSTER",
+                  label: locale === "vi" ? FORMA_THEME_META[id].nameVi : FORMA_THEME_META[id].name,
                 }))}
               />
+            </div>
+
+            <div className="flex items-center gap-2 shrink-0">
               <button
                 type="button"
-                onClick={toggleMode}
-                className="forma-touch-target forma-mono h-8 cursor-pointer border border-[var(--forma-border)] bg-[var(--forma-fg)] px-2.5 text-[11px] font-bold uppercase text-[var(--forma-bg)]"
+                onClick={() => setStageMode((m) => (m === "light" ? "dark" : "light"))}
+                className="forma-touch-target cursor-pointer border border-[var(--forma-border-subtle)] bg-[var(--forma-bg)] px-2.5 py-1.5 text-xs font-medium text-[var(--forma-fg)] hover:border-[var(--forma-border)]"
               >
-                {mode === "light" ? "DARK" : "LIGHT"}
+                {stageMode === "light"
+                  ? locale === "vi"
+                    ? "Nền tối"
+                    : "Dark"
+                  : locale === "vi"
+                    ? "Nền sáng"
+                    : "Light"}
               </button>
+              {isPlaygroundModified ? (
+                <>
+                  <button
+                    type="button"
+                    data-testid="playground-reset"
+                    onClick={() => {
+                      setStageTheme(globalTheme);
+                      setStageMode(globalMode);
+                    }}
+                    className="forma-touch-target cursor-pointer border border-[var(--forma-border-subtle)] bg-[var(--forma-bg)] px-2.5 py-1.5 text-xs font-medium text-[var(--forma-muted)] hover:border-[var(--forma-border)] hover:text-[var(--forma-fg)]"
+                  >
+                    {locale === "vi" ? "Đặt lại" : "Reset"}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setGlobalTheme(stageTheme);
+                      setGlobalMode(stageMode);
+                    }}
+                    className="forma-touch-target cursor-pointer text-xs font-semibold text-[var(--forma-accent)] hover:underline"
+                  >
+                    {locale === "vi" ? "Áp dụng toàn trang" : "Apply to page"}
+                  </button>
+                </>
+              ) : null}
             </div>
           </div>
 
-          <div className="p-5 sm:p-8 bg-[var(--forma-bg)]/50 overflow-x-auto">
+          <FormaProvider
+            target="self"
+            theme={stageTheme}
+            mode={stageMode}
+            className="p-6 sm:p-10 overflow-x-auto"
+          >
             {item.render(locale)}
-          </div>
+          </FormaProvider>
         </section>
 
-        {/* Installation & Usage Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          <div className="lg:col-span-7 flex flex-col gap-6">
-            <Card index="01 · INSTALL">
-              <CardHeader>
-                <CardTitle>
-                  {locale === "vi"
-                    ? "Cài đặt qua shadcn Registry (Chạy ngay)"
-                    : "Install via shadcn Registry (Works Immediately)"}
-                </CardTitle>
-                <CardDescription>
-                  {locale === "vi"
-                    ? "Tự động kéo toàn bộ phụ thuộc registry và viết lại alias @/lib/forma/*, @/components/ui/forma/*."
-                    : "Automatically resolves full-URL registryDependencies and writes clean @/lib/forma/* and @/components/ui/forma/* imports."}
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="flex flex-col gap-3">
-                <CopyField
-                  value={shadcnCmd}
-                  label="shadcn-cli"
-                  copyLabel={locale === "vi" ? "SAO CHÉP" : "COPY"}
-                  copiedLabel={locale === "vi" ? "ĐÃ CHÉP ✓" : "COPIED ✓"}
-                />
-                <div className="flex flex-wrap items-center justify-end gap-2">
-                  <a
-                    href={`${REGISTRY_BASE}/${item.slug}.json`}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="forma-mono text-xs font-bold text-[var(--forma-accent)] hover:underline"
-                  >
-                    {locale === "vi" ? "Xem file Registry JSON ↗" : "Inspect Registry JSON ↗"}
-                  </a>
-                </div>
-                <CopyField
-                  value={cliCmd}
-                  label="local-cli (from cloned repo)"
-                  copyLabel={locale === "vi" ? "SAO CHÉP" : "COPY"}
-                  copiedLabel={locale === "vi" ? "ĐÃ CHÉP ✓" : "COPIED ✓"}
-                />
-              </CardContent>
-            </Card>
+        {/* Calm Documentation Body: Usage + Installation + API Spec */}
+        <div className="forma-docs-prose grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <div className="lg:col-span-7 flex flex-col gap-8">
+            <section className="flex flex-col gap-3">
+              <h2 className="forma-display text-xl font-bold text-[var(--forma-fg)] m-0">
+                {locale === "vi" ? "Mã nguồn JSX" : "Usage"}
+              </h2>
+              <p className="text-sm text-[var(--forma-muted)] m-0">
+                {locale === "vi"
+                  ? "Một đoạn mã JSX dùng chung cho cả 5 trường phái khi đặt trong <FormaProvider>."
+                  : "The same JSX adapts across all 5 graphic movements when rendered inside <FormaProvider>."}
+              </p>
+              <CodeBlock
+                language="tsx"
+                filename={`${item.slug}.tsx`}
+                showLineNumbers
+                code={liveUsageCode}
+              />
+            </section>
 
-            <Card index="02 · USAGE">
-              <CardHeader>
-                <CardTitle>
-                  {locale === "vi" ? "Ví dụ mã nguồn JSX" : "JSX Usage Snippet"}
-                </CardTitle>
-                <CardDescription>
-                  {locale === "vi"
-                    ? "Mã JSX chuẩn dùng chung cho cả 5 trường phái khi bọc trong <FormaProvider>."
-                    : "Identical JSX works across all 5 graphic movements inside <FormaProvider>."}
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <CodeBlock
-                  language="tsx"
-                  filename={`${item.slug}.tsx`}
-                  showLineNumbers
-                  code={item.jsx}
-                />
-              </CardContent>
-            </Card>
+            <section className="flex flex-col gap-3 border-t border-[var(--forma-border-subtle)] pt-6">
+              <h2 className="forma-display text-xl font-bold text-[var(--forma-fg)] m-0">
+                {locale === "vi" ? "Cài đặt qua shadcn Registry" : "Installation"}
+              </h2>
+              <p className="text-sm text-[var(--forma-muted)] m-0">
+                {locale === "vi"
+                  ? "Tự động tải các phụ thuộc registry và viết lại import sang @/lib/forma/*, @/components/ui/forma/*."
+                  : "Automatically resolves full-URL registryDependencies and rewrites imports to @/lib/forma/* and @/components/ui/forma/*."}
+              </p>
+              <CopyField
+                value={shadcnCmd}
+                label="shadcn CLI"
+                copyLabel={locale === "vi" ? "Sao chép" : "Copy"}
+                copiedLabel={locale === "vi" ? "Đã chép ✓" : "Copied ✓"}
+              />
+              <CopyField
+                value={cliCmd}
+                label={locale === "vi" ? "CLI cục bộ từ repo" : "Local CLI (cloned repo)"}
+                copyLabel={locale === "vi" ? "Sao chép" : "Copy"}
+                copiedLabel={locale === "vi" ? "Đã chép ✓" : "Copied ✓"}
+              />
+              <div>
+                <a
+                  href={`${REGISTRY_BASE}/${item.slug}.json`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="forma-mono text-xs font-semibold text-[var(--forma-accent)] hover:underline"
+                >
+                  {locale === "vi" ? "Mở tệp Registry JSON ↗" : "Inspect Registry JSON ↗"}
+                </a>
+              </div>
+            </section>
           </div>
 
-          {/* Registry Metadata & API Spec */}
-          <aside className="lg:col-span-5 flex flex-col gap-6">
-            <Card index="03 · API & REGISTRY">
-              <CardHeader>
-                <CardTitle>
-                  {locale === "vi" ? "Thông số Registry & Phụ thuộc" : "Registry & API Spec"}
-                </CardTitle>
-                <CardDescription>
-                  {locale === "vi"
-                    ? "Thông tin sinh tự động từ mã nguồn packages/ui/src."
-                    : "Auto-extracted metadata from packages/ui/src registry manifest."}
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="flex flex-col gap-4 forma-mono text-xs">
-                <div className="grid grid-cols-2 gap-2 border-b border-[var(--forma-border-subtle)] pb-3">
-                  <div>
-                    <div className="text-[11px] text-[var(--forma-muted)]">SLUG</div>
-                    <div className="font-bold text-[var(--forma-fg)]">{item.slug}</div>
-                  </div>
-                  <div>
-                    <div className="text-[11px] text-[var(--forma-muted)]">TYPE</div>
-                    <div className="font-bold text-[var(--forma-fg)]">
-                      {regMeta?.type ?? `registry:${item.kind}`}
-                    </div>
-                  </div>
-                </div>
+          {/* Static Reference Metadata */}
+          <aside className="lg:col-span-5 flex flex-col gap-5 border-t lg:border-t-0 lg:border-l border-[var(--forma-border-subtle)] pt-6 lg:pt-0 lg:pl-8 text-sm">
+            <h2 className="forma-display text-lg font-bold text-[var(--forma-fg)] m-0">
+              {locale === "vi" ? "Thông số Registry" : "Registry Reference"}
+            </h2>
 
-                <div>
-                  <div className="text-[11px] text-[var(--forma-muted)] mb-1.5">
-                    NPM DEPENDENCIES
-                  </div>
-                  {regMeta?.dependencies && regMeta.dependencies.length > 0 ? (
-                    <div className="flex flex-wrap gap-1.5">
-                      {regMeta.dependencies.map((dep) => (
-                        <Badge key={dep} variant="outline">
-                          {dep}
-                        </Badge>
-                      ))}
-                    </div>
-                  ) : (
-                    <span className="text-[var(--forma-muted)]">
-                      {locale === "vi" ? "Không phụ thuộc ngoài" : "Zero extra npm deps"}
-                    </span>
-                  )}
-                </div>
+            <dl className="grid grid-cols-2 gap-4 m-0 text-xs">
+              <div>
+                <dt className="text-[var(--forma-muted)]">Slug</dt>
+                <dd className="forma-mono font-semibold text-[var(--forma-fg)] m-0 mt-0.5">
+                  {item.slug}
+                </dd>
+              </div>
+              <div>
+                <dt className="text-[var(--forma-muted)]">
+                  {locale === "vi" ? "Phân loại" : "Type"}
+                </dt>
+                <dd className="forma-mono font-semibold text-[var(--forma-fg)] m-0 mt-0.5">
+                  {regMeta?.type ?? `registry:${item.kind}`}
+                </dd>
+              </div>
+            </dl>
 
-                <div>
-                  <div className="text-[11px] text-[var(--forma-muted)] mb-1.5">
-                    REGISTRY DEPENDENCIES
-                  </div>
-                  {regMeta?.registryDependencies &&
-                  regMeta.registryDependencies.length > 0 ? (
-                    <div className="flex flex-wrap gap-1.5">
-                      {regMeta.registryDependencies.map((depUrl) => {
-                        const depSlug = extractDepSlug(depUrl);
-                        return (
-                          <a
-                            key={depUrl}
-                            href={getDocHref(depSlug)}
-                            onClick={(e) => {
-                              e.preventDefault();
-                              onNavigateDoc(depSlug);
-                            }}
-                            className="border border-[var(--forma-border)] bg-[var(--forma-surface-alt)] px-2 py-0.5 text-[11px] font-bold text-[var(--forma-fg)] hover:bg-[var(--forma-accent)] hover:text-[var(--forma-accent-fg)]"
-                          >
-                            {depSlug}
-                          </a>
-                        );
-                      })}
-                    </div>
-                  ) : (
-                    <span className="text-[var(--forma-muted)]">none</span>
-                  )}
+            <div className="flex flex-col gap-1.5 border-t border-[var(--forma-border-subtle)] pt-4">
+              <span className="text-xs font-semibold text-[var(--forma-muted)]">
+                {locale === "vi" ? "Phụ thuộc npm" : "NPM Dependencies"}
+              </span>
+              {regMeta?.dependencies && regMeta.dependencies.length > 0 ? (
+                <div className="flex flex-wrap gap-1.5">
+                  {regMeta.dependencies.map((dep) => (
+                    <code
+                      key={dep}
+                      className="forma-mono border border-[var(--forma-border-subtle)] bg-[var(--forma-surface)] px-2 py-0.5 text-xs font-medium text-[var(--forma-fg)]"
+                    >
+                      {dep}
+                    </code>
+                  ))}
                 </div>
+              ) : (
+                <span className="text-xs text-[var(--forma-muted)]">
+                  {locale === "vi" ? "Không phụ thuộc ngoài" : "Zero extra npm dependencies"}
+                </span>
+              )}
+            </div>
 
-                <div>
-                  <div className="text-[11px] text-[var(--forma-muted)] mb-1.5">
-                    GENERATED FILES
-                  </div>
-                  <ul className="flex flex-col gap-1">
-                    {(regMeta?.files ?? []).map((f) => (
-                      <li
-                        key={f.path}
-                        className="border border-[var(--forma-border-subtle)] bg-[var(--forma-surface-alt)] px-2.5 py-1 text-[11px] text-[var(--forma-fg)]"
+            <div className="flex flex-col gap-1.5 border-t border-[var(--forma-border-subtle)] pt-4">
+              <span className="text-xs font-semibold text-[var(--forma-muted)]">
+                {locale === "vi" ? "Phụ thuộc Registry" : "Registry Dependencies"}
+              </span>
+              {regMeta?.registryDependencies && regMeta.registryDependencies.length > 0 ? (
+                <div className="flex flex-wrap gap-1.5">
+                  {regMeta.registryDependencies.map((depUrl) => {
+                    const depSlug = extractDepSlug(depUrl);
+                    return (
+                      <a
+                        key={depUrl}
+                        href={getDocHref(depSlug)}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          onNavigateDoc(depSlug);
+                        }}
+                        className="forma-mono border border-[var(--forma-border-subtle)] bg-[var(--forma-surface)] px-2 py-1 text-xs font-medium text-[var(--forma-fg)] hover:border-[var(--forma-accent)] hover:text-[var(--forma-accent)]"
                       >
-                        {f.target || f.path}
-                      </li>
-                    ))}
-                  </ul>
+                        {depSlug}
+                      </a>
+                    );
+                  })}
                 </div>
+              ) : (
+                <span className="text-xs text-[var(--forma-muted)]">
+                  {locale === "vi" ? "Không có" : "None"}
+                </span>
+              )}
+            </div>
 
-                <div className="border-t border-[var(--forma-border-subtle)] pt-3 text-[11px] text-[var(--forma-muted)] leading-relaxed">
-                  {locale === "vi"
-                    ? "Tiếp cận (a11y): Đạt chuẩn :focus-visible trên 10 tổ hợp theme × mode và tự động đồng bộ prefers-reduced-motion của hệ điều hành."
-                    : "Accessibility: High-contrast :focus-visible outlines across all 10 theme × mode pairs and automatic OS prefers-reduced-motion sync."}
-                </div>
-              </CardContent>
-            </Card>
+            <div className="flex flex-col gap-1.5 border-t border-[var(--forma-border-subtle)] pt-4">
+              <span className="text-xs font-semibold text-[var(--forma-muted)]">
+                {locale === "vi" ? "Tệp nguồn sinh ra" : "Generated Files"}
+              </span>
+              <ul className="flex flex-col gap-1 list-none p-0 m-0">
+                {(regMeta?.files ?? []).map((f) => (
+                  <li
+                    key={f.path}
+                    className="forma-mono bg-[var(--forma-surface)] border border-[var(--forma-border-subtle)] px-2.5 py-1.5 text-xs text-[var(--forma-fg)] break-all"
+                  >
+                    {f.target || f.path}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <p className="border-t border-[var(--forma-border-subtle)] pt-4 text-xs text-[var(--forma-muted)] m-0 leading-relaxed">
+              {locale === "vi"
+                ? "Hỗ trợ điều hướng bàn phím với viền :focus-visible rõ ràng và tự động tuân thủ prefers-reduced-motion của hệ điều hành."
+                : "Supports keyboard focus with clear :focus-visible outlines and automatically honors the OS prefers-reduced-motion setting."}
+            </p>
           </aside>
         </div>
 
         {/* Prev / Next Component Navigation */}
         <nav
-          aria-label={locale === "vi" ? "Điều hướng component" : "Component pagination"}
-          className="grid grid-cols-1 sm:grid-cols-2 gap-4 border-t border-[var(--forma-border)] pt-6"
+          aria-label={locale === "vi" ? "Điều hướng tài liệu" : "Component pagination"}
+          className="grid grid-cols-1 sm:grid-cols-2 gap-4 border-t border-[var(--forma-border-subtle)] pt-6"
         >
           {prevItem ? (
             <a
@@ -367,10 +399,10 @@ export function ComponentDetailPage({
                 e.preventDefault();
                 onNavigateDoc(prevItem.slug);
               }}
-              className="forma-interactive flex flex-col gap-1 bg-[var(--forma-surface)] p-4 text-left"
+              className="flex flex-col gap-1 border border-[var(--forma-border-subtle)] bg-[var(--forma-surface)] p-4 text-left hover:border-[var(--forma-border)]"
             >
-              <span className="forma-mono text-[11px] font-bold uppercase text-[var(--forma-muted)]">
-                ← {locale === "vi" ? "MỤC TRƯỚC" : "PREVIOUS"}
+              <span className="forma-mono text-xs text-[var(--forma-muted)]">
+                ← {locale === "vi" ? "Trước đó" : "Previous"}
               </span>
               <span className="forma-display text-lg font-bold text-[var(--forma-fg)]">
                 {prevItem.title}
@@ -387,10 +419,10 @@ export function ComponentDetailPage({
                 e.preventDefault();
                 onNavigateDoc(nextItem.slug);
               }}
-              className="forma-interactive flex flex-col gap-1 bg-[var(--forma-surface)] p-4 text-right"
+              className="flex flex-col gap-1 border border-[var(--forma-border-subtle)] bg-[var(--forma-surface)] p-4 text-right hover:border-[var(--forma-border)]"
             >
-              <span className="forma-mono text-[11px] font-bold uppercase text-[var(--forma-muted)]">
-                {locale === "vi" ? "MỤC TIẾP THEO" : "NEXT"} →
+              <span className="forma-mono text-xs text-[var(--forma-muted)]">
+                {locale === "vi" ? "Tiếp theo" : "Next"} →
               </span>
               <span className="forma-display text-lg font-bold text-[var(--forma-fg)]">
                 {nextItem.title}

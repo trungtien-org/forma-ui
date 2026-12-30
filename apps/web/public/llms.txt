@@ -5,7 +5,7 @@
 ## Installation
 
 ### Option 1 (Recommended — Works Immediately): shadcn Registry JSON
-Every item (117 total) ships with rewritten `@/lib/forma/*` and `@/components/ui/forma/*` imports and full-URL `registryDependencies`:
+Every item (119 total) ships with rewritten `@/lib/forma/*` and `@/components/ui/forma/*` imports and full-URL `registryDependencies`:
 ```bash
 npx shadcn@latest add https://trungtien-org.github.io/forma-ui/r/forma-provider.json
 npx shadcn@latest add https://trungtien-org.github.io/forma-ui/r/button.json
@@ -115,7 +115,7 @@ node packages/cli/dist/index.js mcp
 - **ToggleGroup** (`toggle-group`): Segmented architectural toggle bar built on @base-ui/react/toggle-group for single or multi-select modes. — Docs: `https://trungtien-org.github.io/forma-ui/docs/toggle-group` · Registry: `https://trungtien-org.github.io/forma-ui/r/toggle-group.json`
 - **Tooltip** (`tooltip`): Crisp technical tooltip built on @base-ui/react/tooltip. — Docs: `https://trungtien-org.github.io/forma-ui/docs/tooltip` · Registry: `https://trungtien-org.github.io/forma-ui/r/tooltip.json`
 
-## Signature Graphic, Kinetic, TUI Blocks & Templates (49)
+## Signature Graphic, Kinetic, TUI Blocks & Templates (51)
 - **AiAgentCard** (`ai-agent-card`): Technical TUI/Swiss AI agent execution card displaying live status, collapsible thinking trace, tool calls, and stream output. — Docs: `https://trungtien-org.github.io/forma-ui/docs/ai-agent-card` · Registry: `https://trungtien-org.github.io/forma-ui/r/ai-agent-card.json`
 - **AppShell** (`app-shell`): 12-column Swiss architectural application shell featuring a collapsible navigation rail, topbar, main canvas, and status footer. — Docs: `https://trungtien-org.github.io/forma-ui/docs/app-shell` · Registry: `https://trungtien-org.github.io/forma-ui/r/app-shell.json`
 - **AudioDeck** (`audio-deck`): Bauhaus geometric acoustic player and mechanical Web Audio waveform deck with track presets and animated equalizer columns. — Docs: `https://trungtien-org.github.io/forma-ui/docs/audio-deck` · Registry: `https://trungtien-org.github.io/forma-ui/r/audio-deck.json`
@@ -138,6 +138,7 @@ node packages/cli/dist/index.js mcp
 - **KanbanBoard** (`kanban-board`): Numbered Swiss 01/02/03 editorial kanban board with live card transfers across columns and quick card creation. — Docs: `https://trungtien-org.github.io/forma-ui/docs/kanban-board` · Registry: `https://trungtien-org.github.io/forma-ui/r/kanban-board.json`
 - **Kinetic404** (`kinetic-404`): Interactive Swiss exhibition 404 screen powered by a live Solari SplitFlapBoard, diagnostic codes, and route recovery triggers. — Docs: `https://trungtien-org.github.io/forma-ui/docs/kinetic-404` · Registry: `https://trungtien-org.github.io/forma-ui/r/kinetic-404.json`
 - **KineticHeadline** (`kinetic-headline`): Interactive kinetic display typography preserving Vietnamese stacked diacritics via word-level motion choreography (wave, shear, track-expand, split-invert). — Docs: `https://trungtien-org.github.io/forma-ui/docs/kinetic-headline` · Registry: `https://trungtien-org.github.io/forma-ui/r/kinetic-headline.json`
+- **LayoutRuler** (`layout-ruler`): Interactive Swiss architectural grid and caliper ruler for inspecting asymmetric column spans, gutters, and 4px/8px baseline rhythm. — Docs: `https://trungtien-org.github.io/forma-ui/docs/layout-ruler` · Registry: `https://trungtien-org.github.io/forma-ui/r/layout-ruler.json`
 - **Leaderboard** (`leaderboard`): Ranked Swiss index standings table with geometric rank badges, delta indicators, and proportional magnitude tracks. — Docs: `https://trungtien-org.github.io/forma-ui/docs/leaderboard` · Registry: `https://trungtien-org.github.io/forma-ui/r/leaderboard.json`
 - **MarketingShowcase** (`marketing-showcase`): Kunsthalle exhibition-inspired asymmetric Bento showcase grid with oversized Swiss display numerals and architectural callouts. — Docs: `https://trungtien-org.github.io/forma-ui/docs/marketing-showcase` · Registry: `https://trungtien-org.github.io/forma-ui/r/marketing-showcase.json`
 - **MetricSpecimen** (`metric-specimen`): Tabular Swiss KPI display with baseline rule, delta percentage badge, and crisp geometric SVG sparkline. — Docs: `https://trungtien-org.github.io/forma-ui/docs/metric-specimen` · Registry: `https://trungtien-org.github.io/forma-ui/r/metric-specimen.json`
@@ -162,6 +163,7 @@ node packages/cli/dist/index.js mcp
 - **Timeline** (`timeline`): Swiss vertical grid-axis chronology with tabular ISO timestamps, status squares, and filterable operational milestones. — Docs: `https://trungtien-org.github.io/forma-ui/docs/timeline` · Registry: `https://trungtien-org.github.io/forma-ui/r/timeline.json`
 - **TuiPane** (`tui-pane`): High-density terminal panel with embedded top-border title (┌─[ TITLE ]─┐), focus border state, and shortcut badge. — Docs: `https://trungtien-org.github.io/forma-ui/docs/tui-pane` · Registry: `https://trungtien-org.github.io/forma-ui/r/tui-pane.json`
 - **TuiStatusBar** (`tui-status-bar`): Persistent Ratatui/Lazygit-style terminal control bar with mode pill, pane breadcrumb, contextual keyboard hints, and live telemetry. — Docs: `https://trungtien-org.github.io/forma-ui/docs/tui-status-bar` · Registry: `https://trungtien-org.github.io/forma-ui/r/tui-status-bar.json`
+- **TypeScale** (`type-scale`): Interactive typographic scale specimen with harmonic ratios (DIN √2, Perfect Fourth, Major Third), live Vietnamese diacritic preview, and computed px/rem/line-height telemetry. — Docs: `https://trungtien-org.github.io/forma-ui/docs/type-scale` · Registry: `https://trungtien-org.github.io/forma-ui/r/type-scale.json`
 - **UptimeHeatmap** (`uptime-heatmap`): 90-day crisp geometric operational availability matrix with hover/focus day inspection and SLA percentage readout. — Docs: `https://trungtien-org.github.io/forma-ui/docs/uptime-heatmap` · Registry: `https://trungtien-org.github.io/forma-ui/r/uptime-heatmap.json`
 - **WeatherGridCard** (`weather-grid-card`): Swiss meteorological telemetry card featuring an SVG wind vector compass, barometric pressure, hourly strip, and °C/°F unit switcher. — Docs: `https://trungtien-org.github.io/forma-ui/docs/weather-grid-card` · Registry: `https://trungtien-org.github.io/forma-ui/r/weather-grid-card.json`
 - **WindowFrame** (`window-frame`): TUI and Neo-Brutal desktop window container with embedded header chrome, collapse/expand toggles, and status bar. — Docs: `https://trungtien-org.github.io/forma-ui/docs/window-frame` · Registry: `https://trungtien-org.github.io/forma-ui/r/window-frame.json`

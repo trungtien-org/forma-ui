@@ -8,7 +8,7 @@
  * registryDependencies="forma-provider"
  */
 import * as React from "react";
-import { cn } from "../lib/cn";
+import { cn, writeClipboardText } from "../lib/cn";
 import { useForma } from "../provider/FormaProvider";
 
 export interface CopyFieldProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -38,6 +38,7 @@ export function CopyField({
 }: CopyFieldProps) {
   const { theme, playSound } = useForma();
   const [copied, setCopied] = React.useState(false);
+  const [copyError, setCopyError] = React.useState<string | null>(null);
   const [hasCopiedOnce, setHasCopiedOnce] = React.useState(false);
   const timerRef = React.useRef<number | null>(null);
   const codeRef = React.useRef<HTMLElement | null>(null);
@@ -49,17 +50,27 @@ export function CopyField({
   }, []);
 
   const handleCopy = async () => {
-    try {
-      await navigator.clipboard?.writeText(value);
-    } catch {
-      // Clipboard API may be unavailable in restricted contexts
+    if (timerRef.current !== null) {
+      window.clearTimeout(timerRef.current);
+      timerRef.current = null;
     }
+    setCopyError(null);
+    const ok = await writeClipboardText(value);
+
+    if (!ok) {
+      setCopied(false);
+      setCopyError("Clipboard unavailable — select text to copy manually or retry.");
+      return;
+    }
+
     playSound("confirm");
     setHasCopiedOnce(true);
     setCopied(true);
     onCopied?.(value);
-    if (timerRef.current !== null) window.clearTimeout(timerRef.current);
-    timerRef.current = window.setTimeout(() => setCopied(false), copiedDurationMs);
+    timerRef.current = window.setTimeout(() => {
+      timerRef.current = null;
+      setCopied(false);
+    }, copiedDurationMs);
   };
 
   const handleSelectText = () => {
@@ -156,6 +167,11 @@ export function CopyField({
           </span>
         </button>
       </div>
+      {copyError ? (
+        <span className="forma-mono text-[11px] font-semibold text-[var(--forma-danger)]" role="alert">
+          {copyError}
+        </span>
+      ) : null}
       <span className="sr-only" role="status" aria-live="polite">
         {copied ? "Copied to clipboard" : ""}
       </span>

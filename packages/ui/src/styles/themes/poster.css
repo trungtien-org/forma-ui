@@ -173,40 +173,37 @@ html[lang="vi"][data-forma-theme="poster"],
 }
 
 [data-forma-theme="poster"] .forma-section-head {
-  background-color: #0038ff;
-  color: #ffffff;
-  border: 2px solid var(--forma-border);
-  border-left: 8px solid #ff4d00;
-  padding: 16px 20px;
+  border-left: 6px solid #ff4d00;
+  padding: 4px 0 4px 16px;
+  background-color: transparent;
 }
 
-[data-forma-theme="poster"] .forma-section-head h2,
-[data-forma-theme="poster"] .forma-section-head p {
-  color: #ffffff;
+[data-forma-theme="poster"] .forma-specimen-row {
+  border-top: 2px solid var(--forma-border);
+  background-color: var(--forma-surface);
 }
 
-/* Monumental Exhibition Poster ribbon & high-contrast Cobalt/Vermilion header blocks */
+/* Monumental Exhibition Poster accent edge on cards without overwhelming docs prose */
 [data-forma-theme="poster"] .forma-card,
 [data-forma-theme="poster"] .forma-showcase-card {
   border: 2px solid var(--forma-border);
-  border-top: 6px solid #ff4d00;
+  border-top: 5px solid #ff4d00;
   box-shadow: none;
 }
 
 [data-forma-theme="poster"] .forma-showcase-header {
-  background-color: #0038ff;
-  color: #ffffff;
+  background-color: var(--forma-surface-alt);
+  color: var(--forma-fg);
   border-bottom: 2px solid var(--forma-border);
 }
 
-[data-forma-theme="poster"] .forma-showcase-header h3,
-[data-forma-theme="poster"] .forma-showcase-header p,
-[data-forma-theme="poster"] .forma-showcase-header code {
-  color: #ffffff;
+[data-forma-theme="poster"] .forma-showcase-header h3 {
+  color: var(--forma-fg);
 }
 
-[data-forma-theme="poster"] .forma-showcase-header p {
-  opacity: 0.9;
+[data-forma-theme="poster"] .forma-showcase-header p,
+[data-forma-theme="poster"] .forma-showcase-header code {
+  color: var(--forma-muted);
 }
 
 [data-forma-theme="poster"] .forma-topbar {

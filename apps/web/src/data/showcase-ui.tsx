@@ -109,6 +109,7 @@ import {
   ToggleGroupItem,
   Tooltip,
   useFormaToast,
+  writeClipboardText,
 } from "@trungtien-org/forma-ui";
 import type { ShowcaseItem } from "./types";
 
@@ -147,7 +148,7 @@ function PaginationDemo() {
 }
 
 function AnimatedNumberDemo() {
-  const [val, setVal] = React.useState(117);
+  const [val, setVal] = React.useState(119);
   return (
     <div className="flex flex-wrap items-center justify-between gap-3">
       <AnimatedNumber
@@ -160,8 +161,8 @@ function AnimatedNumberDemo() {
         <Button size="sm" variant="outline" onClick={() => setVal((n) => n + 12)}>
           +12
         </Button>
-        <Button size="sm" variant="primary" onClick={() => setVal(117)}>
-          117
+        <Button size="sm" variant="primary" onClick={() => setVal(119)}>
+          Reset (119)
         </Button>
       </div>
     </div>
@@ -178,7 +179,7 @@ function ToastDemo() {
         onClick={() =>
           push({
             title: "Registry Verified",
-            description: "117/117 items live in showcase",
+            description: "119/119 items live in showcase",
             tone: "success",
           })
         }
@@ -199,6 +200,776 @@ function ToastDemo() {
         Fire Info Toast
       </Button>
       <ToastStack items={toasts} onDismiss={dismiss} />
+    </div>
+  );
+}
+
+function FormaProviderScopedDemo() {
+  const [bauhausClicks, setBauhausClicks] = React.useState(0);
+  const [tuiClicks, setTuiClicks] = React.useState(0);
+  return (
+    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+      <FormaProvider target="self" theme="bauhaus" mode="light">
+        <div className="forma-frame p-3 flex flex-col gap-2">
+          <div className="flex items-center justify-between">
+            <Badge variant="accent">SCOPED BAUHAUS</Badge>
+            <span className="forma-mono text-[11px]">{bauhausClicks}×</span>
+          </div>
+          <Button size="sm" onClick={() => setBauhausClicks((n) => n + 1)}>
+            Execute
+          </Button>
+        </div>
+      </FormaProvider>
+      <FormaProvider target="self" theme="tui" mode="dark">
+        <div className="forma-frame p-3 flex flex-col gap-2">
+          <div className="flex items-center justify-between">
+            <Badge variant="accent">SCOPED TUI DARK</Badge>
+            <span className="forma-mono text-[11px]">{tuiClicks}×</span>
+          </div>
+          <Button size="sm" onClick={() => setTuiClicks((n) => n + 1)}>
+            Execute
+          </Button>
+        </div>
+      </FormaProvider>
+    </div>
+  );
+}
+
+function escapeDemoXml(str: string): string {
+  return str
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function downloadLocalSvg(filename: string, svgMarkup: string): { ok: boolean; bytes: number } {
+  try {
+    const blob = new Blob([svgMarkup], { type: "image/svg+xml;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+    return { ok: true, bytes: svgMarkup.length };
+  } catch {
+    return { ok: false, bytes: 0 };
+  }
+}
+
+function ButtonDemo() {
+  const [items, setItems] = React.useState<string[]>(["01 · Swiss Sheet", "02 · Bauhaus Plate"]);
+  const [compact, setCompact] = React.useState(false);
+  const [showGrid, setShowGrid] = React.useState(false);
+  const [accentIdx, setAccentIdx] = React.useState(0);
+  const tags = ["DIN A2", "12-COL", "4PX BASE"];
+
+  return (
+    <div className="flex flex-col gap-3">
+      <div className="flex flex-wrap gap-2">
+        <Button
+          variant="primary"
+          onClick={() =>
+            setItems((prev) => [
+              ...prev,
+              `${String(prev.length + 1).padStart(2, "0")} · Specimen ${prev.length + 1}`,
+            ])
+          }
+        >
+          Primary (+Item)
+        </Button>
+        <Button variant="secondary" onClick={() => setCompact((v) => !v)}>
+          Secondary ({compact ? "Expand" : "Compact"})
+        </Button>
+        <Button variant="outline" onClick={() => setShowGrid((v) => !v)}>
+          Outline ({showGrid ? "Hide Grid" : "Grid"})
+        </Button>
+        <Button variant="tertiary" onClick={() => setAccentIdx((i) => (i + 1) % tags.length)}>
+          Tertiary ({tags[accentIdx]})
+        </Button>
+        <Button
+          variant="danger"
+          disabled={items.length === 0}
+          onClick={() => setItems((prev) => prev.slice(0, -1))}
+        >
+          Danger (Remove)
+        </Button>
+        <Button
+          variant="ghost"
+          onClick={() => {
+            setItems(["01 · Swiss Sheet", "02 · Bauhaus Plate"]);
+            setCompact(false);
+            setShowGrid(false);
+            setAccentIdx(0);
+          }}
+        >
+          Ghost (Reset)
+        </Button>
+      </div>
+
+      <div
+        data-testid="button-demo-stage"
+        data-compact={String(compact)}
+        data-grid={String(showGrid)}
+        className="border border-[var(--forma-border-subtle)] bg-[var(--forma-surface)] p-3 flex flex-col gap-2"
+        style={
+          showGrid
+            ? {
+                backgroundImage:
+                  "linear-gradient(to right, rgba(225,37,27,0.16) 1px, transparent 1px)",
+                backgroundSize: "25% 100%",
+              }
+            : undefined
+        }
+      >
+        <div className="flex items-center justify-between text-xs forma-mono text-[var(--forma-muted)]">
+          <span>STAGE ITEMS ({items.length})</span>
+          <Badge variant="outline">{tags[accentIdx]}</Badge>
+        </div>
+        {items.length === 0 ? (
+          <div className="forma-mono text-xs text-[var(--forma-muted)]">Stage empty — click Primary (+Item) or Ghost (Reset).</div>
+        ) : (
+          <ul className={`list-none m-0 p-0 grid ${compact ? "grid-cols-2 gap-1" : "grid-cols-1 gap-1.5"}`}>
+            {items.map((label) => (
+              <li
+                key={label}
+                className="forma-mono border border-[var(--forma-border-subtle)] bg-[var(--forma-bg)] px-2 py-1 text-xs text-[var(--forma-fg)]"
+              >
+                {label}
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function HoldButtonDemo() {
+  const INITIAL_CACHE = ["cache-zrh.json", "cache-bsl.json", "cache-sgn.json"];
+  const [cacheItems, setCacheItems] = React.useState<string[]>(INITIAL_CACHE);
+  return (
+    <div className="flex flex-col gap-3">
+      <div className="flex flex-wrap items-center gap-3">
+        <HoldButton
+          durationMs={700}
+          disabled={cacheItems.length === 0}
+          onConfirm={() => setCacheItems([])}
+        >
+          HOLD 0.7s TO PURGE ({cacheItems.length})
+        </HoldButton>
+        {cacheItems.length === 0 ? (
+          <Button size="sm" variant="outline" onClick={() => setCacheItems(INITIAL_CACHE)}>
+            Restore 3 demo items
+          </Button>
+        ) : (
+          <span className="forma-mono text-xs text-[var(--forma-muted)]">
+            Press &amp; hold mouse/touch or Space
+          </span>
+        )}
+      </div>
+      <div
+        data-testid="hold-demo-cache"
+        className="flex flex-wrap gap-1.5 forma-mono text-xs"
+      >
+        {cacheItems.length === 0 ? (
+          <span className="text-[var(--forma-success)] font-semibold">✓ Demo cache purged (0 items)</span>
+        ) : (
+          cacheItems.map((f) => (
+            <span
+              key={f}
+              className="border border-[var(--forma-border-subtle)] bg-[var(--forma-surface)] px-2 py-0.5 text-[var(--forma-fg)]"
+            >
+              {f}
+            </span>
+          ))
+        )}
+      </div>
+    </div>
+  );
+}
+
+function IconButtonDemo() {
+  const [tool, setTool] = React.useState<"grid" | "terminal" | "cross">("grid");
+  return (
+    <div className="flex flex-col gap-3">
+      <div className="flex items-center gap-2">
+        <IconButton
+          label="Grid view"
+          aria-pressed={tool === "grid"}
+          variant={tool === "grid" ? "primary" : "outline"}
+          onClick={() => setTool("grid")}
+        >
+          <ColumnsIcon size={16} />
+        </IconButton>
+        <IconButton
+          label="Terminal view"
+          aria-pressed={tool === "terminal"}
+          variant={tool === "terminal" ? "primary" : "outline"}
+          onClick={() => setTool("terminal")}
+        >
+          <TerminalIcon size={16} />
+        </IconButton>
+        <IconButton
+          label="Emblem view"
+          aria-pressed={tool === "cross"}
+          variant={tool === "cross" ? "primary" : "outline"}
+          onClick={() => setTool("cross")}
+        >
+          <SwissCrossIcon size={16} />
+        </IconButton>
+      </div>
+      <div className="border border-[var(--forma-border-subtle)] bg-[var(--forma-surface)] p-3 text-xs">
+        {tool === "grid" ? (
+          <div className="grid grid-cols-4 gap-1.5 forma-mono text-center">
+            {["C1", "C2", "C3", "C4"].map((c) => (
+              <div key={c} className="bg-[var(--forma-surface-alt)] py-1.5 font-semibold">{c}</div>
+            ))}
+          </div>
+        ) : tool === "terminal" ? (
+          <div className="forma-mono text-[var(--forma-fg)]">$ forma inspect --cols 12 --unit 4px</div>
+        ) : (
+          <div className="flex items-center justify-center gap-2 forma-mono font-bold text-[var(--forma-accent)]">
+            <SwissCrossIcon size={16} />
+            <span>SWISS REGISTRATION MARK</span>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function ToggleGroupDemo() {
+  const [val, setVal] = React.useState<string[]>(["grid"]);
+  const mode = val[0] ?? "grid";
+  const rows = [
+    { code: "01", name: "Swiss Grid", ratio: "1:1.414" },
+    { code: "02", name: "Bauhaus", ratio: "Triad" },
+    { code: "03", name: "Terminal TUI", ratio: "Mono" },
+  ];
+  return (
+    <div className="flex flex-col gap-3">
+      <ToggleGroup value={val} onValueChange={(next) => setVal(next.length ? next : ["grid"])}>
+        <ToggleGroupItem value="grid">GRID</ToggleGroupItem>
+        <ToggleGroupItem value="list">LIST</ToggleGroupItem>
+        <ToggleGroupItem value="tui">TUI</ToggleGroupItem>
+      </ToggleGroup>
+      <div
+        className={
+          mode === "grid"
+            ? "grid grid-cols-3 gap-2"
+            : "flex flex-col gap-1"
+        }
+      >
+        {rows.map((r) => (
+          <div
+            key={r.code}
+            className={
+              mode === "tui"
+                ? "forma-mono border border-dashed border-[var(--forma-border)] bg-[var(--forma-bg)] px-2.5 py-1 text-xs flex justify-between"
+                : "border border-[var(--forma-border-subtle)] bg-[var(--forma-surface)] p-2 text-xs flex justify-between gap-2"
+            }
+          >
+            <span className="font-semibold">{mode === "tui" ? `[${r.code}] ${r.name}` : r.name}</span>
+            <span className="forma-mono text-[var(--forma-muted)]">{r.ratio}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function FormFieldValidationDemo() {
+  const [slug, setSlug] = React.useState("forma-studio");
+  const [error, setError] = React.useState<string | undefined>(undefined);
+  const [saved, setSaved] = React.useState<string | null>(null);
+
+  const validate = (val: string) => {
+    if (!val.trim()) return "Workspace slug is required.";
+    if (!/^[a-z0-9-]+$/.test(val)) return "Use lowercase letters, numbers, and hyphens only.";
+    return undefined;
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const err = validate(slug);
+    setError(err);
+    if (!err) {
+      setSaved(slug);
+    } else {
+      setSaved(null);
+    }
+  };
+
+  return (
+    <form onSubmit={handleSubmit} className="flex flex-col gap-3">
+      <FormField
+        index="01"
+        label="Registry Namespace (Local Demo)"
+        required
+        error={error}
+        hint={!error ? "Lowercase kebab-case (try typing spaces or uppercase to test error)" : undefined}
+      >
+        <Input
+          value={slug}
+          onChange={(e) => {
+            const next = e.target.value;
+            setSlug(next);
+            setError(validate(next));
+          }}
+          aria-label="Registry namespace"
+        />
+      </FormField>
+      <div className="flex flex-wrap items-center gap-2">
+        <Button type="submit" size="sm" variant="primary">
+          Validate &amp; Save
+        </Button>
+        <Button
+          type="button"
+          size="sm"
+          variant="outline"
+          onClick={() => {
+            setSlug("forma-studio");
+            setError(undefined);
+            setSaved(null);
+          }}
+        >
+          Reset
+        </Button>
+        {saved ? (
+          <span role="status" className="forma-mono text-xs font-semibold text-[var(--forma-success)]">
+            ✓ Local demo saved: {saved}
+          </span>
+        ) : null}
+      </div>
+    </form>
+  );
+}
+
+function RadioGroupDemo() {
+  const [ratio, setRatio] = React.useState("din");
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-4">
+      <RadioGroup value={ratio} onValueChange={(v) => setRatio(String(v))}>
+        <RadioItem value="din" label="DIN ISO 216 (1 : 1.414)" description="Swiss poster ratio" />
+        <RadioItem value="phi" label="Golden Section (1 : 1.618)" description="Harmonic balance" />
+      </RadioGroup>
+      <div
+        className="border border-[var(--forma-border)] bg-[var(--forma-surface-alt)] flex items-center justify-center forma-mono text-[11px] font-bold text-[var(--forma-fg)] w-24 transition-all"
+        style={{ aspectRatio: ratio === "din" ? "1 / 1.414" : "1 / 1.618" }}
+      >
+        {ratio === "din" ? "1 : 1.414" : "1 : 1.618"}
+      </div>
+    </div>
+  );
+}
+
+function AnnouncementBarDemo() {
+  const [visible, setVisible] = React.useState(true);
+  const [expanded, setExpanded] = React.useState(false);
+  if (!visible) {
+    return (
+      <div className="flex items-center justify-between gap-2 forma-mono text-xs text-[var(--forma-muted)]">
+        <span>Announcement dismissed locally.</span>
+        <Button size="sm" variant="outline" onClick={() => setVisible(true)}>
+          Restore Bar
+        </Button>
+      </div>
+    );
+  }
+  return (
+    <div className="flex flex-col gap-2">
+      <AnnouncementBar
+        code="V2.4"
+        message="Forma UI v2.4 ships 119 Swiss/Bauhaus/TUI items."
+        ctaLabel={expanded ? "Hide Note" : "Release Note"}
+        onCtaClick={() => setExpanded((v) => !v)}
+        onDismiss={() => setVisible(false)}
+      />
+      {expanded ? (
+        <div className="forma-mono text-xs text-[var(--forma-muted)] px-1">
+          Includes TypeScale, LayoutRuler, and 119/119 static pre-rendered docs routes.
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+function ProgressDemo() {
+  const [pct, setPct] = React.useState(75);
+  return (
+    <div className="flex flex-col gap-3">
+      <Progress label="REGISTRY COVERAGE" value={pct} segmented />
+      <div className="flex flex-wrap gap-1.5">
+        <Button size="sm" variant="outline" onClick={() => setPct((v) => Math.max(0, v - 15))}>
+          -15%
+        </Button>
+        <Button size="sm" variant="outline" onClick={() => setPct((v) => Math.min(100, v + 15))}>
+          +15%
+        </Button>
+        <Button size="sm" variant="ghost" onClick={() => setPct(75)}>
+          Reset
+        </Button>
+      </div>
+    </div>
+  );
+}
+
+function BreadcrumbsDemo() {
+  const full = ["FORMA", "CATALOG", "119 ITEMS"];
+  const [depth, setDepth] = React.useState(3);
+  return (
+    <div className="flex flex-col gap-2">
+      <Breadcrumbs
+        items={full.slice(0, depth).map((label, idx) => ({
+          label,
+          onClick: idx < depth - 1 ? () => setDepth(idx + 1) : undefined,
+        }))}
+      />
+      {depth < full.length ? (
+        <button
+          type="button"
+          onClick={() => setDepth(full.length)}
+          className="forma-mono w-fit cursor-pointer text-xs font-semibold text-[var(--forma-accent)] hover:underline"
+        >
+          Reset full trail
+        </button>
+      ) : null}
+    </div>
+  );
+}
+
+function DialogDemo() {
+  const [open, setOpen] = React.useState(false);
+  const [note, setNote] = React.useState("Zürich Grid");
+  const [savedNote, setSavedNote] = React.useState("Zürich Grid");
+  return (
+    <div className="flex flex-wrap items-center gap-3">
+      <Dialog open={open} onOpenChange={setOpen}>
+        <DialogTrigger render={<Button size="sm" variant="primary" />}>
+          Open Dialog
+        </DialogTrigger>
+        <DialogContent
+          index="MODAL · 01"
+          title="Edit Specimen Title (Local Demo)"
+          description="Built on @base-ui/react/dialog with Escape dismiss and focus restoration."
+        >
+          <div className="flex flex-col gap-3">
+            <Input
+              aria-label="Dialog specimen title"
+              value={note}
+              onChange={(e) => setNote(e.target.value)}
+            />
+            <div className="flex justify-end gap-2">
+              <Button size="sm" variant="outline" onClick={() => setOpen(false)}>
+                Cancel
+              </Button>
+              <Button
+                size="sm"
+                variant="primary"
+                onClick={() => {
+                  setSavedNote(note.trim() || "Zürich Grid");
+                  setOpen(false);
+                }}
+              >
+                Save Locally
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+      <span className="forma-mono text-xs text-[var(--forma-muted)]" data-testid="dialog-demo-status">
+        Saved: <strong className="text-[var(--forma-fg)]">{savedNote}</strong>
+      </span>
+    </div>
+  );
+}
+
+function AlertDialogDemo() {
+  const [accentHex, setAccentHex] = React.useState("#1d4ed8");
+  const isModified = accentHex !== "#e1251b";
+  return (
+    <div className="flex flex-col gap-3">
+      <div
+        data-testid="alert-dialog-token-box"
+        data-token-value={accentHex}
+        className="flex flex-wrap items-center justify-between gap-2 border border-[var(--forma-border-subtle)] bg-[var(--forma-surface)] px-3 py-2 text-xs forma-mono"
+      >
+        <span className="inline-flex items-center gap-2">
+          <span
+            aria-hidden="true"
+            className="inline-block h-3.5 w-3.5 border border-[var(--forma-border)]"
+            style={{ backgroundColor: accentHex }}
+          />
+          <span>--demo-accent: {accentHex}</span>
+        </span>
+        <Badge variant={isModified ? "accent" : "outline"}>
+          {isModified ? "MODIFIED" : "DEFAULT"}
+        </Badge>
+      </div>
+      <div className="flex flex-wrap items-center gap-2">
+        <AlertDialog>
+          <AlertDialogTrigger render={<Button size="sm" variant="danger" disabled={!isModified} />}>
+            Reset Token
+          </AlertDialogTrigger>
+          <AlertDialogContent
+            title="Reset demo accent token? (Local Demo)"
+            description="Restores --demo-accent from #1d4ed8 back to the default Swiss Signal Red #e1251b."
+            onConfirm={() => setAccentHex("#e1251b")}
+          />
+        </AlertDialog>
+        {!isModified ? (
+          <Button size="sm" variant="outline" onClick={() => setAccentHex("#1d4ed8")}>
+            Modify Token (#1d4ed8)
+          </Button>
+        ) : null}
+      </div>
+    </div>
+  );
+}
+
+function DropdownMenuDemo() {
+  const [stageTitle, setStageTitle] = React.useState("Zürich Grid 01");
+  const [gridOn, setGridOn] = React.useState(false);
+  const [exportNote, setExportNote] = React.useState<{ ok: boolean; text: string } | null>(null);
+
+  const handleExportSvg = () => {
+    const svg = `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 297" width="420" height="297">\n  <rect width="420" height="297" fill="#ffffff"/>\n  <rect x="16" y="16" width="388" height="265" fill="none" stroke="#111111" stroke-width="2"/>\n  <text x="32" y="64" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="700" fill="#e1251b">DIN SPECIMEN · GRID ${gridOn ? "ON" : "OFF"}</text>\n  <text x="32" y="132" font-family="Space Grotesk, Be Vietnam Pro, sans-serif" font-size="30" font-weight="700" fill="#0e0e0e">${escapeDemoXml(stageTitle)}</text>\n</svg>`;
+    const res = downloadLocalSvg("forma-dropdown-specimen.svg", svg);
+    setExportNote(
+      res.ok
+        ? { ok: true, text: `Exported forma-dropdown-specimen.svg (${res.bytes} bytes)` }
+        : { ok: false, text: "Export failed in this browser." },
+    );
+  };
+
+  const handleReset = () => {
+    setStageTitle("Zürich Grid 01");
+    setGridOn(false);
+    setExportNote(null);
+  };
+
+  return (
+    <div className="flex flex-col gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <Input
+          aria-label="Dropdown stage title"
+          value={stageTitle}
+          onChange={(e) => setStageTitle(e.target.value)}
+          className="max-w-[220px]"
+        />
+        <DropdownMenu>
+          <DropdownMenuTrigger render={<Button size="sm" variant="outline" />}>
+            Stage Actions ▾
+          </DropdownMenuTrigger>
+          <DropdownMenuContent>
+            <DropdownMenuItem onClick={handleExportSvg}>
+              Export DIN SVG
+            </DropdownMenuItem>
+            <DropdownMenuItem onClick={() => setGridOn((g) => !g)}>
+              {gridOn ? "Hide 12-Col Grid" : "Toggle 12-Col Grid"}
+            </DropdownMenuItem>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem danger onClick={handleReset}>
+              Reset Stage
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </div>
+
+      {/* Real mini specimen stage modified directly by menu actions */}
+      <div
+        data-testid="dropdown-stage"
+        data-grid-active={String(gridOn)}
+        className="border border-[var(--forma-border)] bg-[var(--forma-surface)] p-4 flex flex-col gap-1.5"
+        style={
+          gridOn
+            ? {
+                backgroundImage:
+                  "linear-gradient(to right, rgba(225,37,27,0.22) 1px, transparent 1px)",
+                backgroundSize: "calc(100% / 12) 100%",
+              }
+            : undefined
+        }
+      >
+        <div className="flex items-center justify-between forma-mono text-[11px]">
+          <span className="font-bold text-[var(--forma-accent)]">SPECIMEN STAGE</span>
+          <span className="text-[var(--forma-muted)]">GRID: {gridOn ? "12-COL ON" : "OFF"}</span>
+        </div>
+        <div className="forma-display text-lg font-bold text-[var(--forma-fg)]">
+          {stageTitle || "Zürich Grid 01"}
+        </div>
+      </div>
+
+      {exportNote ? (
+        <div
+          data-testid="dropdown-export-status"
+          role={exportNote.ok ? "status" : "alert"}
+          className={`forma-mono text-xs font-semibold ${exportNote.ok ? "text-[var(--forma-success)]" : "text-[var(--forma-danger)]"}`}
+        >
+          {exportNote.ok ? "✓ " : "! "}
+          {exportNote.text}
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+function ContextMenuDemo() {
+  const SPECIMENS = [
+    { id: "01", label: "01 · Swiss Raster", jsx: `<SwissGridSystem columns={12} code="01 · SWISS" />` },
+    { id: "02", label: "02 · Bauhaus Triad", jsx: `<BauhausBadgeMatrix cells={triadCells} />` },
+  ];
+  const [selectedId, setSelectedId] = React.useState<string | null>("01");
+  const [gridOn, setGridOn] = React.useState(false);
+  const [copyState, setCopyState] = React.useState<{ kind: "idle" | "ok" | "error"; msg: string }>({
+    kind: "idle",
+    msg: "",
+  });
+  const timerRef = React.useRef<number | null>(null);
+
+  React.useEffect(() => {
+    return () => {
+      if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+    };
+  }, []);
+
+  const selectedItem = SPECIMENS.find((s) => s.id === selectedId) ?? null;
+
+  const handleCopySelected = async () => {
+    if (timerRef.current !== null) {
+      window.clearTimeout(timerRef.current);
+      timerRef.current = null;
+    }
+    if (!selectedItem) {
+      setCopyState({ kind: "error", msg: "Select a specimen first before copying JSX." });
+      return;
+    }
+    const ok = await writeClipboardText(selectedItem.jsx);
+    if (!ok) {
+      setCopyState({ kind: "error", msg: "Clipboard unavailable — select JSX manually or retry." });
+      return;
+    }
+    setCopyState({ kind: "ok", msg: `Copied JSX for ${selectedItem.label}` });
+    timerRef.current = window.setTimeout(() => {
+      timerRef.current = null;
+      setCopyState({ kind: "idle", msg: "" });
+    }, 2000);
+  };
+
+  return (
+    <div className="flex flex-col gap-3">
+      <ContextMenu>
+        <ContextMenuTrigger>
+          <div
+            tabIndex={0}
+            data-testid="context-stage"
+            data-grid-active={String(gridOn)}
+            data-selected-item={selectedId ?? "none"}
+            className="cursor-context-menu border border-dashed border-[var(--forma-border)] bg-[var(--forma-surface)] p-4 flex flex-col gap-2.5 focus-visible:outline-2 focus-visible:outline-[var(--forma-focus-ring)]"
+            style={
+              gridOn
+                ? {
+                    backgroundImage:
+                      "linear-gradient(to right, rgba(225,37,27,0.2) 1px, transparent 1px)",
+                    backgroundSize: "calc(100% / 12) 100%",
+                  }
+                : undefined
+            }
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2 forma-mono text-[11px] text-[var(--forma-muted)]">
+              <span>RIGHT-CLICK OR SHIFT+F10 FOR MENU</span>
+              <span>GRID: {gridOn ? "ON" : "OFF"} · SEL: {selectedId ?? "NONE"}</span>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              {SPECIMENS.map((item) => {
+                const isSel = selectedId === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    aria-pressed={isSel}
+                    onClick={() => setSelectedId(item.id)}
+                    className={
+                      isSel
+                        ? "cursor-pointer border border-[var(--forma-border)] bg-[var(--forma-accent)] px-3 py-2 text-left forma-mono text-xs font-bold text-[var(--forma-accent-fg)]"
+                        : "cursor-pointer border border-[var(--forma-border-subtle)] bg-[var(--forma-bg)] px-3 py-2 text-left forma-mono text-xs font-medium text-[var(--forma-fg)]"
+                    }
+                  >
+                    {item.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </ContextMenuTrigger>
+        <ContextMenuContent>
+          <ContextMenuItem onClick={handleCopySelected}>
+            Copy Selected JSX
+          </ContextMenuItem>
+          <ContextMenuItem onClick={() => setGridOn((g) => !g)}>
+            {gridOn ? "Hide Grid Overlay" : "Toggle Grid Overlay"}
+          </ContextMenuItem>
+          <ContextMenuSeparator />
+          <ContextMenuItem danger onClick={() => setSelectedId(null)}>
+            Clear Selection
+          </ContextMenuItem>
+        </ContextMenuContent>
+      </ContextMenu>
+
+      {/* Mobile/touch accessible mirror actions so touch users can also trigger without right-click */}
+      <div className="flex flex-wrap items-center gap-2 text-xs">
+        <Button size="sm" variant="outline" onClick={handleCopySelected}>
+          Copy JSX
+        </Button>
+        <Button size="sm" variant="outline" onClick={() => setGridOn((g) => !g)}>
+          {gridOn ? "Hide Grid" : "Toggle Grid"}
+        </Button>
+        <Button size="sm" variant="ghost" onClick={() => setSelectedId(null)}>
+          Clear Selection
+        </Button>
+      </div>
+
+      {copyState.kind !== "idle" ? (
+        <div
+          data-testid="context-copy-status"
+          role={copyState.kind === "error" ? "alert" : "status"}
+          className={`forma-mono text-xs font-semibold ${copyState.kind === "error" ? "text-[var(--forma-danger)]" : "text-[var(--forma-success)]"}`}
+        >
+          {copyState.kind === "error" ? "! " : "✓ "}
+          {copyState.msg}
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+function EmptyStateDemo() {
+  const [restored, setRestored] = React.useState(false);
+  if (restored) {
+    return (
+      <div className="flex flex-wrap items-center justify-between gap-2 border border-[var(--forma-border-subtle)] p-4">
+        <span className="forma-mono text-xs text-[var(--forma-fg)]">
+          ✓ Restored 3 sample specimens (Swiss, Bauhaus, TUI)
+        </span>
+        <Button size="sm" variant="outline" onClick={() => setRestored(false)}>
+          Simulate Empty
+        </Button>
+      </div>
+    );
+  }
+  return (
+    <div className="flex flex-col gap-4">
+      <EmptyState
+        index="00 / EMPTY"
+        title="No matching specimens"
+        description="Clear your active search query or broaden the movement filter."
+        action={<Button size="sm" onClick={() => setRestored(true)}>Reset Filters</Button>}
+        secondaryAction={<Button size="sm" variant="outline" onClick={() => setRestored(true)}>Browse All</Button>}
+      />
     </div>
   );
 }
@@ -249,22 +1020,7 @@ export const SHOWCASE_UI_ITEMS: ShowcaseItem[] = [
     descriptionEn: "Theme, mode, density, grid overlay & Web Audio acoustics provider supporting both global root and scoped target='self' previews.",
     descriptionVi: "Provider quản lý trường phái, chế độ sáng/tối, mật độ, lưới và âm thanh cơ khí (hỗ trợ cô lập target='self').",
     jsx: `<FormaProvider target="self" theme="bauhaus" mode="light">\n  <Button>Scoped Bauhaus Stage</Button>\n</FormaProvider>`,
-    render: () => (
-      <div className="grid grid-cols-2 gap-2">
-        <FormaProvider target="self" theme="bauhaus" mode="light">
-          <div className="forma-frame p-3 flex flex-col gap-2">
-            <Badge variant="accent">SCOPED BAUHAUS</Badge>
-            <Button size="sm">Execute</Button>
-          </div>
-        </FormaProvider>
-        <FormaProvider target="self" theme="tui" mode="dark">
-          <div className="forma-frame p-3 flex flex-col gap-2">
-            <Badge variant="accent">SCOPED TUI DARK</Badge>
-            <Button size="sm">Execute</Button>
-          </div>
-        </FormaProvider>
-      </div>
-    ),
+    render: () => <FormaProviderScopedDemo />,
   },
   {
     slug: "forma-icons",
@@ -305,16 +1061,7 @@ export const SHOWCASE_UI_ITEMS: ShowcaseItem[] = [
     descriptionEn: "Theme-adaptive geometric action button with shortcut badge and tactile press physics.",
     descriptionVi: "Nút hành động hình học kèm phím tắt TUI và phản hồi nhấn vật lý.",
     jsx: `<Button variant="primary" shortcut="↵">Execute</Button>\n<Button variant="outline">Cancel</Button>`,
-    render: () => (
-      <div className="flex flex-wrap gap-2">
-        <Button variant="primary" shortcut="↵">Primary</Button>
-        <Button variant="secondary">Secondary</Button>
-        <Button variant="outline">Outline</Button>
-        <Button variant="tertiary">Tertiary</Button>
-        <Button variant="danger">Danger</Button>
-        <Button variant="ghost">Ghost</Button>
-      </div>
-    ),
+    render: () => <ButtonDemo />,
   },
   {
     slug: "action-button",
@@ -350,14 +1097,7 @@ export const SHOWCASE_UI_ITEMS: ShowcaseItem[] = [
     descriptionEn: "Press-and-hold confirmation button with linear solid fill progress for destructive operations.",
     descriptionVi: "Nút giữ để xác nhận với thanh lấp đầy hình học tuyến tính cho thao tác quan trọng.",
     jsx: `<HoldButton durationMs={1000} onConfirm={() => purge()}>HOLD TO PURGE</HoldButton>`,
-    render: () => (
-      <div className="flex flex-wrap items-center gap-3">
-        <HoldButton durationMs={900}>HOLD 0.9s TO PURGE</HoldButton>
-        <span className="forma-mono text-[11px] text-[var(--forma-muted)]">
-          PRESS &amp; HOLD OR SPACE
-        </span>
-      </div>
-    ),
+    render: () => <HoldButtonDemo />,
   },
   {
     slug: "icon-button",
@@ -367,19 +1107,7 @@ export const SHOWCASE_UI_ITEMS: ShowcaseItem[] = [
     descriptionEn: "Square architectural icon-only control with required accessible label.",
     descriptionVi: "Nút biểu tượng vuông chuẩn tiếp cận cho thanh công cụ kỹ thuật.",
     jsx: `<IconButton label="Grid"><ColumnsIcon size={16} /></IconButton>`,
-    render: () => (
-      <div className="flex items-center gap-2">
-        <IconButton label="Grid overlay" variant="primary">
-          <ColumnsIcon size={16} />
-        </IconButton>
-        <IconButton label="Terminal" variant="outline">
-          <TerminalIcon size={16} />
-        </IconButton>
-        <IconButton label="Swiss cross" variant="secondary">
-          <SwissCrossIcon size={16} />
-        </IconButton>
-      </div>
-    ),
+    render: () => <IconButtonDemo />,
   },
   {
     slug: "toggle-group",
@@ -389,13 +1117,7 @@ export const SHOWCASE_UI_ITEMS: ShowcaseItem[] = [
     descriptionEn: "Segmented mathematical toggle bar built on @base-ui/react/toggle-group.",
     descriptionVi: "Thanh nút chọn phân đoạn xây dựng trên @base-ui/react/toggle-group.",
     jsx: `<ToggleGroup defaultValue={["grid"]}>\n  <ToggleGroupItem value="grid">GRID</ToggleGroupItem>\n  <ToggleGroupItem value="list">LIST</ToggleGroupItem>\n</ToggleGroup>`,
-    render: () => (
-      <ToggleGroup defaultValue={["grid"]}>
-        <ToggleGroupItem value="grid">GRID</ToggleGroupItem>
-        <ToggleGroupItem value="list">LIST</ToggleGroupItem>
-        <ToggleGroupItem value="tui">TUI</ToggleGroupItem>
-      </ToggleGroup>
-    ),
+    render: () => <ToggleGroupDemo />,
   },
 
   // Forms & Inputs
@@ -469,16 +1191,7 @@ export const SHOWCASE_UI_ITEMS: ShowcaseItem[] = [
     descriptionEn: "Structured Swiss form row combining indexed Label, required marker, hint, and error state.",
     descriptionVi: "Trường biểu mẫu chuẩn gồm nhãn chỉ mục, dấu bắt buộc, gợi ý và thông báo lỗi.",
     jsx: `<FormField index="01" label="Workspace Slug" required hint="Lowercase kebab-case">\n  <Input defaultValue="forma-studio" />\n</FormField>`,
-    render: () => (
-      <FormField
-        index="01"
-        label="Registry Namespace"
-        required
-        hint="Used for shadcn CLI installation path"
-      >
-        <Input defaultValue="@forma-ui/core" aria-label="Registry namespace" />
-      </FormField>
-    ),
+    render: () => <FormFieldValidationDemo />,
   },
   {
     slug: "otp-input",
@@ -548,12 +1261,7 @@ export const SHOWCASE_UI_ITEMS: ShowcaseItem[] = [
     descriptionEn: "Accessible exclusive choice list built on @base-ui/react/radio-group.",
     descriptionVi: "Nhóm chọn đơn chuẩn tiếp cận với mô tả thông số kỹ thuật.",
     jsx: `<RadioGroup defaultValue="din">\n  <RadioItem value="din" label="DIN ISO 216 (1 : 1.414)" />\n  <RadioItem value="phi" label="Golden Section (1 : 1.618)" />\n</RadioGroup>`,
-    render: () => (
-      <RadioGroup defaultValue="din">
-        <RadioItem value="din" label="DIN ISO 216 (1 : 1.414)" description="Swiss poster ratio" />
-        <RadioItem value="phi" label="Golden Section (1 : 1.618)" description="Harmonic balance" />
-      </RadioGroup>
-    ),
+    render: () => <RadioGroupDemo />,
   },
   {
     slug: "slider",
@@ -667,7 +1375,7 @@ export const SHOWCASE_UI_ITEMS: ShowcaseItem[] = [
     jsx: `<Alert tone="accent" code="SPEC 04" title="Zero Runtime Bloat">Pure CSS variables.</Alert>`,
     render: () => (
       <Alert tone="accent" code="SPEC 04" title="Zero Pixel Art · Pure Vector">
-        All 117 items run cleanly across Light &amp; Dark movements.
+        All 119 items run cleanly across Light &amp; Dark movements.
       </Alert>
     ),
   },
@@ -678,15 +1386,8 @@ export const SHOWCASE_UI_ITEMS: ShowcaseItem[] = [
     title: "AnnouncementBar",
     descriptionEn: "Exhibition-grade ticker ribbon with bulletin code, CTA button, and dismiss control.",
     descriptionVi: "Dải băng thông báo kiểu triển lãm kèm nút hành động và nút đóng.",
-    jsx: `<AnnouncementBar code="V2.4" message="Forma UI v2.4 — 117 items live!" ctaLabel="Explore" />`,
-    render: () => (
-      <AnnouncementBar
-        code="V2.4"
-        message="Forma UI v2.4 ships 117 Swiss/Bauhaus/TUI items."
-        ctaLabel="Docs"
-        dismissible={false}
-      />
-    ),
+    jsx: `<AnnouncementBar code="V2.4" message="Forma UI v2.4 — 119 items live!" ctaLabel="Explore" />`,
+    render: () => <AnnouncementBarDemo />,
   },
   {
     slug: "animated-number",
@@ -716,7 +1417,7 @@ export const SHOWCASE_UI_ITEMS: ShowcaseItem[] = [
     descriptionEn: "Segmented or continuous architectural progress bar with tabular readout.",
     descriptionVi: "Thanh tiến độ phân đoạn chuẩn lưới kỹ thuật.",
     jsx: `<Progress label="REGISTRY COVERAGE" value={100} segmented />`,
-    render: () => <Progress label="REGISTRY COVERAGE" value={100} segmented />,
+    render: () => <ProgressDemo />,
   },
   {
     slug: "spinner",
@@ -906,15 +1607,7 @@ export const SHOWCASE_UI_ITEMS: ShowcaseItem[] = [
     descriptionEn: "Monospace structural path trail with crisp slash delimiters.",
     descriptionVi: "Đường dẫn phân cấp monospace sắc nét.",
     jsx: `<Breadcrumbs items={[{ label: "FORMA" }, { label: "REGISTRY" }, { label: "V2.4" }]} />`,
-    render: () => (
-      <Breadcrumbs
-        items={[
-          { label: "FORMA" },
-          { label: "CATALOG" },
-          { label: "117 ITEMS" },
-        ]}
-      />
-    ),
+    render: () => <BreadcrumbsDemo />,
   },
   {
     slug: "pagination",
@@ -1024,22 +1717,7 @@ export const SHOWCASE_UI_ITEMS: ShowcaseItem[] = [
     descriptionEn: "Accessible Swiss modal dialog built on @base-ui/react/dialog.",
     descriptionVi: "Hộp thoại modal chuẩn tiếp cận xây dựng trên @base-ui/react/dialog.",
     jsx: `<Dialog><DialogTrigger render={<Button />}>Open</DialogTrigger><DialogContent index="MODAL · 01" title="Swiss Dialog">Body</DialogContent></Dialog>`,
-    render: () => (
-      <Dialog>
-        <DialogTrigger render={<Button size="sm" variant="primary" />}>
-          Open Dialog
-        </DialogTrigger>
-        <DialogContent
-          index="MODAL · 01"
-          title="Swiss Architectural Dialog"
-          description="Built on @base-ui/react/dialog with crisp focus trapping."
-        >
-          <p className="text-sm text-[var(--forma-muted)]">
-            Every border and surface adapts instantly across all 5 movements.
-          </p>
-        </DialogContent>
-      </Dialog>
-    ),
+    render: () => <DialogDemo />,
   },
   {
     slug: "alert-dialog",
@@ -1049,17 +1727,7 @@ export const SHOWCASE_UI_ITEMS: ShowcaseItem[] = [
     descriptionEn: "High-contrast confirmation gate for destructive or irreversible actions.",
     descriptionVi: "Hộp thoại xác nhận hành động quan trọng có độ tương phản cao.",
     jsx: `<AlertDialog><AlertDialogTrigger render={<Button variant="danger" />}>Reset</AlertDialogTrigger><AlertDialogContent title="Reset tokens?" /></AlertDialog>`,
-    render: () => (
-      <AlertDialog>
-        <AlertDialogTrigger render={<Button size="sm" variant="danger" />}>
-          Open AlertDialog
-        </AlertDialogTrigger>
-        <AlertDialogContent
-          title="Reset workspace tokens?"
-          description="Demonstrates a strict confirmation gate built on Base UI."
-        />
-      </AlertDialog>
-    ),
+    render: () => <AlertDialogDemo />,
   },
   {
     slug: "sheet",
@@ -1182,19 +1850,7 @@ export const SHOWCASE_UI_ITEMS: ShowcaseItem[] = [
     descriptionEn: "Keyboard-navigable action menu with shortcut rail built on @base-ui/react/menu.",
     descriptionVi: "Menu thả xuống điều hướng bàn phím kèm phím tắt.",
     jsx: `<DropdownMenu><DropdownMenuTrigger render={<Button />}>Menu ▾</DropdownMenuTrigger><DropdownMenuContent><DropdownMenuItem shortcut="⌘E">Export SVG</DropdownMenuItem></DropdownMenuContent></DropdownMenu>`,
-    render: () => (
-      <DropdownMenu>
-        <DropdownMenuTrigger render={<Button size="sm" variant="outline" />}>
-          Actions Menu ▾
-        </DropdownMenuTrigger>
-        <DropdownMenuContent>
-          <DropdownMenuItem shortcut="⌘E">Export DIN SVG</DropdownMenuItem>
-          <DropdownMenuItem shortcut="G">Toggle Grid</DropdownMenuItem>
-          <DropdownMenuSeparator />
-          <DropdownMenuItem danger shortcut="⌫">Reset Stage</DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
-    ),
+    render: () => <DropdownMenuDemo />,
   },
   {
     slug: "context-menu",
@@ -1204,21 +1860,7 @@ export const SHOWCASE_UI_ITEMS: ShowcaseItem[] = [
     descriptionEn: "Crisp bordered right-click architectural menu built on @base-ui/react/context-menu.",
     descriptionVi: "Menu chuột phải kẻ khung sắc gọn xây dựng trên @base-ui/react/context-menu.",
     jsx: `<ContextMenu><ContextMenuTrigger>Right-click area</ContextMenuTrigger><ContextMenuContent><ContextMenuItem shortcut="⌘C">Copy Token</ContextMenuItem></ContextMenuContent></ContextMenu>`,
-    render: () => (
-      <ContextMenu>
-        <ContextMenuTrigger>
-          <div className="forma-panel forma-mono cursor-context-menu border border-dashed border-[var(--forma-border)] px-4 py-4 text-center text-xs font-bold uppercase text-[var(--forma-muted)]">
-            RIGHT-CLICK INSIDE THIS SWISS ZONE
-          </div>
-        </ContextMenuTrigger>
-        <ContextMenuContent>
-          <ContextMenuItem shortcut="⌘C">Copy Component JSX</ContextMenuItem>
-          <ContextMenuItem shortcut="G">Inspect 12-Col Grid</ContextMenuItem>
-          <ContextMenuSeparator />
-          <ContextMenuItem danger shortcut="⌫">Clear Selection</ContextMenuItem>
-        </ContextMenuContent>
-      </ContextMenu>
-    ),
+    render: () => <ContextMenuDemo />,
   },
 
   // Wave 6 (v2.4.0) — 12 Micro-Components
@@ -1403,24 +2045,7 @@ export const SHOWCASE_UI_ITEMS: ShowcaseItem[] = [
     descriptionEn: "Minimalist grid-aligned empty state container with geometric mark, index code, concise copy, and action slot.",
     descriptionVi: "Khối trạng thái trống tối giản chuẩn lưới 12 cột có dấu ấn hình học, mã chỉ mục và khe nút hành động.",
     jsx: `<EmptyState index="00 / EMPTY" title="No results found" description="Try adjusting your filters." action={<Button size="sm">Reset</Button>} />`,
-    render: () => (
-      <div className="flex flex-col gap-4">
-        <EmptyState
-          index="00 / EMPTY"
-          title="No matching specimens"
-          description="Clear your active search query or broaden the movement filter."
-          action={<Button size="sm">Reset Filters</Button>}
-          secondaryAction={<Button size="sm" variant="outline">Browse All</Button>}
-        />
-        <EmptyState
-          align="left"
-          compact
-          index="01 / LOGS"
-          title="Queue is idle"
-          description="Incoming build telemetry will appear here automatically."
-        />
-      </div>
-    ),
+    render: () => <EmptyStateDemo />,
   },
   {
     slug: "split-pane",

@@ -58,7 +58,7 @@
   --forma-grid-baseline: rgba(17, 17, 17, 0.055);
   --forma-canvas-pattern: linear-gradient(
     to right,
-    rgba(225, 37, 27, 0.065) 1px,
+    rgba(225, 37, 27, 0.035) 1px,
     transparent 1px
   );
   --forma-canvas-pattern-size: calc(100% / 12) 100%;
@@ -122,7 +122,7 @@
   --forma-grid-baseline: rgba(244, 243, 239, 0.05);
   --forma-canvas-pattern: linear-gradient(
     to right,
-    rgba(225, 37, 27, 0.09) 1px,
+    rgba(225, 37, 27, 0.055) 1px,
     transparent 1px
   );
   --forma-canvas-pattern-size: calc(100% / 12) 100%;
@@ -166,6 +166,11 @@
 [data-forma-theme="swiss"] .forma-section-head {
   border-left: 3px solid var(--forma-accent);
   padding-left: 16px;
+}
+
+[data-forma-theme="swiss"] .forma-specimen-row {
+  border-top: 1px solid var(--forma-border);
+  background-color: transparent;
 }
 
 [data-forma-theme="swiss"] .forma-btn:hover:not(:disabled) {

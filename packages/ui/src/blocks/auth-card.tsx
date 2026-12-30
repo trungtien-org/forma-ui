@@ -26,16 +26,34 @@ export function AuthCard({
   const { playSound } = useForma();
   const [authMode, setAuthMode] = React.useState<"password" | "otp">("password");
   const [email, setEmail] = React.useState("architect@forma.swiss");
+  const [password, setPassword] = React.useState("swiss-grid-1958");
   const [otp, setOtp] = React.useState("482910");
   const [status, setStatus] = React.useState<string | null>(null);
+  const [error, setError] = React.useState<string | null>(null);
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
+    setError(null);
+    if (!email.trim() || !email.includes("@")) {
+      setStatus(null);
+      setError("Enter a valid demo email address.");
+      return;
+    }
+    if (authMode === "password" && password.trim().length < 6) {
+      setStatus(null);
+      setError("Demo passkey must be at least 6 characters.");
+      return;
+    }
+    if (authMode === "otp" && otp.replace(/\s+/g, "").length < 6) {
+      setStatus(null);
+      setError("Enter all 6 digits of the demo OTP code.");
+      return;
+    }
     playSound("confirm");
     setStatus(
       authMode === "otp"
-        ? `OTP VERIFIED FOR ${email.toUpperCase()}`
-        : `SESSION ISSUED FOR ${email.toUpperCase()}`,
+        ? `LOCAL DEMO ONLY · OTP VERIFIED FOR ${email.toUpperCase()}`
+        : `LOCAL DEMO ONLY · SIMULATED SIGN-IN FOR ${email.toUpperCase()}`,
     );
     onAuthenticate?.({ mode: authMode, email });
   };
@@ -50,7 +68,7 @@ export function AuthCard({
     >
       <div className="border-b border-[var(--forma-border)] bg-[var(--forma-surface-alt)] px-5 py-4">
         <div className="forma-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--forma-accent)]">
-          GATE · 01 / IDENTITY
+          GATE · 01 / LOCAL DEMO (NO SERVER)
         </div>
         <h3 className="forma-display mt-1 text-xl font-bold text-[var(--forma-fg)]">
           {title}
@@ -100,7 +118,11 @@ export function AuthCard({
             </span>
             <input
               type="password"
-              defaultValue="swiss-grid-1958"
+              value={password}
+              onChange={(e) => {
+                setPassword(e.target.value);
+                setError(null);
+              }}
               className="forma-inset forma-mono h-10 bg-[var(--forma-surface)] px-3 text-base sm:text-sm text-[var(--forma-fg)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--forma-focus-ring)]"
             />
           </label>
@@ -120,8 +142,14 @@ export function AuthCard({
           {authMode === "otp" ? "VERIFY CODE →" : "AUTHENTICATE →"}
         </button>
 
+        {error ? (
+          <div role="alert" className="forma-mono border border-[var(--forma-danger)] bg-[var(--forma-surface-alt)] px-3 py-2 text-[11px] font-bold text-[var(--forma-danger)]">
+            ! {error}
+          </div>
+        ) : null}
+
         {status ? (
-          <div className="forma-mono border border-[var(--forma-success)] bg-[var(--forma-surface-alt)] px-3 py-2 text-[11px] font-bold text-[var(--forma-success)]">
+          <div role="status" className="forma-mono border border-[var(--forma-success)] bg-[var(--forma-surface-alt)] px-3 py-2 text-[11px] font-bold text-[var(--forma-success)]">
             ✓ {status}
           </div>
         ) : null}

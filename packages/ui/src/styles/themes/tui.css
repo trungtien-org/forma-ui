@@ -180,10 +180,20 @@
 }
 
 [data-forma-theme="tui"] .forma-section-head {
+  border-left: 3px solid var(--forma-accent);
+  padding: 2px 0 2px 14px;
+  background-color: transparent;
+}
+
+[data-forma-theme="tui"] .forma-specimen-row {
   border: 1px solid var(--forma-border);
-  border-left: 4px solid var(--forma-accent);
   background-color: var(--forma-surface);
-  padding: 12px 16px;
+}
+
+[data-forma-theme="tui"] .forma-docs-prose {
+  font-family: "Be Vietnam Pro", "Inter", system-ui, sans-serif;
+  text-transform: none;
+  line-height: 1.65;
 }
 
 /* Box-drawing double-rule terminal pane framing */

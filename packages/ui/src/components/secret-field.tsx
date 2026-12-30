@@ -8,7 +8,7 @@
  * registryDependencies="forma-provider"
  */
 import * as React from "react";
-import { cn } from "../lib/cn";
+import { cn, writeClipboardText } from "../lib/cn";
 import { useForma } from "../provider/FormaProvider";
 
 export interface SecretFieldProps
@@ -21,7 +21,7 @@ export function SecretField({
   label,
   copyable = true,
   value,
-  defaultValue = "frm_live_98a7c4e21b0f44d9",
+  defaultValue = "demo_token_sample_98a7c4e2",
   onChange,
   readOnly,
   className,
@@ -30,21 +30,38 @@ export function SecretField({
   const { playSound } = useForma();
   const [revealed, setRevealed] = React.useState(false);
   const [copied, setCopied] = React.useState(false);
+  const [copyError, setCopyError] = React.useState<string | null>(null);
   const [hasCopiedOnce, setHasCopiedOnce] = React.useState(false);
   const [internal, setInternal] = React.useState(String(defaultValue));
+  const timerRef = React.useRef<number | null>(null);
 
   const current = value !== undefined ? String(value) : internal;
 
+  React.useEffect(() => {
+    return () => {
+      if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+    };
+  }, []);
+
   const handleCopy = async () => {
-    playSound("confirm");
-    try {
-      await navigator.clipboard?.writeText(current);
-    } catch {
-      // ignore in restricted environments
+    if (timerRef.current !== null) {
+      window.clearTimeout(timerRef.current);
+      timerRef.current = null;
     }
+    setCopyError(null);
+    const ok = await writeClipboardText(current);
+    if (!ok) {
+      setCopied(false);
+      setCopyError("Clipboard unavailable — use SHOW to copy manually or retry.");
+      return;
+    }
+    playSound("confirm");
     setHasCopiedOnce(true);
     setCopied(true);
-    window.setTimeout(() => setCopied(false), 1500);
+    timerRef.current = window.setTimeout(() => {
+      timerRef.current = null;
+      setCopied(false);
+    }, 1500);
   };
 
   return (
@@ -91,7 +108,7 @@ export function SecretField({
                 )}
                 aria-hidden={copied || undefined}
               >
-                COPY
+                {copyError ? "RETRY" : "COPY"}
               </span>
               <span
                 className={cn(
@@ -106,8 +123,13 @@ export function SecretField({
           </button>
         ) : null}
       </div>
+      {copyError ? (
+        <span role="alert" className="forma-mono text-[11px] font-semibold text-[var(--forma-danger)]">
+          {copyError}
+        </span>
+      ) : null}
       <span className="sr-only" role="status" aria-live="polite">
-        {copied ? "Copied secret to clipboard" : ""}
+        {copied ? "Copied value to clipboard" : ""}
       </span>
     </div>
   );

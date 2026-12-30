@@ -1568,6 +1568,23 @@
       ]
     },
     {
+      "name": "layout-ruler",
+      "type": "registry:block",
+      "title": "LayoutRuler",
+      "description": "Interactive Swiss architectural grid and caliper ruler for inspecting asymmetric column spans, gutters, and 4px/8px baseline rhythm.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json",
+        "https://trungtien-org.github.io/forma-ui/r/segmented-control.json"
+      ],
+      "files": [
+        {
+          "path": "ui/forma/layout-ruler.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "leaderboard",
       "type": "registry:block",
       "title": "Leaderboard",
@@ -1977,6 +1994,24 @@
       "files": [
         {
           "path": "ui/forma/tui-status-bar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "type-scale",
+      "type": "registry:block",
+      "title": "TypeScale",
+      "description": "Interactive typographic scale specimen with harmonic ratios (DIN √2, Perfect Fourth, Major Third), live Vietnamese diacritic preview, and computed px/rem/line-height telemetry.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/forma-ui/r/forma-provider.json",
+        "https://trungtien-org.github.io/forma-ui/r/input.json",
+        "https://trungtien-org.github.io/forma-ui/r/segmented-control.json"
+      ],
+      "files": [
+        {
+          "path": "ui/forma/type-scale.tsx",
           "type": "registry:ui"
         }
       ]

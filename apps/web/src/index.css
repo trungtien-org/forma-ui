@@ -16,3 +16,37 @@ body {
   max-width: 1440px;
   margin-inline: auto;
 }
+
+/* Print ONLY the pure editorial poster sheet (no nav, toolbar, controls, or alignment grid) */
+@media print {
+  header,
+  footer,
+  .forma-grid-overlay,
+  .forma-no-print {
+    display: none !important;
+  }
+
+  body,
+  .forma-app-shell {
+    background: #ffffff !important;
+    background-image: none !important;
+  }
+
+  main {
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: none !important;
+  }
+
+  [data-forma-poster-sheet="true"] {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    box-shadow: none !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  [data-forma-poster-sheet="true"] .forma-poster-guide-grid {
+    display: none !important;
+  }
+}

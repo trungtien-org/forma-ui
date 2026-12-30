@@ -90,6 +90,8 @@ export * from "./blocks/metric-specimen";
 export * from "./blocks/theme-specimen-bar";
 export * from "./blocks/split-flap-studio";
 export * from "./blocks/swiss-poster-composer";
+export * from "./blocks/type-scale";
+export * from "./blocks/layout-ruler";
 
 // 30 App, Data, AI, Productivity & SaaS Blocks (v2.0)
 export * from "./blocks/data-table";
