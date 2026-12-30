@@ -1,6 +1,5 @@
 import * as React from "react";
 import {
-  Badge,
   CodeBlock,
   Dialog,
   DialogContent,
@@ -28,7 +27,6 @@ export function ShowcaseCard({
 }: ShowcaseCardProps) {
   const [showCode, setShowCode] = React.useState(false);
   const [copiedCmd, setCopiedCmd] = React.useState(false);
-  const [hasCopiedOnce, setHasCopiedOnce] = React.useState(false);
 
   const shadcnCmd = `npx shadcn@latest add ${REGISTRY_BASE}/${item.slug}.json`;
   const cliCmd = `node packages/cli/dist/index.js add ${item.slug}`;
@@ -40,7 +38,6 @@ export function ShowcaseCard({
     } catch {
       // ignore
     }
-    setHasCopiedOnce(true);
     setCopiedCmd(true);
     window.setTimeout(() => setCopiedCmd(false), 1500);
   };
@@ -50,43 +47,40 @@ export function ShowcaseCard({
       id={`item-${item.slug}`}
       className={
         item.span === "full"
-          ? "forma-showcase-card forma-frame lg:col-span-2 flex flex-col bg-[var(--forma-surface)]"
-          : "forma-showcase-card forma-frame flex flex-col bg-[var(--forma-surface)]"
+          ? "forma-specimen-row lg:col-span-2 flex flex-col pt-4"
+          : "forma-specimen-row flex flex-col pt-4"
       }
     >
-      {/* Header rail */}
-      <header className="forma-showcase-header flex flex-wrap items-start justify-between gap-2 border-b border-[var(--forma-border)] bg-[var(--forma-surface-alt)] px-4 py-3">
+      {/* Clean Specimen Header Rail — hairline Swiss editorial hierarchy, no noisy card chrome */}
+      <header className="flex items-start justify-between gap-3 px-1 pb-3">
         <div className="flex flex-col gap-1 min-w-0 flex-1">
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span className="forma-mono forma-tabular bg-[var(--forma-fg)] px-1.5 py-0.5 text-[11px] font-bold text-[var(--forma-bg)]">
+          <div className="flex flex-wrap items-baseline gap-2.5">
+            <span className="forma-mono forma-tabular text-xs font-semibold text-[var(--forma-accent)]">
               {String(index + 1).padStart(3, "0")}
             </span>
-            <Badge variant={item.kind === "block" ? "accent" : "outline"}>
+            <h3 className="forma-display text-lg font-bold text-[var(--forma-fg)] m-0 leading-snug">
+              {docHref ? (
+                <a
+                  href={docHref}
+                  onClick={(e) => {
+                    if (onOpenDoc) {
+                      e.preventDefault();
+                      onOpenDoc(item.slug);
+                    }
+                  }}
+                  className="hover:text-[var(--forma-accent)] hover:underline"
+                >
+                  {item.title}
+                </a>
+              ) : (
+                item.title
+              )}
+            </h3>
+            <span className="forma-mono text-[11px] text-[var(--forma-muted)]">
               {catLabel}
-            </Badge>
-            <code className="forma-mono text-[11px] font-semibold text-[var(--forma-muted)]">
-              {item.slug}
-            </code>
+            </span>
           </div>
-          <h3 className="forma-display text-base sm:text-lg font-bold text-[var(--forma-fg)]">
-            {docHref ? (
-              <a
-                href={docHref}
-                onClick={(e) => {
-                  if (onOpenDoc) {
-                    e.preventDefault();
-                    onOpenDoc(item.slug);
-                  }
-                }}
-                className="hover:underline"
-              >
-                {item.title}
-              </a>
-            ) : (
-              item.title
-            )}
-          </h3>
-          <p className="text-xs text-[var(--forma-muted)] leading-relaxed">
+          <p className="forma-docs-prose text-sm text-[var(--forma-muted)] m-0">
             {locale === "vi" ? item.descriptionVi : item.descriptionEn}
           </p>
         </div>
@@ -100,21 +94,21 @@ export function ShowcaseCard({
                 onOpenDoc(item.slug);
               }
             }}
-            className="forma-mono shrink-0 border border-current/40 px-2.5 py-1 text-[11px] font-bold uppercase hover:underline"
+            className="forma-mono shrink-0 text-xs font-semibold text-[var(--forma-fg)] hover:text-[var(--forma-accent)] hover:underline pt-1"
           >
-            {locale === "vi" ? "CHI TIẾT →" : "DOCS →"}
+            {locale === "vi" ? "Tài liệu →" : "Docs →"}
           </a>
         ) : null}
       </header>
 
-      {/* Live interactive preview stage */}
-      <div className="flex-1 p-4 sm:p-5 bg-[var(--forma-bg)]/45 overflow-x-auto">
+      {/* Calm Interactive Preview Stage */}
+      <div className="border border-[var(--forma-border-subtle)] bg-[var(--forma-surface)] p-5 sm:p-6 overflow-x-auto">
         {item.render(locale)}
       </div>
 
       {/* Optional inline JSX code viewer */}
       {showCode ? (
-        <div className="border-t border-[var(--forma-border)] bg-[var(--forma-surface)] p-4 flex flex-col gap-2">
+        <div className="border-x border-b border-[var(--forma-border-subtle)] bg-[var(--forma-surface)] p-4 flex flex-col gap-2">
           <CodeBlock
             language="tsx"
             filename={`${item.slug}.tsx`}
@@ -130,52 +124,43 @@ export function ShowcaseCard({
         </div>
       ) : null}
 
-      {/* Action footer */}
-      <footer className="forma-mono flex flex-wrap items-center justify-between gap-2 border-t border-[var(--forma-border)] bg-[var(--forma-surface-alt)] px-4 py-2 text-[11px]">
-        <button
-          type="button"
-          onClick={copyShadcn}
-          title={shadcnCmd}
-          className="forma-touch-target cursor-pointer truncate max-w-[260px] sm:max-w-[340px] text-left font-bold text-[var(--forma-fg)] hover:text-[var(--forma-accent)]"
-        >
-          <span className="forma-text-swap">
-            <span
-              className={
-                copiedCmd
-                  ? "invisible"
-                  : hasCopiedOnce
-                    ? "forma-text-swap-active"
-                    : undefined
-              }
-              aria-hidden={copiedCmd || undefined}
-            >
-              {`$ npx shadcn@latest add …/${item.slug}.json`}
-            </span>
-            <span
-              className={
-                copiedCmd ? "forma-text-swap-active" : "invisible"
-              }
-              aria-hidden={!copiedCmd || undefined}
-            >
-              {locale === "vi" ? "✓ ĐÃ SAO CHÉP SHADCN" : "✓ COPIED SHADCN ADD"}
-            </span>
-          </span>
-        </button>
-        <span className="sr-only" role="status" aria-live="polite">
-          {copiedCmd ? `Copied install command for ${item.slug}` : ""}
-        </span>
+      {/* Minimalist Specimen Action Strip */}
+      <footer className="flex flex-wrap items-center justify-between gap-2 pt-2.5 px-1 text-xs text-[var(--forma-muted)]">
+        <code className="forma-mono text-[11px] text-[var(--forma-muted)]">
+          {item.slug}
+        </code>
 
-        <div className="flex items-center gap-1.5 shrink-0">
+        <div className="flex items-center gap-3 shrink-0">
+          <button
+            type="button"
+            onClick={copyShadcn}
+            title={shadcnCmd}
+            className="forma-touch-target cursor-pointer font-medium text-[var(--forma-fg)] hover:text-[var(--forma-accent)] hover:underline"
+          >
+            {copiedCmd
+              ? locale === "vi"
+                ? "Đã chép lệnh ✓"
+                : "Copied ✓"
+              : locale === "vi"
+                ? "Chép lệnh shadcn"
+                : "Copy shadcn"}
+          </button>
+          <span className="sr-only" role="status" aria-live="polite">
+            {copiedCmd ? `Copied install command for ${item.slug}` : ""}
+          </span>
+
           <button
             type="button"
             onClick={() => setShowCode((v) => !v)}
-            className="forma-touch-target forma-interactive bg-[var(--forma-surface)] px-2.5 py-1 text-[11px] font-bold uppercase text-[var(--forma-fg)]"
+            className="forma-touch-target cursor-pointer font-medium text-[var(--forma-fg)] hover:text-[var(--forma-accent)] hover:underline"
           >
             {showCode
               ? locale === "vi"
-                ? "ẨN JSX"
-                : "HIDE JSX"
-              : "</> JSX"}
+                ? "Ẩn mã"
+                : "Hide code"
+              : locale === "vi"
+                ? "Xem JSX"
+                : "JSX"}
           </button>
 
           <Dialog>
@@ -183,11 +168,11 @@ export function ShowcaseCard({
               render={
                 <button
                   type="button"
-                  className="forma-touch-target forma-interactive bg-[var(--forma-fg)] px-2.5 py-1 text-[11px] font-bold uppercase text-[var(--forma-bg)]"
+                  className="forma-touch-target cursor-pointer font-medium text-[var(--forma-fg)] hover:text-[var(--forma-accent)] hover:underline"
                 />
               }
             >
-              {locale === "vi" ? "⤢ XEM LỚN" : "⤢ INSPECT"}
+              {locale === "vi" ? "Phóng lớn" : "Inspect"}
             </DialogTrigger>
             <DialogContent
               className="w-[min(95vw,920px)] max-h-[88vh] overflow-y-auto"
@@ -196,7 +181,7 @@ export function ShowcaseCard({
               description={locale === "vi" ? item.descriptionVi : item.descriptionEn}
             >
               <div className="flex flex-col gap-4">
-                <div className="forma-panel p-4 overflow-x-auto">
+                <div className="border border-[var(--forma-border-subtle)] bg-[var(--forma-bg)] p-5 overflow-x-auto">
                   {item.render(locale)}
                 </div>
                 <CodeBlock

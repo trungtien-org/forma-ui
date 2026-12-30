@@ -9,12 +9,14 @@ import {
   GridMeter,
   IndexCallout,
   InlineEdit,
+  LayoutRuler,
   NumberStepper,
   SegmentedControl,
   SplitPane,
   StatusDot,
   SteppedSparkline,
   ThemeSpecimenBar,
+  TypeScale,
 } from "../index";
 
 afterEach(() => {
@@ -395,5 +397,29 @@ describe("Forma UI v2.4 — 12 Micro-Components & Craft Upgrade", () => {
       </FormaProvider>,
     );
     expect(document.documentElement.style.colorScheme).toBe("dark");
+  });
+
+  it("TypeScale updates specimen text and ratio interactively", () => {
+    render(
+      <FormaProvider target="self" theme="swiss">
+        <TypeScale locale="vi" />
+      </FormaProvider>,
+    );
+    const input = screen.getByRole("textbox", { name: "Văn bản thử thang chữ" });
+    fireEvent.change(input, { target: { value: "Thử nghiệm dấu Ế Ộ Ữ Ẫ" } });
+    expect(screen.getAllByText("Thử nghiệm dấu Ế Ộ Ữ Ẫ").length).toBeGreaterThanOrEqual(5);
+    fireEvent.click(screen.getByRole("radio", { name: "Bậc 3 (1.250)" }));
+    expect(screen.getByText(/Tỷ lệ 1\.250/)).toBeInTheDocument();
+  });
+
+  it("LayoutRuler updates asymmetric column splits and column count", () => {
+    render(
+      <FormaProvider target="self" theme="swiss">
+        <LayoutRuler locale="en" defaultColumns={12} defaultSplit={8} />
+      </FormaProvider>,
+    );
+    expect(screen.getByText("8/12 · 67%")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("radio", { name: "8 col" }));
+    expect(screen.getByText(/8 cols/)).toBeInTheDocument();
   });
 });

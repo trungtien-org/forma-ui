@@ -1,392 +1,587 @@
 import * as React from "react";
 import {
   Badge,
-  BauhausBadgeMatrix,
   Button,
   CopyField,
-  DataTickerBar,
+  FORMA_THEMES,
   FORMA_THEME_META,
   FormaProvider,
-  KineticHeadline,
+  GridMeter,
+  Input,
+  LayoutRuler,
+  SegmentedControl,
   SplitFlapBoard,
-  SwissGridSystem,
+  Switch,
+  SwissGridIcon,
   SwissRailwayClock,
+  TypeScale,
   useForma,
+  type FormaDensity,
   type FormaTheme,
 } from "@trungtien-org/forma-ui";
+import { ALL_SHOWCASE_ITEMS } from "../data/showcase-catalog";
 import { APP_VERSION, COPY, type Locale, type NavSection } from "../i18n";
 
 interface OverviewSectionProps {
   locale: Locale;
   onNavigate: (section: NavSection) => void;
-  onOpenPalette: () => void;
+  onOpenDoc: (slug: string) => void;
+  getDocHref: (slug: string) => string;
 }
 
 const SHADCN_QUICK_ADD =
   "npx shadcn@latest add https://trungtien-org.github.io/forma-ui/r/forma-provider.json";
 
-const HERO_BOARDS: Record<Locale, string[][]> = {
+type PosterScale = "compact" | "standard" | "exhibition";
+
+const SCALE_SIZE_CLASS: Record<PosterScale, string> = {
+  compact: "text-3xl sm:text-4xl lg:text-[2.75rem]",
+  standard: "text-4xl sm:text-5xl lg:text-[3.75rem]",
+  exhibition: "text-4xl sm:text-6xl lg:text-[4.4rem]",
+};
+
+const SCALE_LEADING: Record<PosterScale, string> = {
+  compact: "1.18",
+  standard: "1.12",
+  exhibition: "1.08",
+};
+
+const MOVEMENT_SWATCH: Record<FormaTheme, string> = {
+  swiss: "#e1251b",
+  bauhaus: "#1d4ed8",
+  brutal: "#ffe500",
+  tui: "#22e584",
+  poster: "#ff4d00",
+};
+
+const DEPARTURE_PRESETS: Record<
+  Locale,
+  Array<{ id: string; label: string; lines: string[] }>
+> = {
   en: [
-    [
-      "■ FORMA UI  V2.4  ",
-      "● SWISS · BAUHAUS ",
-      "▲ BRUTAL · TUI    ",
-      "◆ 117 LIVE · 48SVG",
-    ],
-    [
-      "■ ZURICH HB 14:07 ",
-      "● SAIGON SE1 19:30",
-      "▲ 1 API · 5 STYLES",
-      "◆ ZERO BLOAT · MIT",
-    ],
+    {
+      id: "zurich",
+      label: "Zürich HB",
+      lines: [
+        "■ IC3 CHUR   14:07",
+        "● IR36 BASEL 14:15",
+        "▲ EC52 MILAN 14:33",
+      ],
+    },
+    {
+      id: "saigon",
+      label: "Sài Gòn SE1",
+      lines: [
+        "■ SE1 HA NOI 19:30",
+        "● SE4 DANANG 20:15",
+        "▲ SPT2 PHANT 06:40",
+      ],
+    },
+    {
+      id: "studio",
+      label: "Design System",
+      lines: [
+        "■ SWISS GRID 12COL",
+        "● BAUHAUS 25 TRIAD",
+        "▲ BRUTAL TUI POST ",
+      ],
+    },
   ],
   vi: [
-    [
-      "■ FORMA UI  V2.4  ",
-      "● LUOI THUY SI 12C",
-      "▲ BAUHAUS · TUI   ",
-      "◆ 117 MUC LIVE OK ",
-    ],
-    [
-      "■ HA NOI SE1 19:30",
-      "● ZURICH IC3 14:07",
-      "▲ 1 API · 5 PHONG ",
-      "◆ SONG NGU EN/VI  ",
-    ],
+    {
+      id: "saigon",
+      label: "Ga Sài Gòn",
+      lines: [
+        "■ SE1 HA NOI 19:30",
+        "● SE4 DANANG 20:15",
+        "▲ SPT2 PHANT 06:40",
+      ],
+    },
+    {
+      id: "zurich",
+      label: "Zürich HB",
+      lines: [
+        "■ IC3 CHUR   14:07",
+        "● IR36 BASEL 14:15",
+        "▲ EC52 MILAN 14:33",
+      ],
+    },
+    {
+      id: "studio",
+      label: "Trường phái",
+      lines: [
+        "■ THUY SI 12 COT  ",
+        "● BAUHAUS DESSAU  ",
+        "▲ BRUTAL TUI POST ",
+      ],
+    },
   ],
 };
 
-function FiveMovementPosters({
-  locale,
-  activeTheme,
-  onSelectTheme,
+/**
+ * Original architectural geometric SVG construction anchored directly to the poster grid.
+ * Each of the 5 movements gets its own genuine geometric structure — never a generic icon.
+ */
+function PosterGeometricArtwork({
+  theme,
+  scale,
 }: {
-  locale: Locale;
-  activeTheme: FormaTheme;
-  onSelectTheme: (id: FormaTheme) => void;
+  theme: FormaTheme;
+  scale: PosterScale;
 }) {
-  const activateLabel = (id: FormaTheme) =>
-    activeTheme === id
-      ? locale === "vi"
-        ? "ĐANG KÍCH HOẠT ✓"
-        : "ACTIVE THEME ✓"
-      : locale === "vi"
-        ? "ÁP DỤNG NGAY"
-        : "ACTIVATE";
+  const accentScale = scale === "exhibition" ? 1.03 : scale === "compact" ? 0.94 : 1;
+
+  if (theme === "bauhaus") {
+    // Bauhaus Dessau 1925 — Constructivist intersecting Kandinsky geometric planes
+    return (
+      <svg
+        viewBox="0 0 320 260"
+        aria-hidden="true"
+        className="w-full h-auto block select-none"
+      >
+        <g transform={`translate(160 130) scale(${accentScale}) translate(-160 -130)`}>
+          {/* Structural drafting axes */}
+          <line x1="16" y1="224" x2="304" y2="224" stroke="var(--forma-border)" strokeWidth="2" />
+          <line x1="48" y1="16" x2="48" y2="244" stroke="var(--forma-border)" strokeWidth="2" />
+          {/* Blue Kandinsky circle anchored upper-right */}
+          <circle
+            cx="216"
+            cy="96"
+            r="72"
+            fill="var(--forma-secondary)"
+            stroke="var(--forma-border)"
+            strokeWidth="2.5"
+          />
+          {/* Red square lower-left */}
+          <rect
+            x="48"
+            y="108"
+            width="116"
+            height="116"
+            fill="var(--forma-accent)"
+            stroke="var(--forma-border)"
+            strokeWidth="2.5"
+          />
+          {/* Yellow triangle intersecting the diagonal */}
+          <polygon
+            points="170,68 278,224 106,224"
+            fill="var(--forma-tertiary)"
+            fillOpacity="0.94"
+            stroke="var(--forma-border)"
+            strokeWidth="2.5"
+            strokeLinejoin="miter"
+          />
+          {/* Constructivist diagonal tie bar */}
+          <line x1="28" y1="42" x2="292" y2="196" stroke="var(--forma-border)" strokeWidth="3" />
+          <circle cx="48" cy="108" r="7" fill="var(--forma-bg)" stroke="var(--forma-border)" strokeWidth="2.5" />
+        </g>
+      </svg>
+    );
+  }
+
+  if (theme === "brutal") {
+    // Neo-Brutal — Raw cut-block offset plates with hard black shadow & crop marks
+    return (
+      <svg
+        viewBox="0 0 320 260"
+        aria-hidden="true"
+        className="w-full h-auto block select-none"
+      >
+        <g transform={`translate(160 130) scale(${accentScale}) translate(-160 -130)`}>
+          {/* Hard shadow + yellow slab */}
+          <rect x="34" y="34" width="164" height="148" fill="#000000" />
+          <rect
+            x="24"
+            y="24"
+            width="164"
+            height="148"
+            fill="var(--forma-accent)"
+            stroke="var(--forma-border)"
+            strokeWidth="3.5"
+          />
+          {/* Coral offset plate */}
+          <rect x="148" y="96" width="144" height="132" fill="#000000" />
+          <rect
+            x="138"
+            y="86"
+            width="144"
+            height="132"
+            fill="var(--forma-secondary)"
+            stroke="var(--forma-border)"
+            strokeWidth="3.5"
+          />
+          {/* Heavy geometric stripe & circular registration punch */}
+          <rect
+            x="52"
+            y="144"
+            width="110"
+            height="28"
+            fill="var(--forma-surface)"
+            stroke="var(--forma-border)"
+            strokeWidth="3"
+          />
+          <circle
+            cx="210"
+            cy="152"
+            r="34"
+            fill="var(--forma-surface)"
+            stroke="var(--forma-border)"
+            strokeWidth="3.5"
+          />
+          <line x1="196" y1="152" x2="224" y2="152" stroke="var(--forma-border)" strokeWidth="3.5" />
+          <line x1="210" y1="138" x2="210" y2="166" stroke="var(--forma-border)" strokeWidth="3.5" />
+          {/* Corner registration crosses */}
+          <path d="M266 36 H286 M276 26 V46" stroke="var(--forma-fg)" strokeWidth="3" />
+          <path d="M26 218 H46 M36 208 V228" stroke="var(--forma-fg)" strokeWidth="3" />
+        </g>
+      </svg>
+    );
+  }
+
+  if (theme === "tui") {
+    // High-Density TUI — Precision wireframe coordinate plane & vector reticle
+    return (
+      <svg
+        viewBox="0 0 320 260"
+        aria-hidden="true"
+        className="w-full h-auto block select-none"
+      >
+        {/* Terminal bounding grid */}
+        <rect
+          x="16"
+          y="18"
+          width="288"
+          height="224"
+          fill="var(--forma-bg)"
+          stroke="var(--forma-border)"
+          strokeWidth="1.5"
+        />
+        {[64, 112, 160, 208, 256].map((x) => (
+          <line
+            key={x}
+            x1={x}
+            y1="18"
+            x2={x}
+            y2="242"
+            stroke="var(--forma-border)"
+            strokeDasharray="3 4"
+            strokeWidth="1"
+          />
+        ))}
+        {[66, 114, 162, 210].map((y) => (
+          <line
+            key={y}
+            x1="16"
+            y1={y}
+            x2="304"
+            y2={y}
+            stroke="var(--forma-border)"
+            strokeDasharray="3 4"
+            strokeWidth="1"
+          />
+        ))}
+        {/* Stepped typographic waveform & reticle */}
+        <polyline
+          points="32,190 76,190 76,138 124,138 124,84 196,84 196,154 244,154 244,62 288,62"
+          fill="none"
+          stroke="var(--forma-accent)"
+          strokeWidth="2.5"
+        />
+        <circle cx="196" cy="84" r="24" fill="none" stroke="var(--forma-secondary)" strokeWidth="1.5" strokeDasharray="4 3" />
+        <circle cx="196" cy="84" r="5" fill="var(--forma-secondary)" />
+        <rect x="32" y="32" width="84" height="22" fill="var(--forma-accent)" />
+        <text x="40" y="47" fontFamily="IBM Plex Mono, monospace" fontSize="11" fontWeight="700" fill="var(--forma-accent-fg)">
+          GRID 12×8
+        </text>
+        <text x="208" y="230" fontFamily="IBM Plex Mono, monospace" fontSize="10" fill="var(--forma-muted)">
+          X:196 Y:084
+        </text>
+      </svg>
+    );
+  }
+
+  if (theme === "poster") {
+    // Kinetic Exhibition Poster — Kunsthalle Basel diagonal Cobalt/Vermilion tension & clean seal
+    return (
+      <svg
+        viewBox="0 0 320 260"
+        aria-hidden="true"
+        className="w-full h-auto block select-none"
+      >
+        <g transform={`translate(160 130) scale(${accentScale}) translate(-160 -130)`}>
+          {/* Bold Cobalt diagonal exhibition monolith */}
+          <polygon points="36,236 164,20 278,20 150,236" fill="var(--forma-secondary)" />
+          {/* Intersecting Vermilion kinetic band */}
+          <polygon points="20,162 296,92 296,154 20,224" fill="var(--forma-accent)" />
+          {/* Crisp high-contrast exhibition seal */}
+          <circle
+            cx="244"
+            cy="68"
+            r="38"
+            fill="var(--forma-surface)"
+            stroke="var(--forma-border)"
+            strokeWidth="2.5"
+          />
+          <circle
+            cx="244"
+            cy="68"
+            r="30"
+            fill="none"
+            stroke="var(--forma-secondary)"
+            strokeWidth="1.5"
+            strokeDasharray="3 3"
+          />
+          <text
+            x="244"
+            y="64"
+            textAnchor="middle"
+            fontFamily="IBM Plex Mono, monospace"
+            fontSize="11"
+            fontWeight="800"
+            fill="var(--forma-fg)"
+          >
+            DIN √2
+          </text>
+          <text
+            x="244"
+            y="80"
+            textAnchor="middle"
+            fontFamily="IBM Plex Mono, monospace"
+            fontSize="10"
+            fontWeight="700"
+            fill="var(--forma-accent)"
+          >
+            LIVE
+          </text>
+        </g>
+      </svg>
+    );
+  }
+
+  // Movement 01 — SWISS INTERNATIONAL STYLE (Zürich 1957 · Josef Müller-Brockmann)
+  // Monumental concentric quarter-arcs locked to a mathematical datum square & caliper ticks
+  return (
+    <svg
+      viewBox="0 0 320 260"
+      aria-hidden="true"
+      className="w-full h-auto block select-none"
+    >
+      <g transform={`translate(160 130) scale(${accentScale}) translate(-160 -130)`}>
+        {/* Hairline 4-column drafting field */}
+        {[24, 92, 160, 228, 296].map((x) => (
+          <line
+            key={x}
+            x1={x}
+            y1="14"
+            x2={x}
+            y2="246"
+            stroke="var(--forma-border)"
+            strokeOpacity="0.18"
+            strokeWidth="1"
+          />
+        ))}
+        {/* Monumental Müller-Brockmann concentric quarter arcs */}
+        <path
+          d="M 24 236 A 212 212 0 0 1 236 24 L 236 236 Z"
+          fill="var(--forma-surface-alt)"
+        />
+        <path
+          d="M 64 236 A 172 172 0 0 1 236 64"
+          fill="none"
+          stroke="var(--forma-fg)"
+          strokeWidth="22"
+        />
+        <path
+          d="M 108 236 A 128 128 0 0 1 236 108"
+          fill="none"
+          stroke="var(--forma-accent)"
+          strokeWidth="22"
+        />
+        <path
+          d="M 152 236 A 84 84 0 0 1 236 152"
+          fill="none"
+          stroke="var(--forma-fg)"
+          strokeWidth="12"
+        />
+        {/* Signal Red architectural datum block & baseline rule */}
+        <rect x="236" y="24" width="60" height="60" fill="var(--forma-accent)" />
+        <line x1="24" y1="236" x2="296" y2="236" stroke="var(--forma-fg)" strokeWidth="2" />
+        {/* Right-edge caliper ticks */}
+        {[44, 72, 100, 128, 156, 184, 212].map((y, idx) => (
+          <line
+            key={y}
+            x1={idx % 2 === 0 ? 276 : 284}
+            y1={y}
+            x2="296"
+            y2={y}
+            stroke="var(--forma-fg)"
+            strokeWidth={idx % 2 === 0 ? 1.5 : 1}
+          />
+        ))}
+      </g>
+    </svg>
+  );
+}
+
+/**
+ * Interactive miniature control panel rendered identically inside each of the 5 movements
+ * so users experience real buttons, toggles, inputs, and contrast in every movement.
+ */
+function MovementLiveCard({
+  movementId,
+  locale,
+  isActive,
+  onActivate,
+}: {
+  movementId: FormaTheme;
+  locale: Locale;
+  isActive: boolean;
+  onActivate: (id: FormaTheme) => void;
+}) {
+  const [checked, setChecked] = React.useState(true);
+  const [modePreview, setModePreview] = React.useState<"light" | "dark">(
+    movementId === "tui" ? "dark" : "light",
+  );
+  const [tabVal, setTabVal] = React.useState<"grid" | "type">("grid");
+  const meta = FORMA_THEME_META[movementId];
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-5 p-1.5 pb-3 pr-2 items-stretch">
-      {/* 01 · SWISS INTERNATIONAL STYLE */}
-      <FormaProvider target="self" theme="swiss" mode="light" className="h-full">
-        <div
-          role="region"
-          aria-label="01 Swiss Grid"
-          className="relative flex h-full flex-col justify-between border border-[var(--forma-border)] bg-[var(--forma-bg)] text-[var(--forma-fg)] transition-colors"
-          style={{
-            backgroundImage:
-              "linear-gradient(to right, rgba(225,37,27,0.14) 1px, transparent 1px)",
-            backgroundSize: "25% 100%",
-            outline: activeTheme === "swiss" ? "2px solid var(--forma-accent)" : undefined,
-            outlineOffset: activeTheme === "swiss" ? "3px" : undefined,
-          }}
-        >
-          <div className="flex items-stretch border-b border-[var(--forma-border)]">
-            <div className="flex-1 px-4 py-3 flex flex-col justify-between bg-[var(--forma-surface)]">
-              <span className="forma-mono text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--forma-accent)]">
-                ZÜRICH · 1957
-              </span>
-              <span className="forma-display text-5xl font-bold leading-none tracking-[-0.05em] text-[var(--forma-fg)] mt-1">
-                01
-              </span>
-            </div>
-            <div className="w-12 bg-[var(--forma-accent)] flex flex-col items-center justify-between py-2.5 text-[var(--forma-accent-fg)] border-l border-[var(--forma-border)]">
-              <span className="forma-mono text-[11px] font-bold">CH</span>
-              <span className="block h-3.5 w-3.5 bg-[var(--forma-accent-fg)]" />
-            </div>
-          </div>
-
-          <div className="flex flex-1 flex-col justify-between gap-4 p-4">
-            <div className="flex flex-col gap-1.5">
-              <h3 className="forma-display text-xl font-bold tracking-[-0.03em] text-[var(--forma-fg)]">
-                {locale === "vi" ? FORMA_THEME_META.swiss.nameVi : FORMA_THEME_META.swiss.name}
-              </h3>
-              <p className="text-xs leading-relaxed text-[var(--forma-muted)]">
-                {locale === "vi"
-                  ? "Giấy lưu trữ lạnh, 0px bóng đổ, lưới 12 cột sắc mảnh 1px & Đỏ Tín hiệu."
-                  : "Cold archival paper, 0px shadow, 1px hairline 12-col raster & Signal Red."}
-              </p>
-            </div>
-
-            <div className="flex flex-col gap-2.5 border-t border-[var(--forma-border-subtle)] pt-3">
-              <div className="flex flex-wrap items-center gap-1.5">
-                <Badge variant="accent">0PX SHADOW</Badge>
-                <Badge variant="outline">1PX GRID</Badge>
-              </div>
-              <Button
-                size="sm"
-                variant={activeTheme === "swiss" ? "secondary" : "primary"}
-                onClick={() => onSelectTheme("swiss")}
-                className="w-full"
-              >
-                {activateLabel("swiss")}
-              </Button>
-            </div>
-          </div>
-        </div>
-      </FormaProvider>
-
-      {/* 02 · BAUHAUS DESSAU 1925 */}
-      <FormaProvider target="self" theme="bauhaus" mode="light" className="h-full">
-        <div
-          role="region"
-          aria-label="02 Bauhaus Dessau"
-          className="relative flex h-full flex-col justify-between border-2 border-[var(--forma-border)] bg-[var(--forma-bg)] text-[var(--forma-fg)]"
-          style={{
-            outline: activeTheme === "bauhaus" ? "2px solid var(--forma-secondary)" : undefined,
-            outlineOffset: activeTheme === "bauhaus" ? "3px" : undefined,
-          }}
-        >
-          <div className="grid grid-cols-3 border-b-2 border-[var(--forma-border)] h-[92px] bg-[var(--forma-surface)]">
-            <div className="flex items-center justify-center border-r-2 border-[var(--forma-border)] bg-[var(--forma-bg)] p-2">
-              <div className="h-12 w-12 bg-[var(--forma-accent)] border-2 border-[var(--forma-border)]" />
-            </div>
-            <div className="flex items-center justify-center border-r-2 border-[var(--forma-border)] bg-[var(--forma-surface)] p-2">
-              <svg width="54" height="48" viewBox="0 0 54 48" aria-hidden="true">
-                <polygon
-                  points="27,3 51,45 3,45"
-                  fill="#f2c200"
-                  stroke="#141210"
-                  strokeWidth="2.5"
-                  strokeLinejoin="miter"
-                />
-              </svg>
-            </div>
-            <div className="flex items-center justify-center bg-[var(--forma-bg)] p-2">
-              <div className="h-12 w-12 rounded-full bg-[var(--forma-secondary)] border-2 border-[var(--forma-border)]" />
-            </div>
-          </div>
-
-          <div className="flex items-center justify-between border-b-2 border-[var(--forma-border)] bg-[var(--forma-surface-alt)] px-3.5 py-1.5 forma-mono text-[11px] font-bold uppercase">
-            <span>02 · DESSAU · 1925</span>
-            <span className="text-[var(--forma-secondary)]">■ ▲ ●</span>
-          </div>
-
-          <div className="flex flex-1 flex-col justify-between gap-4 p-4">
-            <div className="flex flex-col gap-1.5">
-              <h3 className="forma-display text-xl font-extrabold text-[var(--forma-fg)]">
-                {locale === "vi" ? FORMA_THEME_META.bauhaus.nameVi : FORMA_THEME_META.bauhaus.name}
-              </h3>
-              <p className="text-xs leading-relaxed text-[var(--forma-muted)]">
-                {locale === "vi"
-                  ? "Giấy Dessau vàng kem, bố cục bất đối xứng 2px & bộ ba Kandinsky."
-                  : "Warm Dessau paper, asymmetric 2px constructivist layout & Kandinsky triad."}
-              </p>
-            </div>
-
-            <div className="flex flex-col gap-2.5 border-t-2 border-[var(--forma-border)] pt-3">
-              <div className="flex flex-wrap items-center gap-1.5">
-                <Badge variant="secondary">TRIAD</Badge>
-                <Badge variant="tertiary">2PX INK</Badge>
-              </div>
-              <Button
-                size="sm"
-                variant={activeTheme === "bauhaus" ? "secondary" : "primary"}
-                onClick={() => onSelectTheme("bauhaus")}
-                className="w-full"
-              >
-                {activateLabel("bauhaus")}
-              </Button>
-            </div>
-          </div>
-        </div>
-      </FormaProvider>
-
-      {/* 03 · NEO-BRUTALISM */}
-      <FormaProvider target="self" theme="brutal" mode="light" className="h-full">
-        <div
-          role="region"
-          aria-label="03 Neo-Brutalism"
-          className="relative flex h-full flex-col justify-between border-[3px] border-[var(--forma-border)] bg-[var(--forma-accent)] text-[var(--forma-accent-fg)]"
-          style={{
-            boxShadow: "6px 6px 0px #000000",
-            outline: activeTheme === "brutal" ? "3px solid var(--forma-secondary)" : undefined,
-            outlineOffset: activeTheme === "brutal" ? "5px" : undefined,
-          }}
-        >
-          <div className="flex items-center justify-between border-b-[3px] border-[var(--forma-border)] bg-[var(--forma-fg)] px-3.5 py-2 text-[var(--forma-accent)] forma-mono text-[11px] font-extrabold uppercase tracking-[0.08em]">
-            <span>03 · BRUTAL // RAW</span>
-            <span className="bg-[var(--forma-secondary)] text-[var(--forma-secondary-fg)] px-1.5 py-0.5 font-black">
-              6PX HARD
+    <FormaProvider
+      target="self"
+      theme={movementId}
+      mode={modePreview}
+      className="h-full"
+    >
+      <div
+        className="forma-frame flex h-full flex-col justify-between gap-4 bg-[var(--forma-bg)] p-4 text-[var(--forma-fg)]"
+        style={
+          isActive
+            ? { outline: "2px solid var(--forma-accent)", outlineOffset: "2px" }
+            : undefined
+        }
+      >
+        {/* Top identity & Light/Dark mini toggle */}
+        <div className="flex items-start justify-between gap-2 border-b border-[var(--forma-border-subtle)] pb-3">
+          <div className="flex flex-col gap-0.5 min-w-0">
+            <span className="forma-mono text-[11px] text-[var(--forma-muted)]">
+              {meta.era}
             </span>
+            <h3 className="forma-display text-lg font-bold text-[var(--forma-fg)] leading-tight">
+              {locale === "vi" ? meta.nameVi : meta.name}
+            </h3>
           </div>
-
-          <div className="flex flex-1 flex-col justify-between gap-4 p-4">
-            <div className="flex flex-col gap-2">
-              <h3 className="forma-display text-2xl font-black uppercase leading-none tracking-[-0.04em] text-[var(--forma-fg)]">
-                {locale === "vi" ? FORMA_THEME_META.brutal.nameVi : FORMA_THEME_META.brutal.name}
-              </h3>
-              <div className="border-[3px] border-[var(--forma-border)] bg-[var(--forma-surface)] p-2.5 text-xs font-semibold leading-snug text-[var(--forma-fg)] shadow-[4px_4px_0px_#000000]">
-                {locale === "vi"
-                  ? "Viền đen 3px, bóng cứng 6px & chế độ Dark dịu mắt chuẩn tương phản."
-                  : "3px ink stroke, 6px solid hard shadow & glare-free calibrated Dark mode."}
-              </div>
-            </div>
-
-            <div className="flex flex-col gap-2.5 pt-1">
-              <div className="flex flex-wrap items-center gap-2">
-                <Badge variant="secondary">3PX INK</Badge>
-                <Badge variant="tertiary">DARK OK</Badge>
-              </div>
-              <Button
-                size="sm"
-                variant="outline"
-                onClick={() => onSelectTheme("brutal")}
-                className="w-full"
-              >
-                {activateLabel("brutal")}
-              </Button>
-            </div>
-          </div>
-        </div>
-      </FormaProvider>
-
-      {/* 04 · TERMINAL TUI */}
-      <FormaProvider target="self" theme="tui" mode="dark" className="h-full">
-        <div
-          role="region"
-          aria-label="04 Terminal TUI"
-          className="relative flex h-full flex-col justify-between border border-[var(--forma-accent)] bg-[var(--forma-bg)] text-[var(--forma-fg)] forma-mono"
-          style={{
-            backgroundImage:
-              "linear-gradient(to right, rgba(34,229,132,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(34,229,132,0.06) 1px, transparent 1px)",
-            backgroundSize: "12px 16px",
-            outline: activeTheme === "tui" ? "2px solid var(--forma-secondary)" : undefined,
-            outlineOffset: activeTheme === "tui" ? "3px" : undefined,
-          }}
-        >
-          <div className="border-b border-dashed border-[var(--forma-border)] bg-[var(--forma-surface)] px-2.5 py-1.5 text-[11px] font-bold tracking-[0.04em] text-[var(--forma-accent)] whitespace-nowrap overflow-hidden">
-            ┌─[ 04 TUI ]────────────[TTY0]─┐
-          </div>
-
-          <div className="flex flex-1 flex-col justify-between gap-3 p-3.5">
-            <div className="flex flex-col gap-2">
-              <div className="flex items-center justify-between text-[11px]">
-                <span className="bg-[var(--forma-accent)] text-[var(--forma-accent-fg)] px-1.5 py-0.5 font-bold">
-                  INVERTED
-                </span>
-                <span className="text-[var(--forma-secondary)] font-bold">PID:4096</span>
-              </div>
-
-              <h3 className="text-base font-bold uppercase tracking-[0.04em] text-[var(--forma-accent)]">
-                &gt; {locale === "vi" ? "TUI MẬT ĐỘ CAO" : "TERMINAL TUI"}
-              </h3>
-
-              <div className="border border-[var(--forma-border)] bg-[var(--forma-surface)] p-2 text-[11px] leading-[1.45] text-[var(--forma-fg)]">
-                <div><span className="text-[var(--forma-accent)]">$</span> font: ibm-plex-mono</div>
-                <div><span className="text-[var(--forma-secondary)]">!</span> pane: ┌─[BOX-DRAW]─┐</div>
-                <div><span className="text-[var(--forma-tertiary)]">●</span> mode: cli // ratatui</div>
-              </div>
-            </div>
-
-            <div className="flex flex-col gap-2 border-t border-dashed border-[var(--forma-border)] pt-2.5">
-              <div className="flex flex-wrap items-center justify-between gap-1 text-[11px] text-[var(--forma-secondary)]">
-                <span>[F1] HELP</span>
-                <span>[J/K] NAV</span>
-                <span>[↵] RUN</span>
-              </div>
-              <Button
-                size="sm"
-                variant={activeTheme === "tui" ? "secondary" : "primary"}
-                onClick={() => onSelectTheme("tui")}
-                className="w-full"
-              >
-                {activeTheme === "tui"
-                  ? "ACTIVE ✓"
-                  : locale === "vi"
-                    ? "MỞ TUI ↵"
-                    : "ATTACH ↵"}
-              </Button>
-            </div>
-          </div>
-
-          <div className="flex items-center justify-between px-2.5 pb-1.5 text-[11px] text-[var(--forma-border)] select-none">
-            <span>└─</span>
-            <span className="flex-1 overflow-hidden whitespace-nowrap px-1">
-              ────────────────────────────────────
-            </span>
-            <span>─┘</span>
-          </div>
-        </div>
-      </FormaProvider>
-
-      {/* 05 · KINETIC EXHIBITION POSTER */}
-      <FormaProvider target="self" theme="poster" mode="light" className="h-full">
-        <div
-          role="region"
-          aria-label="05 Kinetic Poster"
-          className="relative flex h-full flex-col justify-between overflow-hidden border-2 border-[var(--forma-border)] bg-[var(--forma-secondary)] text-[var(--forma-secondary-fg)]"
-          style={{
-            outline: activeTheme === "poster" ? "2px solid var(--forma-accent)" : undefined,
-            outlineOffset: activeTheme === "poster" ? "3px" : undefined,
-          }}
-        >
-          <div className="flex items-center justify-between bg-[var(--forma-accent)] px-3.5 py-1.5 border-b-2 border-[var(--forma-border)] forma-mono text-[11px] font-extrabold uppercase tracking-[0.1em] text-[var(--forma-accent-fg)]">
-            <span>05 · KUNSTHALLE</span>
-            <span>DIN √2</span>
-          </div>
-
-          <div
-            aria-hidden="true"
-            className="absolute right-3 top-12 flex h-14 w-14 -rotate-12 flex-col items-center justify-center rounded-full border-2 border-[var(--forma-border)] bg-[var(--forma-accent)] text-center text-[11px] font-black uppercase leading-tight text-[var(--forma-accent-fg)]"
+          <button
+            type="button"
+            onClick={() => setModePreview((m) => (m === "light" ? "dark" : "light"))}
+            aria-label={`Toggle ${meta.name} preview mode`}
+            className="forma-touch-target forma-mono shrink-0 cursor-pointer border border-[var(--forma-border-subtle)] bg-[var(--forma-surface)] px-2 py-1 text-[11px] font-semibold text-[var(--forma-fg)]"
           >
-            <span>BSL</span>
-            <span>26</span>
-          </div>
-
-          <div className="flex flex-1 flex-col justify-between gap-4 p-4">
-            <div className="flex flex-col gap-2 pr-14 pt-1">
-              <span className="forma-mono text-[11px] font-bold uppercase tracking-[0.14em] opacity-85">
-                EXHIBITION NO. 05
-              </span>
-              <h3 className="forma-display text-2xl sm:text-3xl font-extrabold uppercase leading-[1.06] text-white">
-                {locale === "vi" ? "ÁP-PHÍCH ĐỘNG" : "KINETIC POSTER"}
-              </h3>
-            </div>
-
-            <p className="text-xs leading-relaxed text-white/90 border-t border-white/35 pt-2.5">
-              {locale === "vi"
-                ? "Tương phản Kunsthalle Xanh Cobalt + Chu Sa, bố cục áp-phích toàn chiều ngang."
-                : "Full-bleed Cobalt & Vermilion contrast, giant exhibition band & museum seal."}
-            </p>
-
-            <div className="flex flex-col gap-2">
-              <Button
-                size="sm"
-                variant="primary"
-                onClick={() => onSelectTheme("poster")}
-                className="w-full"
-              >
-                {activateLabel("poster")}
-              </Button>
-            </div>
-          </div>
+            {modePreview === "light" ? (locale === "vi" ? "Tối" : "Dark") : locale === "vi" ? "Sáng" : "Light"}
+          </button>
         </div>
-      </FormaProvider>
-    </div>
+
+        {/* Real interactive Forma components */}
+        <div className="flex flex-col gap-3">
+          <SegmentedControl
+            size="sm"
+            ariaLabel={`${meta.name} mode`}
+            value={tabVal}
+            onValueChange={setTabVal}
+            options={[
+              { value: "grid", label: locale === "vi" ? "Lưới" : "Grid" },
+              { value: "type", label: locale === "vi" ? "Chữ" : "Type" },
+            ]}
+          />
+
+          <div className="flex items-center justify-between gap-2 bg-[var(--forma-surface)] border border-[var(--forma-border-subtle)] px-2.5 py-2">
+            <Switch
+              checked={checked}
+              onCheckedChange={setChecked}
+              label={
+                tabVal === "grid"
+                  ? locale === "vi"
+                    ? "Bám lưới 4px"
+                    : "Snap 4px"
+                  : locale === "vi"
+                    ? "Rõ dấu Việt"
+                    : "VI Diacritics"
+              }
+            />
+            <Badge variant={checked ? "accent" : "outline"}>
+              {checked ? "ON" : "OFF"}
+            </Badge>
+          </div>
+
+          <GridMeter
+            label={locale === "vi" ? "Tỷ lệ nhịp" : "Scale rhythm"}
+            value={checked ? (tabVal === "grid" ? 64 : 76) : 32}
+            segments={8}
+          />
+        </div>
+
+        {/* Apply movement globally */}
+        <Button
+          size="sm"
+          variant={isActive ? "secondary" : "primary"}
+          onClick={() => onActivate(movementId)}
+          className="w-full"
+        >
+          {isActive
+            ? locale === "vi"
+              ? "Đang áp dụng ✓"
+              : "Active on page ✓"
+            : locale === "vi"
+              ? `Áp dụng ${meta.nameVi}`
+              : `Use ${meta.name}`}
+        </Button>
+      </div>
+    </FormaProvider>
   );
 }
 
 export function OverviewSection({
   locale,
   onNavigate,
-  onOpenPalette,
+  onOpenDoc,
+  getDocHref,
 }: OverviewSectionProps) {
   const t = COPY[locale];
-  const { theme, setTheme, setMode } = useForma();
-  const [boardIdx, setBoardIdx] = React.useState(0);
-  const [fastClock, setFastClock] = React.useState(false);
+  const {
+    theme,
+    setTheme,
+    mode,
+    setMode,
+    toggleMode,
+    density,
+    setDensity,
+    gridOverlay,
+    toggleGridOverlay,
+  } = useForma();
 
-  const activeBoard = HERO_BOARDS[locale][boardIdx % 2];
+  const [headline, setHeadline] = React.useState<string>(t.workshop.defaultHeadline);
+  const [subhead, setSubhead] = React.useState<string>(t.workshop.defaultSubhead);
+  const [posterScale, setPosterScale] = React.useState<PosterScale>("standard");
+  const [departureIdx, setDepartureIdx] = React.useState(0);
+  const [fastClock, setFastClock] = React.useState(false);
+  const [labTab, setLabTab] = React.useState<"type" | "ruler">("type");
+
+  // Sync default copy when user switches locale unless they customized it
+  React.useEffect(() => {
+    setHeadline((prev) => {
+      const defaults: string[] = [
+        COPY.en.workshop.defaultHeadline,
+        COPY.vi.workshop.defaultHeadline,
+      ];
+      return defaults.includes(prev) ? t.workshop.defaultHeadline : prev;
+    });
+    setSubhead((prev) => {
+      const defaults: string[] = [
+        COPY.en.workshop.defaultSubhead,
+        COPY.vi.workshop.defaultSubhead,
+      ];
+      return defaults.includes(prev) ? t.workshop.defaultSubhead : prev;
+    });
+  }, [locale, t.workshop.defaultHeadline, t.workshop.defaultSubhead]);
 
   const handleSelectMovement = (id: FormaTheme) => {
     setTheme(id);
@@ -395,313 +590,560 @@ export function OverviewSection({
     }
   };
 
+  const activeMeta = FORMA_THEME_META[theme];
+  const departures = DEPARTURE_PRESETS[locale];
+  const activeDeparture = departures[departureIdx % departures.length];
+
+  const counts = React.useMemo(() => {
+    const foundation = ALL_SHOWCASE_ITEMS.filter((i) => i.category === "foundation").length;
+    const baseUi = ALL_SHOWCASE_ITEMS.filter(
+      (i) => i.kind === "ui" && i.category !== "foundation",
+    ).length;
+    const templates = ALL_SHOWCASE_ITEMS.filter((i) => i.category === "templates").length;
+    const blocks = ALL_SHOWCASE_ITEMS.filter(
+      (i) => i.kind === "block" && i.category !== "templates",
+    ).length;
+    return { total: ALL_SHOWCASE_ITEMS.length, foundation, baseUi, blocks, templates };
+  }, []);
+
   return (
-    <div className="flex flex-col gap-12">
-      {/* Movement-Adaptive Structural Hero Banner */}
-      <section className="forma-hero-stage border-b-[var(--forma-border-width)] border-[var(--forma-border)] pb-10">
-        <div className="forma-hero-copy flex flex-col gap-5">
-          <div className="flex flex-wrap items-center gap-2">
-            <Badge variant="accent" dot>
-              v{APP_VERSION}
-            </Badge>
-            <span className="forma-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--forma-muted)] leading-snug">
-              {t.hero.eyebrow}
+    <div className="flex flex-col gap-16 sm:gap-20">
+      {/* =====================================================================
+          HERO: ASYMMETRIC SWISS TYPOGRAPHIC POSTER WORKSHOP
+          Typography + bespoke interlocking geometry is the hero; live controls sit beside it.
+         ===================================================================== */}
+      <section
+        aria-label={locale === "vi" ? "Xưởng áp phích chữ tương tác" : "Interactive typographic poster workshop"}
+        className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch"
+      >
+        {/* Asymmetric Exhibition Poster Canvas (8 cols on desktop) */}
+        <div className="lg:col-span-8 forma-frame bg-[var(--forma-surface)] p-5 sm:p-8 lg:p-10 flex flex-col justify-between gap-6 relative overflow-hidden">
+          {/* Subtle architectural 12-col inner guide lines (non-intrusive) */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 grid grid-cols-6 sm:grid-cols-12 opacity-20"
+          >
+            {Array.from({ length: 12 }).map((_, i) => (
+              <div
+                key={i}
+                className="border-r border-[var(--forma-border-subtle)] last:border-r-0"
+              />
+            ))}
+          </div>
+
+          {/* Poster Top Registration Line */}
+          <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--forma-border)] pb-3">
+            <span className="forma-mono text-xs font-semibold tracking-[0.06em] text-[var(--forma-accent)]">
+              {t.workshop.kicker}
+            </span>
+            <span className="forma-mono text-xs text-[var(--forma-muted)]">
+              {locale === "vi" ? activeMeta.nameVi : activeMeta.name} · {activeMeta.era}
             </span>
           </div>
 
-          <KineticHeadline
-            as="h1"
-            effect="mechanical"
-            accentWordIndex={1}
-            text={t.hero.title}
-            className="text-4xl sm:text-5xl xl:text-6xl"
-          />
-
-          <p className="max-w-2xl text-base text-[var(--forma-muted)] leading-relaxed">
-            {t.hero.subtitle}
-          </p>
-
-          {/* Primary shadcn install field — width-stable CopyField */}
-          <CopyField
-            value={SHADCN_QUICK_ADD}
-            label={t.hero.installLabel}
-            copyLabel={locale === "vi" ? "SAO CHÉP" : "COPY"}
-            copiedLabel={locale === "vi" ? "ĐÃ CHÉP ✓" : "COPIED ✓"}
-            truncate
-          />
-
-          <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 pt-1">
-            <Button
-              variant="primary"
-              size="md"
-              className="px-3.5 w-full sm:w-auto"
-              onClick={() => onNavigate("components")}
-            >
-              {t.hero.ctaComponents}
-            </Button>
-            <Button
-              variant="secondary"
-              size="md"
-              className="px-3.5 w-full sm:w-auto"
-              onClick={() => onNavigate("blocks")}
-            >
-              {t.hero.ctaBlocks}
-            </Button>
-            <Button
-              variant="outline"
-              size="md"
-              className="px-3.5 w-full sm:w-auto"
-              onClick={() => onNavigate("studios")}
-            >
-              {t.hero.ctaStudios}
-            </Button>
-            <Button
-              variant="outline"
-              size="md"
-              className="px-3.5 w-full sm:w-auto"
-              shortcut="⌘K"
-              onClick={onOpenPalette}
-            >
-              {t.hero.ctaPalette}
-            </Button>
+          {/* Mobile/Tablet Above-the-Fold Named Movement Strip (< lg) — real names, never 01..05 */}
+          <div
+            role="group"
+            aria-label={t.workshop.movementLabel}
+            className="relative z-10 flex lg:hidden flex-wrap items-center gap-1.5"
+          >
+            {FORMA_THEMES.map((id) => {
+              const meta = FORMA_THEME_META[id];
+              const active = theme === id;
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => handleSelectMovement(id)}
+                  className={
+                    active
+                      ? "forma-touch-target inline-flex cursor-pointer items-center gap-1.5 border border-[var(--forma-border)] bg-[var(--forma-accent)] px-2.5 py-1.5 text-xs font-semibold text-[var(--forma-accent-fg)]"
+                      : "forma-touch-target inline-flex cursor-pointer items-center gap-1.5 border border-[var(--forma-border-subtle)] bg-[var(--forma-bg)] px-2.5 py-1.5 text-xs font-medium text-[var(--forma-fg)]"
+                  }
+                >
+                  <span
+                    aria-hidden="true"
+                    className="h-2 w-2 shrink-0 border border-black/25"
+                    style={{
+                      backgroundColor: MOVEMENT_SWATCH[id],
+                      borderRadius: id === "bauhaus" || id === "poster" ? "9999px" : "0px",
+                    }}
+                  />
+                  <span>{locale === "vi" ? meta.nameVi : meta.name}</span>
+                </button>
+              );
+            })}
           </div>
 
-          <div className="forma-hero-kpi-strip pt-3 border-t border-[var(--forma-border-subtle)] forma-mono">
-            {t.hero.stats.map((stat) => (
-              <div key={stat.k} className="forma-kpi-cell bg-[var(--forma-surface-alt)] px-3 py-2">
-                <div className="text-[11px] font-semibold text-[var(--forma-muted)] truncate">
-                  {stat.k}
-                </div>
-                <div className="text-lg sm:text-xl font-bold text-[var(--forma-fg)] forma-tabular whitespace-nowrap">
-                  {stat.v}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="forma-hero-visual flex flex-col gap-4">
-          <SplitFlapBoard
-            lines={activeBoard}
-            columns={18}
-            rows={4}
-            size="sm"
-            variant="departure"
-            transition="wave"
-            rowAccents={["default", "default", "default", "accent"]}
-            showSoundToggle
-            header={
-              locale === "vi"
-                ? "BẢNG LẬT CƠ KHÍ · TRỰC TIẾP"
-                : "MECHANICAL SPLIT-FLAP · LIVE"
-            }
-            footer={
-              locale === "vi"
-                ? "CHUẨN SOLARI DI UDINE / VESTABOARD"
-                : "SOLARI DI UDINE / VESTABOARD SPEC"
-            }
-          />
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <Button
-              size="sm"
-              variant="outline"
-              onClick={() => setBoardIdx((n) => n + 1)}
-            >
-              {locale === "vi" ? "↻ LẬT THÔNG ĐIỆP KHÁC" : "↻ CYCLE FLAP BOARD"}
-            </Button>
-            <Button
-              size="sm"
-              variant="ghost"
-              onClick={() => onNavigate("studios")}
-            >
-              {locale === "vi" ? "Mở Studio đầy đủ →" : "Open Full Studio →"}
-            </Button>
-          </div>
-        </div>
-      </section>
-
-      <DataTickerBar inverted items={[...t.hero.ticker]} />
-
-      {/* Section 01: 5 Movements side-by-side museum poster comparison */}
-      <section id="five-movements" className="flex flex-col gap-5">
-        <div className="forma-section-head">
-          <h2 className="forma-display text-2xl sm:text-3xl font-bold text-[var(--forma-fg)]">
-            {t.fiveMovementsTitle}
-          </h2>
-          <p className="max-w-3xl text-sm text-[var(--forma-muted)]">
-            {t.fiveMovementsDesc}
-          </p>
-        </div>
-
-        {/* Differentiator Proof Strip: Toggle Neo-Brutal Off Instantly + Exclusive Bauhaus + Keyboard Hotkeys */}
-        <div className="forma-frame flex flex-col lg:flex-row lg:items-center justify-between gap-3 bg-[var(--forma-surface)] px-4 py-3">
-          <div className="flex flex-col gap-1">
-            <div className="flex flex-wrap items-center gap-2">
-              <Badge variant="accent">1 API · 5 MOVEMENTS</Badge>
-              <span className="forma-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--forma-muted)]">
-                {locale === "vi"
-                  ? "BẬT / TẮT NEO-BRUTAL TỨC THÌ · BAUHAUS ĐỘC QUYỀN · PHÍM [1–5]"
-                  : "TOGGLE NEO-BRUTAL OFF INSTANTLY · EXCLUSIVE BAUHAUS · KEYS [1–5]"}
-              </span>
+          {/* Asymmetric Poster Body: Monumental Typography interlocked with Original Geometric Artwork */}
+          <div className="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-6 items-center py-2">
+            <div className="md:col-span-7 flex flex-col gap-4 min-w-0">
+              <h1
+                className={`forma-display font-bold text-[var(--forma-fg)] break-words m-0 ${SCALE_SIZE_CLASS[posterScale]}`}
+                style={{ lineHeight: SCALE_LEADING[posterScale] }}
+              >
+                {headline.trim() || t.workshop.defaultHeadline}
+              </h1>
+              <p className="m-0 max-w-[44ch] text-sm sm:text-base text-[var(--forma-muted)] leading-relaxed">
+                {subhead}
+              </p>
             </div>
-            <p className="text-xs text-[var(--forma-muted)] leading-relaxed">
-              {locale === "vi"
-                ? "Không bị khóa cứng trong một kiểu Neo-Brutal duy nhất: chuyển đổi tức thì sang Lưới Thụy Sĩ tinh gọn, Bauhaus Dessau bất đối xứng, TUI phím tắt hoặc Neo-Brutal Dark dịu mắt mà không sửa một dòng JSX."
-                : "Never locked into a single Neo-Brutal skin: switch cleanly to razor-sharp Swiss Grid, exclusive Constructivist Bauhaus Dessau, keyboard-first TUI, or glare-free Brutal Dark without touching a single line of JSX."}
-            </p>
+
+            <div className="md:col-span-5 flex items-center justify-center min-w-0">
+              <div className="w-full max-w-[280px] sm:max-w-[320px]">
+                <PosterGeometricArtwork theme={theme} scale={posterScale} />
+              </div>
+            </div>
           </div>
-          <div className="flex flex-wrap items-center gap-2 shrink-0">
-            <Button
-              size="sm"
-              variant={theme === "brutal" ? "secondary" : "primary"}
-              onClick={() => setTheme(theme === "brutal" ? "swiss" : "brutal")}
-            >
-              {theme === "brutal"
-                ? locale === "vi"
-                  ? "TẮT BRUTAL → SWISS"
-                  : "TURN OFF BRUTAL → SWISS"
-                : locale === "vi"
-                  ? "BẬT NEO-BRUTAL"
-                  : "TRY NEO-BRUTAL"}
-            </Button>
-            <Button
-              size="sm"
-              variant="outline"
-              onClick={() => {
-                setTheme("brutal");
-                setMode("dark");
+
+          {/* Poster Bottom Action Rail */}
+          <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--forma-border)] pt-4">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <Button
+                variant="primary"
+                size="md"
+                onClick={() => onNavigate("components")}
+              >
+                {t.workshop.ctaBrowse} →
+              </Button>
+              <Button
+                variant="outline"
+                size="md"
+                onClick={() => onNavigate("studios")}
+              >
+                {t.workshop.ctaStudios}
+              </Button>
+            </div>
+
+            <a
+              href={getDocHref("button")}
+              onClick={(e) => {
+                e.preventDefault();
+                onOpenDoc("button");
               }}
+              className="forma-mono text-xs font-semibold text-[var(--forma-muted)] hover:text-[var(--forma-accent)] hover:underline"
             >
-              {locale === "vi" ? "BRUTAL DARK DỊU MẮT" : "GLARE-FREE BRUTAL DARK"}
-            </Button>
-            <Button
-              size="sm"
-              variant={theme === "bauhaus" ? "secondary" : "outline"}
+              {locale === "vi" ? "Thử tài liệu Button →" : "Inspect Button docs →"}
+            </a>
+          </div>
+        </div>
+
+        {/* Live Poster Workbench Controls (4 cols on desktop) */}
+        <aside
+          aria-label={locale === "vi" ? "Bảng điều khiển xưởng áp phích" : "Poster workshop controls"}
+          className="lg:col-span-4 forma-surface bg-[var(--forma-surface)] p-5 sm:p-6 flex flex-col justify-between gap-5"
+        >
+          <div className="flex flex-col gap-5">
+            {/* 1. Movement Switcher — real readable names on every viewport */}
+            <div className="flex flex-col gap-2">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-semibold text-[var(--forma-fg)]">
+                  {t.workshop.movementLabel}
+                </span>
+                <span className="forma-mono text-[11px] text-[var(--forma-muted)]">
+                  [1–5]
+                </span>
+              </div>
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-1.5">
+                {FORMA_THEMES.map((id, idx) => {
+                  const meta = FORMA_THEME_META[id];
+                  const active = theme === id;
+                  const isLast = idx === FORMA_THEMES.length - 1;
+                  return (
+                    <button
+                      key={id}
+                      type="button"
+                      data-testid={`workshop-movement-${id}`}
+                      aria-pressed={active}
+                      onClick={() => handleSelectMovement(id)}
+                      className={
+                        active
+                          ? `forma-touch-target inline-flex cursor-pointer items-center gap-2 border border-[var(--forma-border)] bg-[var(--forma-accent)] px-2.5 py-2 text-left text-xs font-semibold text-[var(--forma-accent-fg)] ${isLast ? "col-span-2 sm:col-span-1 lg:col-span-2" : ""}`
+                          : `forma-touch-target inline-flex cursor-pointer items-center gap-2 border border-[var(--forma-border-subtle)] bg-[var(--forma-bg)] px-2.5 py-2 text-left text-xs font-medium text-[var(--forma-fg)] hover:border-[var(--forma-border)] ${isLast ? "col-span-2 sm:col-span-1 lg:col-span-2" : ""}`
+                      }
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="h-2.5 w-2.5 shrink-0 border border-black/25"
+                        style={{
+                          backgroundColor: MOVEMENT_SWATCH[id],
+                          borderRadius: id === "bauhaus" || id === "poster" ? "9999px" : "0px",
+                        }}
+                      />
+                      <span className="truncate">
+                        {locale === "vi" ? meta.nameVi : meta.name}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* 2. Live Editable Headline + Vietnamese Diacritic Presets */}
+            <div className="flex flex-col gap-2">
+              <label
+                htmlFor="poster-headline-input"
+                className="text-xs font-semibold text-[var(--forma-fg)]"
+              >
+                {t.workshop.headlineLabel}
+              </label>
+              <Input
+                id="poster-headline-input"
+                data-testid="poster-headline-input"
+                value={headline}
+                onChange={(e) => setHeadline(e.target.value)}
+                placeholder={t.workshop.defaultHeadline}
+              />
+              <div className="flex flex-wrap gap-1.5 pt-0.5">
+                {t.workshop.presets.map((preset) => (
+                  <button
+                    key={preset.id}
+                    type="button"
+                    onClick={() => {
+                      setHeadline(preset.headline);
+                      setSubhead(preset.subhead);
+                    }}
+                    className="cursor-pointer border border-[var(--forma-border-subtle)] bg-[var(--forma-bg)] px-2 py-1 text-[11px] font-medium text-[var(--forma-muted)] hover:border-[var(--forma-border)] hover:text-[var(--forma-fg)]"
+                  >
+                    {preset.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* 3. Type Scale & Layout Rhythm */}
+            <div className="flex flex-col gap-3">
+              <div className="flex flex-col gap-1.5">
+                <span className="text-xs font-semibold text-[var(--forma-fg)]">
+                  {t.workshop.scaleLabel}
+                </span>
+                <SegmentedControl
+                  size="sm"
+                  ariaLabel={t.workshop.scaleLabel}
+                  value={posterScale}
+                  onValueChange={setPosterScale}
+                  options={[
+                    { value: "compact", label: locale === "vi" ? "Gọn" : "Compact" },
+                    { value: "standard", label: locale === "vi" ? "Chuẩn" : "Standard" },
+                    { value: "exhibition", label: locale === "vi" ? "Áp phích" : "Poster" },
+                  ]}
+                />
+              </div>
+
+              <div className="flex flex-col gap-1.5">
+                <span className="text-xs font-semibold text-[var(--forma-fg)]">
+                  {t.workshop.densityLabel}
+                </span>
+                <SegmentedControl
+                  size="sm"
+                  ariaLabel={t.workshop.densityLabel}
+                  value={density}
+                  onValueChange={(next: FormaDensity) => setDensity(next)}
+                  options={[
+                    { value: "compact", label: locale === "vi" ? "Gọn" : "Compact" },
+                    { value: "balanced", label: locale === "vi" ? "Cân bằng" : "Balanced" },
+                    { value: "exhibition", label: locale === "vi" ? "Thoáng" : "Exhibition" },
+                  ]}
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* 4. Grid Overlay + Mode + Reset */}
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--forma-border-subtle)] pt-4">
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                data-testid="workshop-grid-toggle"
+                aria-pressed={gridOverlay}
+                onClick={toggleGridOverlay}
+                className={
+                  gridOverlay
+                    ? "forma-touch-target inline-flex cursor-pointer items-center gap-1.5 border border-[var(--forma-border)] bg-[var(--forma-fg)] px-2.5 py-1.5 text-xs font-semibold text-[var(--forma-bg)]"
+                    : "forma-touch-target inline-flex cursor-pointer items-center gap-1.5 border border-[var(--forma-border-subtle)] bg-[var(--forma-bg)] px-2.5 py-1.5 text-xs font-medium text-[var(--forma-fg)] hover:border-[var(--forma-border)]"
+                }
+              >
+                <SwissGridIcon size={13} />
+                <span>{t.workshop.gridLabel}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={toggleMode}
+                className="forma-touch-target inline-flex cursor-pointer items-center gap-1.5 border border-[var(--forma-border-subtle)] bg-[var(--forma-bg)] px-2.5 py-1.5 text-xs font-medium text-[var(--forma-fg)] hover:border-[var(--forma-border)]"
+              >
+                <span>
+                  {mode === "light"
+                    ? locale === "vi"
+                      ? "Nền tối"
+                      : "Dark"
+                    : locale === "vi"
+                      ? "Nền sáng"
+                      : "Light"}
+                </span>
+              </button>
+            </div>
+
+            <button
+              type="button"
               onClick={() => {
-                setTheme("bauhaus");
+                setHeadline(t.workshop.defaultHeadline);
+                setSubhead(t.workshop.defaultSubhead);
+                setPosterScale("standard");
+                setDensity("balanced");
+                setTheme("swiss");
                 setMode("light");
               }}
+              className="cursor-pointer text-xs font-medium text-[var(--forma-muted)] hover:text-[var(--forma-accent)] hover:underline"
             >
-              {locale === "vi" ? "■ ▲ ● BAUHAUS ĐỘC QUYỀN" : "■ ▲ ● EXCLUSIVE BAUHAUS"}
-            </Button>
+              {t.workshop.resetLabel}
+            </button>
           </div>
-        </div>
-
-        <FiveMovementPosters
-          locale={locale}
-          activeTheme={theme}
-          onSelectTheme={handleSelectMovement}
-        />
+        </aside>
       </section>
 
-      {/* Section 02: SBB Clock + Bauhaus Triad */}
-      <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <div className="lg:col-span-4 flex flex-col gap-4">
-          <SwissRailwayClock
-            size={210}
-            station={locale === "vi" ? "GA ZÜRICH HB" : "ZÜRICH HB · SBB"}
-            speed={fastClock ? 6 : 1}
-            className="w-full"
-          />
-          <Button
-            size="sm"
-            variant="outline"
-            onClick={() => setFastClock((v) => !v)}
-          >
-            {fastClock
-              ? locale === "vi"
-                ? "TỐC ĐỘ 6× (XEM NHỊP DỪNG 1.5s)"
-                : "6× SPEED (DEMO 1.5s PAUSE)"
-              : locale === "vi"
-                ? "THỜI GIAN THỰC 1× · BẬT 6× ĐỂ XEM DỪNG 1.5s"
-                : "REAL-TIME 1× · CLICK FOR 6× DEMO"}
-          </Button>
-        </div>
-
-        <div className="lg:col-span-8 flex flex-col gap-5">
-          <div className="forma-section-head">
-            <h2 className="forma-display text-2xl sm:text-3xl font-bold text-[var(--forma-fg)]">
-              {t.liveMechanicsTitle}
-            </h2>
-            <p className="text-sm text-[var(--forma-muted)] leading-relaxed">
-              {t.liveMechanicsDesc}
-            </p>
-          </div>
-          <BauhausBadgeMatrix
-            cells={[
-              {
-                id: "sbb",
-                shape: "triangle",
-                label: locale === "vi" ? "CHU KỲ SBB" : "SBB MECHANICS",
-                value: "58.5s+1.5s",
-                caption: locale === "vi" ? "Quét + Dừng đỉnh 12h" : "Sweep + Top Hold",
-              },
-              {
-                id: "flap",
-                shape: "square",
-                label: locale === "vi" ? "BẢNG LẬT CƠ KHÍ" : "SPLIT-FLAP",
-                value: "3D HINGE",
-                caption: "Web Audio Clack SFX",
-              },
-              {
-                id: "vi",
-                shape: "circle",
-                label: locale === "vi" ? "CHỮ VIỆT CHUẨN" : "VIETNAMESE TYPE",
-                value: "Ế Ộ Ữ Ẫ",
-                caption: "Be Vietnam Pro + Plex",
-              },
-            ]}
-          />
-        </div>
-      </section>
-
-      {/* Section 03: Swiss Grid System & Bilingual Vietnamese Specimen */}
-      <section className="flex flex-col gap-4">
-        <div className="forma-section-head">
-          <h2 className="forma-display text-2xl sm:text-3xl font-bold text-[var(--forma-fg)]">
-            {t.gridManifestoTitle}
+      {/* =====================================================================
+          SECTION 01: FIVE MOVEMENTS — REAL INTERACTIVE UI SPECIMENS
+         ===================================================================== */}
+      <section id="five-movements" className="flex flex-col gap-6">
+        <div className="forma-section-head max-w-3xl">
+          <span className="forma-mono text-xs font-semibold text-[var(--forma-accent)]">
+            {t.movementsSection.eyebrow}
+          </span>
+          <h2 className="forma-display text-2xl sm:text-3xl font-bold text-[var(--forma-fg)] m-0">
+            {t.movementsSection.title}
           </h2>
-          <p className="max-w-3xl text-sm text-[var(--forma-muted)]">
-            {t.gridManifestoDesc}
+          <p className="text-sm sm:text-base text-[var(--forma-muted)] leading-relaxed m-0">
+            {t.movementsSection.desc}
           </p>
         </div>
 
-        <SwissGridSystem
-          columns={12}
-          code={
-            locale === "vi"
-              ? "MẪU CHỮ SONG NGỮ · LƯỚI 12 CỘT · DIN √2"
-              : "BILINGUAL SPECIMEN · 12-COL SWISS RASTER · DIN √2"
-          }
-        >
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
-            <div className="md:col-span-7 flex flex-col gap-3">
-              <span className="forma-mono text-xs font-bold uppercase text-[var(--forma-accent)]">
-                DISPLAY · SPACE GROTESK + BE VIETNAM PRO
-              </span>
-              <p className="forma-display text-3xl sm:text-4xl font-bold leading-[1.15] text-[var(--forma-fg)]">
-                Kiến trúc chữ Việt rõ dấu, sắc nét trên lưới Thụy Sĩ.
-              </p>
-              <p className="text-sm text-[var(--forma-muted)] leading-relaxed">
-                Thử nghiệm dấu chồng phức tạp ở cỡ chữ nhỏ: <em>điều phối hệ thống dữ liệu mật độ cao, chuẩn mực thiết kế triển lãm &amp; đồng bộ thời gian thực</em> — <strong>Ế, Ệ, Ổ, Ộ, Ữ, Ẫ, Ỷ, Đ</strong>.
-              </p>
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-5 items-stretch">
+          {FORMA_THEMES.map((id) => (
+            <MovementLiveCard
+              key={id}
+              movementId={id}
+              locale={locale}
+              isActive={theme === id}
+              onActivate={handleSelectMovement}
+            />
+          ))}
+        </div>
+      </section>
+
+      {/* =====================================================================
+          SECTION 02: LIVE INSTRUMENTS (SPLIT-FLAP + SBB CLOCK + TYPE/GRID LAB)
+         ===================================================================== */}
+      <section className="flex flex-col gap-8 border-t border-[var(--forma-border-subtle)] pt-12">
+        <div className="forma-section-head max-w-3xl">
+          <span className="forma-mono text-xs font-semibold text-[var(--forma-accent)]">
+            {t.mechanicsSection.eyebrow}
+          </span>
+          <h2 className="forma-display text-2xl sm:text-3xl font-bold text-[var(--forma-fg)] m-0">
+            {t.mechanicsSection.title}
+          </h2>
+          <p className="text-sm sm:text-base text-[var(--forma-muted)] leading-relaxed m-0">
+            {t.mechanicsSection.desc}
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          {/* Split-Flap Board (7 cols, 16 cols fits cleanly without horizontal clipping) */}
+          <div className="lg:col-span-7 flex flex-col gap-3 min-w-0">
+            <div className="overflow-x-auto">
+              <SplitFlapBoard
+                lines={activeDeparture.lines}
+                columns={18}
+                rows={3}
+                size="sm"
+                variant="departure"
+                transition="wave"
+                rowAccents={["default", "default", "accent"]}
+                showSoundToggle
+                header={
+                  locale === "vi"
+                    ? `BẢNG LẬT KHỞI HÀNH · ${activeDeparture.label.toUpperCase()}`
+                    : `SOLARI DEPARTURE BOARD · ${activeDeparture.label.toUpperCase()}`
+                }
+                footer={
+                  locale === "vi"
+                    ? "Âm thanh tắt mặc định — chỉ bật khi nhấn nút loa"
+                    : "Audio muted by default — click sound button to enable"
+                }
+              />
             </div>
-            <div className="md:col-span-5 forma-panel p-4 flex flex-col justify-between gap-3 forma-mono text-xs">
-              <div className="text-[11px] font-bold uppercase text-[var(--forma-accent)]">
-                MONO · IBM PLEX MONO · TABULAR
+
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center gap-1.5">
+                {departures.map((preset, idx) => (
+                  <Button
+                    key={preset.id}
+                    size="sm"
+                    variant={departureIdx % departures.length === idx ? "primary" : "outline"}
+                    onClick={() => setDepartureIdx(idx)}
+                  >
+                    {preset.label}
+                  </Button>
+                ))}
               </div>
-              <div className="flex flex-col gap-1 text-[var(--forma-fg)]">
-                <div>01 | ZÜRICH HB   | 14:07:58.5 | OK</div>
-                <div>02 | HÀ NỘI SE1  | 19:30:00.0 | LIVE</div>
-                <div>03 | TP.HCM SGN  | 09:12:44.2 | SYNC</div>
-                <div>04 | ĐÀ NẴNG DAD | 20:15:11.8 | HOLD</div>
-              </div>
-              <div className="border-t border-[var(--forma-border-subtle)] pt-2 text-[11px] text-[var(--forma-muted)]">
-                --forma-unit: 4px · line-height: 1.55 · zero clipping
-              </div>
+              <a
+                href={getDocHref("split-flap-board")}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onOpenDoc("split-flap-board");
+                }}
+                className="forma-mono text-xs font-semibold text-[var(--forma-muted)] hover:text-[var(--forma-accent)] hover:underline"
+              >
+                {locale === "vi" ? "Tài liệu SplitFlapBoard →" : "SplitFlapBoard docs →"}
+              </a>
             </div>
           </div>
-        </SwissGridSystem>
+
+          {/* Hans Hilfiker SBB Clock (5 cols) */}
+          <div className="lg:col-span-5 flex flex-col gap-3 items-stretch">
+            <SwissRailwayClock
+              size={196}
+              station={locale === "vi" ? "GA ZÜRICH HB · SBB" : "ZÜRICH HB · SBB"}
+              speed={fastClock ? 6 : 1}
+              className="w-full"
+            />
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <SegmentedControl
+                size="sm"
+                ariaLabel={locale === "vi" ? "Tốc độ đồng hồ SBB" : "SBB clock speed"}
+                value={fastClock ? "6x" : "1x"}
+                onValueChange={(v) => setFastClock(v === "6x")}
+                options={[
+                  { value: "1x", label: locale === "vi" ? "1× Thời gian thực" : "1× Real-time" },
+                  { value: "6x", label: locale === "vi" ? "6× Xem dừng 1.5s" : "6× Demo 1.5s hold" },
+                ]}
+              />
+              <a
+                href={getDocHref("swiss-railway-clock")}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onOpenDoc("swiss-railway-clock");
+                }}
+                className="forma-mono text-xs font-semibold text-[var(--forma-muted)] hover:text-[var(--forma-accent)] hover:underline"
+              >
+                {locale === "vi" ? "Chi tiết →" : "Docs →"}
+              </a>
+            </div>
+          </div>
+        </div>
+
+        {/* Live Interactive TypeScale & LayoutRuler Workbench */}
+        <div className="flex flex-col gap-4 pt-2">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <SegmentedControl
+              ariaLabel={locale === "vi" ? "Chọn công cụ chữ hoặc lưới" : "Select typography or grid tool"}
+              value={labTab}
+              onValueChange={setLabTab}
+              options={[
+                { value: "type", label: locale === "vi" ? "Thang cỡ chữ (TypeScale)" : "Type Scale Specimen" },
+                { value: "ruler", label: locale === "vi" ? "Thước lưới (LayoutRuler)" : "Asymmetric Grid Ruler" },
+              ]}
+            />
+            <a
+              href={getDocHref(labTab === "type" ? "type-scale" : "layout-ruler")}
+              onClick={(e) => {
+                e.preventDefault();
+                onOpenDoc(labTab === "type" ? "type-scale" : "layout-ruler");
+              }}
+              className="forma-mono text-xs font-semibold text-[var(--forma-muted)] hover:text-[var(--forma-accent)] hover:underline"
+            >
+              {locale === "vi" ? "Mở tài liệu khối này →" : "Open block docs →"}
+            </a>
+          </div>
+
+          {labTab === "type" ? (
+            <TypeScale locale={locale} />
+          ) : (
+            <LayoutRuler locale={locale} />
+          )}
+        </div>
+      </section>
+
+      {/* =====================================================================
+          SECTION 03: DEVELOPER ZONE — INSTALL, REAL COUNTS & NAVIGATION
+         ===================================================================== */}
+      <section className="border-t border-[var(--forma-border-subtle)] pt-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="lg:col-span-5 flex flex-col gap-3">
+          <span className="forma-mono text-xs font-semibold text-[var(--forma-accent)]">
+            {t.developerSection.eyebrow} · v{APP_VERSION}
+          </span>
+          <h2 className="forma-display text-2xl font-bold text-[var(--forma-fg)] m-0">
+            {t.developerSection.title}
+          </h2>
+          <p className="text-sm text-[var(--forma-muted)] leading-relaxed m-0">
+            {t.developerSection.desc}
+          </p>
+
+          <dl className="grid grid-cols-2 gap-x-6 gap-y-3 border-t border-[var(--forma-border-subtle)] pt-4 mt-2 text-xs">
+            <div>
+              <dt className="text-[var(--forma-muted)]">
+                {locale === "vi" ? "Tổng mục Registry" : "Registry Items"}
+              </dt>
+              <dd className="forma-mono forma-tabular text-lg font-bold text-[var(--forma-fg)] m-0">
+                {counts.total}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-[var(--forma-muted)]">
+                {locale === "vi" ? "Base UI + Nền tảng" : "Base UI + Foundation"}
+              </dt>
+              <dd className="forma-mono forma-tabular text-lg font-bold text-[var(--forma-fg)] m-0">
+                {counts.baseUi} + {counts.foundation}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-[var(--forma-muted)]">
+                {locale === "vi" ? "Khối + Mẫu ứng dụng" : "Blocks + Templates"}
+              </dt>
+              <dd className="forma-mono forma-tabular text-lg font-bold text-[var(--forma-fg)] m-0">
+                {counts.blocks} + {counts.templates}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-[var(--forma-muted)]">
+                {locale === "vi" ? "Icon SVG + AI Skills" : "SVG Icons + Skills"}
+              </dt>
+              <dd className="forma-mono forma-tabular text-lg font-bold text-[var(--forma-fg)] m-0">
+                48 + 8
+              </dd>
+            </div>
+          </dl>
+        </div>
+
+        <div className="lg:col-span-7 flex flex-col gap-4 forma-surface bg-[var(--forma-surface)] p-5 sm:p-6">
+          <CopyField
+            value={SHADCN_QUICK_ADD}
+            label={locale === "vi" ? "Cài lõi FormaProvider qua shadcn CLI" : "Install core FormaProvider via shadcn CLI"}
+            copyLabel={locale === "vi" ? "Sao chép" : "Copy"}
+            copiedLabel={locale === "vi" ? "Đã chép ✓" : "Copied ✓"}
+            truncate
+          />
+          <p className="m-0 text-xs text-[var(--forma-muted)] leading-relaxed">
+            {locale === "vi"
+              ? "Các gói @trungtien-org/forma-ui và @trungtien-org/forma-ui-cli hiện phân phối qua GitHub và shadcn Registry JSON (chưa publish lên npmjs.org)."
+              : "Scoped packages @trungtien-org/forma-ui and @trungtien-org/forma-ui-cli are distributed via GitHub and shadcn Registry JSON (not yet published on npmjs.org)."}
+          </p>
+          <div className="flex flex-wrap items-center gap-2 pt-1">
+            <Button size="sm" variant="primary" onClick={() => onNavigate("components")}>
+              {locale === "vi" ? "Danh mục thành phần" : "Component Index"}
+            </Button>
+            <Button size="sm" variant="outline" onClick={() => onNavigate("blocks")}>
+              {locale === "vi" ? "Khối giao diện" : "Blocks"}
+            </Button>
+            <Button size="sm" variant="outline" onClick={() => onNavigate("templates")}>
+              {locale === "vi" ? "Mẫu ứng dụng" : "Templates"}
+            </Button>
+            <Button size="sm" variant="outline" onClick={() => onNavigate("skills")}>
+              {locale === "vi" ? "CLI, MCP & Skills" : "CLI, MCP & Skills"}
+            </Button>
+          </div>
+        </div>
       </section>
     </div>
   );

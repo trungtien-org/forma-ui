@@ -577,6 +577,13 @@ body,
   }
 }
 
+/* Calm readable docs typography container (decouples prose readability from display effects) */
+.forma-docs-prose {
+  font-family: var(--forma-font-body);
+  line-height: 1.65;
+  color: var(--forma-fg);
+}
+
 /* Movement-safe subtle interactive hover elevation */
 @media (hover: hover) and (pointer: fine) {
   .forma-hover-lift:hover {

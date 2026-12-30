@@ -104,8 +104,10 @@ test("CLI & MCP run 100% standalone outside monorepo (cwd=/tmp)", async () => {
     cwd: "/tmp",
     encoding: "utf8",
   });
-  assert.match(listOut, /Forma UI Registry v2\.4\.0 \(117 items\)/);
+  assert.match(listOut, /Forma UI Registry v2\.4\.0 \(119 items\)/);
   assert.match(listOut, /template-tui-portfolio/);
+  assert.match(listOut, /type-scale/);
+  assert.match(listOut, /layout-ruler/);
 
   const skillOut = execFileSync(process.execPath, [CLI_ENTRY, "skill", "list"], {
     cwd: "/tmp",
@@ -142,7 +144,7 @@ test("CLI & MCP run 100% standalone outside monorepo (cwd=/tmp)", async () => {
   );
 
   const compPayload = JSON.parse(responses[1].result.content[0].text);
-  assert.equal(compPayload.count, 117);
+  assert.equal(compPayload.count, 119);
 
   const skillsPayload = JSON.parse(responses[2].result.content[0].text);
   assert.equal(skillsPayload.total, 8);
@@ -157,7 +159,7 @@ test("Registry integrity: 0 relative TS/TSX imports, 100% full-URL registryDepen
     fs.readFileSync(path.join(REGISTRY_DIR, "registry.json"), "utf8"),
   );
   assert.equal(index.version, "2.4.0");
-  assert.equal(index.items.length, 117);
+  assert.equal(index.items.length, 119);
 
   const itemNames = new Set(index.items.map((i) => i.name));
   const relativeImportRe = /(?:from|import)\s+["']\.\.?\//;

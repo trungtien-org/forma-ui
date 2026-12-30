@@ -14,141 +14,177 @@ export const APP_VERSION = "2.4.0";
 
 export const COPY = {
   en: {
-    brandSub: "SWISS · BAUHAUS · BRUTAL · TUI · POSTER",
+    brandSub: "Typographic UI System",
     nav: {
       overview: "Overview",
-      components: "Components (68)",
-      blocks: "Blocks (49)",
+      components: "Components",
+      blocks: "Blocks",
       studios: "Studios",
-      templates: "Templates (4)",
-      icons: "Icons (48)",
-      skills: "Skills & MCP",
+      templates: "Templates",
+      icons: "Icons",
+      skills: "CLI & MCP",
       releases: "Releases",
     },
-    hero: {
-      eyebrow:
-        "OPEN-SOURCE GRAPHIC DESIGN SYSTEM · REACT 19 + TAILWIND V4 · 117 SHADCN-READY ITEMS",
-      title: "Mathematical Precision & Kinetic Typography",
-      subtitle:
-        "One unified non-pixel React API transforming instantaneously across 5 iconic visual movements — Swiss Grid, Bauhaus Dessau, Neo-Brutalism, High-Density TUI & Kinetic Poster — with 117 shadcn-ready components, blocks, and templates.",
-      ctaComponents: "Explore 68 Base UI",
-      ctaBlocks: "Explore 49 Blocks",
-      ctaStudios: "Live Studios",
-      ctaPalette: "Palette",
-      installLabel: "INSTALL IMMEDIATELY VIA SHADCN REGISTRY",
-      stats: [
-        { k: "MOVEMENTS", v: "05 × 2" },
-        { k: "SHADCN REGISTRY", v: "117/117" },
-        { k: "UI / BLOCKS", v: "68 / 49" },
-        { k: "SVG + MCP", v: "48 + 08" },
+    workshop: {
+      kicker: "POSTER WORKSHOP · LIVE SPECIMEN",
+      defaultHeadline: "Form, Grid & Kinetic Type",
+      defaultSubhead:
+        "One React 19 + Tailwind v4 component system across five graphic movements — edit this poster live, shift the scale, or switch movements.",
+      presets: [
+        {
+          id: "editorial",
+          label: "Editorial",
+          headline: "Form, Grid & Kinetic Type",
+          subhead:
+            "One React 19 + Tailwind v4 component system across five graphic movements.",
+        },
+        {
+          id: "vietnamese",
+          label: "Tiếng Việt (diacritics)",
+          headline: "Kiến trúc chữ Việt rõ dấu — Ế, Ộ, Ữ, Ẫ",
+          subhead:
+            "Thử nghiệm dòng chữ dài và dấu chồng tiếng Việt trên hệ lưới Thụy Sĩ không bị cắt nét.",
+        },
+        {
+          id: "zurich",
+          label: "Zürich 1957",
+          headline: "Zürich 1957 · Dessau 1925",
+          subhead:
+            "Asymmetric 12-column Swiss poster geometry paired with Kandinsky color planes.",
+        },
       ],
-      ticker: [
-        { label: "01 SWISS", value: "12-COL HAIRLINE", delta: "0PX", tone: "neutral" as const },
-        { label: "02 BAUHAUS", value: "KANDINSKY TRIAD", delta: "1925", tone: "up" as const },
-        { label: "03 BRUTAL", value: "3PX + CALIBRATED DARK", delta: "RAW", tone: "neutral" as const },
-        { label: "04 TUI", value: "┌─[TERMINAL]─┐", delta: "[⌘K]", tone: "up" as const },
-        { label: "05 POSTER", value: "COBALT × VERMILION", delta: "DIN √2", tone: "neutral" as const },
-        { label: "VIETNAMESE", value: "BE VIETNAM PRO", delta: "DIACRITIC OK", tone: "up" as const },
-      ],
+      movementLabel: "Graphic Movement",
+      headlineLabel: "Poster Headline",
+      scaleLabel: "Type Scale",
+      densityLabel: "Layout Rhythm",
+      gridLabel: "12-Col Grid",
+      modeLabel: "Appearance",
+      resetLabel: "Reset",
+      ctaBrowse: "Browse Catalog",
+      ctaStudios: "Open Studios",
     },
-    fiveMovementsTitle: "01 · Five Movements, One JSX API",
-    fiveMovementsDesc:
-      "Every card below runs identical React code inside a scoped <FormaProvider target=\"self\" />. Switch the global theme bar above or click any movement card to transform both surfaces and page layout instantly.",
-    liveMechanicsTitle: "02 · Mechanical Precision: Split-Flap & SBB 58.5s Clock",
-    liveMechanicsDesc:
-      "Engineered from Hans Hilfiker's 1944 Swiss Federal Railways clock (58.5-second sweep + 1.5-second hold at 12:00 + synchronous minute jump) and Solari di Udine hinged split-flap drums with zero-asset Web Audio acoustics.",
-    gridManifestoTitle: "03 · Müller-Brockmann 12-Column Grid & EN/VI Type",
-    gridManifestoDesc:
-      "Space Grotesk + Be Vietnam Pro + IBM Plex Mono calibrated for English and Vietnamese stacked diacritics from 64px posters down to 11px TUI tables.",
-    componentsTitle: "Base UI & Foundation Atlas (68 Live)",
+    movementsSection: {
+      eyebrow: "FIVE MOVEMENTS · ONE JSX API",
+      title: "Same interactive controls, five distinct graphic languages",
+      desc: "Each panel renders identical Forma UI primitives inside an isolated <FormaProvider target=\"self\" />. Test real buttons, switches, and inputs, or activate a movement for the entire workspace.",
+    },
+    mechanicsSection: {
+      eyebrow: "LIVE INSTRUMENTS & TYPOGRAPHY",
+      title: "Mechanical displays, Swiss timekeeping & grid tools",
+      desc: "Interactive Solari split-flap departures, Hans Hilfiker's 58.5s + 1.5s pause SBB railway clock, harmonic type scales, and an asymmetric 12-column caliper.",
+    },
+    developerSection: {
+      eyebrow: "DEVELOPER & REGISTRY",
+      title: "Install only what you need via shadcn Registry",
+      desc: "Every registry item ships clean TypeScript source with rewritten imports and zero runtime lock-in. Counts below are computed directly from the generated registry.",
+    },
+    componentsTitle: "Type Specimen & Component Index",
     componentsSubtitle:
-      "65 accessible Base UI primitives (including 12 v2.4 micro-components) + 3 core foundation items — 100% interactive live previews, dedicated /docs/:slug pages, and copyable shadcn install commands.",
-    blocksTitle: "Swiss, Bauhaus, Kinetic, TUI Blocks & Templates (49 Live)",
+      "Accessible Base UI primitives and core foundation items with live interactive previews, dedicated /docs/:slug pages, and copyable shadcn install commands.",
+    blocksTitle: "Graphic, Kinetic, TUI Blocks & Templates",
     blocksSubtitle:
-      "15 signature kinetic & graphic blocks + 30 App/Data/AI/Workspace/SaaS blocks + 4 full-app templates (including Terminal Portfolio) — zero pixel art, 100% live interactive showcase.",
-    studiosTitle: "Signature Interactive Studios",
+      "Signature Swiss, Bauhaus, TUI, Data, AI, and Workspace blocks plus complete application templates — all interactive and theme-adaptive.",
+    studiosTitle: "Interactive Design Studios",
     studiosSubtitle:
-      "Test Forma UI's mechanical split-flap board, DIN √2 Swiss poster composer with SVG export, and high-density TUI controls live in your browser.",
-    templatesTitle: "4 Full-App Interactive Templates",
+      "Compose DIN √2 Swiss posters with SVG export, choreograph mechanical split-flap departure boards, and calibrate harmonic type scales & grid calipers.",
+    templatesTitle: "Full-App Blueprints",
     templatesSubtitle:
-      "Production-ready application blueprints — including the new interactive Terminal Portfolio — built purely with Forma UI components and blocks.",
-    iconsTitle: "Geometric Swiss SVG Icon Pack (48)",
+      "Complete interactive application layouts — Agency Exhibition, Split-Flap Ops Board, Financial TUI, and Terminal Developer Portfolio — built purely from Forma UI.",
+    iconsTitle: "Geometric SVG Icon Atlas",
     iconsSubtitle:
-      "48 custom 24×24 mathematical vector icons with crisp square-cap strokes (2px optical grid). Click any icon to copy its React import.",
-    skillsTitle: "AI-Native Ecosystem: shadcn Registry, Standalone CLI, MCP & Skills",
+      "48 mathematical 24×24 vector icons with crisp square-cap strokes. Click any icon to copy its React import.",
+    skillsTitle: "CLI, Stdio MCP & AI Skills",
     skillsSubtitle:
-      "Install any of the 117 items immediately via shadcn Registry JSON (/r/*.json), run the standalone @trungtien-org/forma-ui-cli & stdio MCP server, and adopt 8 modular forma-* skills.",
+      "Install items directly via shadcn Registry JSON, run the standalone @trungtien-org/forma-ui-cli and stdio MCP server, or load modular forma-* AI skills.",
     releasesTitle: "Releases & Changelog",
     releasesSubtitle:
-      "Versioned release history for Forma UI — synchronized across packages, registry JSON, CLI, MCP server, and bilingual documentation.",
+      "Versioned release history synchronized across UI packages, shadcn registry JSON, CLI, MCP server, and bilingual docs.",
   },
   vi: {
-    brandSub: "THỤY SĨ · BAUHAUS · THÔ MỘC · TUI · ÁP-PHÍCH",
+    brandSub: "Hệ thống UI Chữ & Lưới",
     nav: {
       overview: "Tổng quan",
-      components: "Base UI (68)",
-      blocks: "Blocks (49)",
-      studios: "Studios",
-      templates: "Mẫu (4)",
-      icons: "Icons (48)",
-      skills: "Skills & MCP",
+      components: "Thành phần",
+      blocks: "Khối giao diện",
+      studios: "Xưởng mẫu",
+      templates: "Mẫu ứng dụng",
+      icons: "Biểu tượng",
+      skills: "CLI & MCP",
       releases: "Phát hành",
     },
-    hero: {
-      eyebrow:
-        "HỆ THỐNG THIẾT KẾ ĐỒ HỌA MÃ NGUỒN MỞ · REACT 19 + TAILWIND V4 · 117 MỤC CHUẨN SHADCN",
-      title: "Độ Chính Xác Toán Học & Chữ Động Cơ Khí",
-      subtitle:
-        "Một API React thống nhất không pixel, chuyển hóa tức thì qua 5 trường phái đồ họa kinh điển — Lưới Thụy Sĩ, Bauhaus Dessau, Tân Thô Mộc, TUI Mật độ cao & Áp-phích Động — với 117 component, block và mẫu ứng dụng cài trực tiếp qua shadcn.",
-      ctaComponents: "Xem 68 Base UI",
-      ctaBlocks: "Xem 49 Blocks",
-      ctaStudios: "Studio",
-      ctaPalette: "Bảng lệnh",
-      installLabel: "CÀI CHẠY THẬT NGAY QUA SHADCN REGISTRY",
-      stats: [
-        { k: "TRƯỜNG PHÁI", v: "05 × 2" },
-        { k: "REGISTRY LIVE", v: "117/117" },
-        { k: "UI / BLOCKS", v: "68 / 49" },
-        { k: "SVG + MCP", v: "48 + 08" },
+    workshop: {
+      kicker: "XƯỞNG ÁP PHÍCH CHỮ · MẪU TRỰC TIẾP",
+      defaultHeadline: "Chữ, Lưới & Nhịp Cơ Khí",
+      defaultSubhead:
+        "Một bộ thành phần React 19 + Tailwind v4 chuyển hóa qua năm trường phái đồ họa — sửa trực tiếp tiêu đề áp phích, đổi cỡ chữ hoặc chuyển trường phái.",
+      presets: [
+        {
+          id: "editorial",
+          label: "Tiếng Việt chuẩn",
+          headline: "Chữ, Lưới & Nhịp Cơ Khí",
+          subhead:
+            "Một bộ thành phần React 19 + Tailwind v4 chuyển hóa qua năm trường phái đồ họa.",
+        },
+        {
+          id: "vietnamese",
+          label: "Thử dấu dài",
+          headline: "Kiến trúc chữ Việt rõ dấu — Ế, Ộ, Ữ, Ẫ",
+          subhead:
+            "Kiểm tra tiêu đề dài và dấu chồng tiếng Việt ở cỡ lớn trên lưới Thụy Sĩ bất đối xứng, không tràn hay cắt nét.",
+        },
+        {
+          id: "zurich",
+          label: "Zürich · Dessau",
+          headline: "Zürich 1957 · Dessau 1925",
+          subhead:
+            "Hệ lưới áp phích 12 cột Thụy Sĩ kết hợp mảng hình học nguyên bản Bauhaus.",
+        },
       ],
-      ticker: [
-        { label: "01 THỤY SĨ", value: "LƯỚI 12 CỘT 1PX", delta: "0PX", tone: "neutral" as const },
-        { label: "02 BAUHAUS", value: "BỘ BA KANDINSKY", delta: "1925", tone: "up" as const },
-        { label: "03 THÔ MỘC", value: "VIỀN 3PX · DARK DỊU MẮT", delta: "RAW", tone: "neutral" as const },
-        { label: "04 TUI", value: "┌─[TERMINAL]─┐", delta: "[⌘K]", tone: "up" as const },
-        { label: "05 ÁP-PHÍCH", value: "COBALT × CHU SA", delta: "DIN √2", tone: "neutral" as const },
-        { label: "CHỮ VIỆT", value: "BE VIETNAM PRO", delta: "RÕ DẤU", tone: "up" as const },
-      ],
+      movementLabel: "Trường phái đồ họa",
+      headlineLabel: "Tiêu đề áp phích",
+      scaleLabel: "Cỡ chữ tiêu đề",
+      densityLabel: "Nhịp khoảng cách",
+      gridLabel: "Lưới 12 cột",
+      modeLabel: "Chế độ sáng/tối",
+      resetLabel: "Đặt lại",
+      ctaBrowse: "Mở danh mục",
+      ctaStudios: "Mở xưởng mẫu",
     },
-    fiveMovementsTitle: "01 · Năm Trường Phái, Một Mã JSX Duy Nhất",
-    fiveMovementsDesc:
-      "Mỗi khung bên dưới chạy cùng một đoạn mã React bên trong <FormaProvider target=\"self\" /> cô lập. Nhấn vào bất kỳ trường phái nào để biến đổi cả bề mặt lẫn bố cục toàn trang ngay lập tức.",
-    liveMechanicsTitle: "02 · Cơ Khí Chuẩn Xác: Bảng Lật & Đồng Hồ SBB 58.5s",
-    liveMechanicsDesc:
-      "Mô phỏng chân thực đồng hồ đường sắt Thụy Sĩ SBB của Hans Hilfiker (quét 58.5 giây + dừng 1.5 giây tại 12:00 rồi nhảy phút đồng bộ) và bảng lật Solari di Udine kèm âm thanh Web Audio thuần.",
-    gridManifestoTitle: "03 · Hệ Lưới 12 Cột Müller-Brockmann & Chữ Việt Chuẩn Xác",
-    gridManifestoDesc:
-      "Bộ ba Space Grotesk + Be Vietnam Pro + IBM Plex Mono tối ưu cho dấu chồng tiếng Việt sắc nét từ tiêu đề áp-phích 64px đến bảng dữ liệu TUI 11px.",
-    componentsTitle: "Thư viện Base UI & Nền tảng (68 mục Live)",
+    movementsSection: {
+      eyebrow: "NĂM TRƯỜNG PHÁI · MỘT API JSX",
+      title: "Cùng một giao diện tương tác, năm ngôn ngữ thị giác riêng biệt",
+      desc: "Mỗi khung bên dưới chạy đúng bộ thành phần Forma UI thật trong <FormaProvider target=\"self\" /> cô lập. Thử bấm nút, gạt công tắc hoặc áp dụng cho toàn trang.",
+    },
+    mechanicsSection: {
+      eyebrow: "CÔNG CỤ CƠ KHÍ & TYPOGRAPHY",
+      title: "Bảng lật cơ khí, đồng hồ SBB & thước đo chữ/lưới",
+      desc: "Bảng lật khởi hành chuẩn Solari, đồng hồ đường sắt Thụy Sĩ quét 58.5s + dừng 1.5s, thang cỡ chữ hài hòa và thước đo lưới 12 cột tương tác.",
+    },
+    developerSection: {
+      eyebrow: "DÀNH CHO LẬP TRÌNH VIÊN",
+      title: "Cài đặt đúng phần cần dùng qua shadcn Registry",
+      desc: "Mọi mục registry cung cấp mã nguồn TypeScript sạch, tự viết lại đường dẫn import và không khóa cứng runtime. Số liệu bên dưới đếm trực tiếp từ dữ liệu registry.",
+    },
+    componentsTitle: "Danh mục Thành phần & Mẫu chữ",
     componentsSubtitle:
-      "65 component nền tảng chuẩn tiếp cận (gồm 12 micro-components mới v2.4) + 3 gói lõi — 100% demo tương tác trực tiếp, trang tài liệu chi tiết /docs/:slug riêng và lệnh cài shadcn chạy thật.",
-    blocksTitle: "Thư viện 49 Blocks & Mẫu Ứng dụng (Swiss, Bauhaus, TUI)",
+      "Các thành phần Base UI chuẩn tiếp cận và gói nền tảng — có bản xem trước tương tác trực tiếp, trang tài liệu /docs/:slug riêng và lệnh cài shadcn.",
+    blocksTitle: "Khối Giao diện Đồ họa, TUI & Mẫu Ứng dụng",
     blocksSubtitle:
-      "15 khối đồ họa cơ khí đặc trưng + 30 khối Data/Ops/AI/Workspace/SaaS + 4 mẫu ứng dụng hoàn chỉnh (gồm Portfolio Terminal) — thuần vector không pixel.",
-    studiosTitle: "Phòng Studio Tương tác Đặc trưng",
+      "Khối đặc trưng Swiss, Bauhaus, TUI, Dữ liệu, AI, Không gian làm việc và các mẫu ứng dụng hoàn chỉnh — tương tác trực tiếp trên 5 trường phái.",
+    studiosTitle: "Xưởng Thiết kế Tương tác",
     studiosSubtitle:
-      "Trải nghiệm trực tiếp bảng lật sân bay Split-Flap, trình thiết kế áp-phích Thụy Sĩ tỷ lệ DIN √2 xuất SVG, và bàn điều khiển TUI mật độ cao.",
-    templatesTitle: "4 Mẫu Ứng dụng Hoàn chỉnh Tương tác được",
+      "Sáng tác áp phích Thụy Sĩ tỷ lệ DIN √2 xuất SVG, điều khiển bảng lật sân bay cơ khí và căn chỉnh thang chữ / thước lưới ngay trên trình duyệt.",
+    templatesTitle: "Bản mẫu Ứng dụng Hoàn chỉnh",
     templatesSubtitle:
-      "Các bản mẫu ứng dụng thực tế — bao gồm mẫu Portfolio Terminal mới theo nhu cầu cộng đồng — xây dựng hoàn toàn bằng component và block của Forma UI.",
-    iconsTitle: "Bộ 48 Biểu tượng SVG Hình học Thụy Sĩ",
+      "Bốn bố cục ứng dụng tương tác thực — Triển lãm Studio, Bảng điều hành Split-Flap, Terminal Tài chính và Portfolio Terminal — dựng thuần từ Forma UI.",
+    iconsTitle: "Bộ 48 Biểu tượng SVG Hình học",
     iconsSubtitle:
       "48 biểu tượng vector lưới 24×24 sắc nét chuẩn hình học. Nhấn vào bất kỳ biểu tượng nào để sao chép JSX.",
-    skillsTitle: "Hệ sinh thái AI-Native: Registry shadcn, CLI Độc lập, MCP & Skills",
+    skillsTitle: "CLI Độc lập, Stdio MCP & AI Skills",
     skillsSubtitle:
-      "Cài bất kỳ mục nào trong 117 mục qua shadcn Registry JSON (/r/*.json), chạy CLI & MCP độc lập (@trungtien-org/forma-ui-cli) và cài đặt 8 AI Skills mô-đun forma-*.",
-    releasesTitle: "Lịch sử Phát hành & Thay đổi",
+      "Cài trực tiếp từng mục qua shadcn Registry JSON, chạy CLI & MCP độc lập (@trungtien-org/forma-ui-cli) hoặc nạp bộ 8 AI Skills mô-đun forma-*.",
+    releasesTitle: "Lịch sử Phát hành",
     releasesSubtitle:
-      "Nhật ký phiên bản đồng bộ cho toàn bộ hệ sinh thái Forma UI — package, Registry JSON, CLI, MCP server và tài liệu song ngữ.",
+      "Nhật ký phiên bản đồng bộ giữa gói UI, Registry JSON, CLI, MCP server và tài liệu song ngữ.",
   },
 } as const;

@@ -50,7 +50,7 @@ export function SkillsMcpSection({ locale }: { locale: Locale }) {
             <CardDescription>
               {locale === "vi"
                 ? "Tự động kéo full-URL registryDependencies và chuyển đổi alias @/lib/forma/*, @/components/ui/forma/*."
-                : "All 117 items ship with full-URL registryDependencies and rewritten @/lib/forma/* & @/components/ui/forma/* imports."}
+                : "All 119 items ship with full-URL registryDependencies and rewritten @/lib/forma/* & @/components/ui/forma/* imports."}
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -60,9 +60,10 @@ export function SkillsMcpSection({ locale }: { locale: Locale }) {
               code={`# 1. Install core provider + 5 movement CSS tokens
 npx shadcn@latest add https://trungtien-org.github.io/forma-ui/r/forma-provider.json
 
-# 2. Add any component, block, or template (117 items)
+# 2. Add any component, block, or template (119 items)
 npx shadcn@latest add https://trungtien-org.github.io/forma-ui/r/button.json
-npx shadcn@latest add https://trungtien-org.github.io/forma-ui/r/segmented-control.json
+npx shadcn@latest add https://trungtien-org.github.io/forma-ui/r/type-scale.json
+npx shadcn@latest add https://trungtien-org.github.io/forma-ui/r/layout-ruler.json
 npx shadcn@latest add https://trungtien-org.github.io/forma-ui/r/split-flap-board.json
 npx shadcn@latest add https://trungtien-org.github.io/forma-ui/r/template-tui-portfolio.json
 
@@ -80,8 +81,8 @@ npx shadcn@latest add https://trungtien-org.github.io/forma-ui/r/template-tui-po
             </CardTitle>
             <CardDescription>
               {locale === "vi"
-                ? "Đóng gói sẵn toàn bộ 117 registry JSON + 8 AI skills trong dist/assets/, chạy độc lập 100% ngoài monorepo từ bản build GitHub."
-                : "Bundles all 117 registry JSONs + 8 AI skills inside dist/assets/ so CLI & MCP work 100% independently from any working directory."}
+                ? "Đóng gói sẵn toàn bộ 119 registry JSON + 8 AI skills trong dist/assets/, chạy độc lập 100% ngoài monorepo từ bản build GitHub."
+                : "Bundles all 119 registry JSONs + 8 AI skills inside dist/assets/ so CLI & MCP work 100% independently from any working directory."}
             </CardDescription>
           </CardHeader>
           <CardContent className="flex flex-col gap-3">

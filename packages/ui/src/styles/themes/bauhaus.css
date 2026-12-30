@@ -233,10 +233,14 @@
 }
 
 [data-forma-theme="bauhaus"] .forma-section-head {
-  border-left: 8px solid #1d4ed8;
-  border-bottom: 2px solid var(--forma-border);
-  background-color: var(--forma-surface-alt);
-  padding: 16px;
+  border-left: 6px solid #1d4ed8;
+  padding: 4px 0 4px 16px;
+  background-color: transparent;
+}
+
+[data-forma-theme="bauhaus"] .forma-specimen-row {
+  border-top: 2px solid var(--forma-border);
+  background-color: var(--forma-surface);
 }
 
 [data-forma-theme="bauhaus"] .forma-topbar {

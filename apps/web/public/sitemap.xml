@@ -491,6 +491,11 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://trungtien-org.github.io/forma-ui/docs/layout-ruler</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://trungtien-org.github.io/forma-ui/docs/leaderboard</loc>
     <lastmod>2026-12-29</lastmod>
     <priority>0.7</priority>
@@ -607,6 +612,11 @@
   </url>
   <url>
     <loc>https://trungtien-org.github.io/forma-ui/docs/tui-status-bar</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://trungtien-org.github.io/forma-ui/docs/type-scale</loc>
     <lastmod>2026-12-29</lastmod>
     <priority>0.7</priority>
   </url>
