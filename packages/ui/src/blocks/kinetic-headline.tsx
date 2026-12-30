@@ -42,6 +42,17 @@ export function KineticHeadline({
   // Word-level segmentation keeps Vietnamese stacked diacritics intact at every size
   const words = React.useMemo(() => text.trim().split(/\s+/), [text]);
 
+  const handleWordEnter = (idx: number) => {
+    if (
+      typeof window !== "undefined" &&
+      typeof window.matchMedia === "function" &&
+      !window.matchMedia("(hover: hover) and (pointer: fine)").matches
+    ) {
+      return;
+    }
+    setHoveredIdx(idx);
+  };
+
   return (
     <div className="flex flex-col gap-2">
       {eyebrow || indexTag ? (
@@ -60,7 +71,7 @@ export function KineticHeadline({
       ) : null}
       <Tag
         className={cn(
-          "forma-display flex flex-wrap items-baseline gap-x-[0.28em] gap-y-1 text-4xl sm:text-6xl font-bold tracking-[-0.03em] leading-[1.08] text-[var(--forma-fg)]",
+          "forma-display flex flex-wrap items-baseline gap-x-[0.28em] gap-y-1 text-4xl sm:text-6xl font-bold tracking-[-0.03em] leading-[var(--forma-display-leading)] text-[var(--forma-fg)]",
           className,
         )}
       >
@@ -75,12 +86,12 @@ export function KineticHeadline({
             } else if (effect === "shear") {
               motionStyle = { transform: "skewX(-10deg) translateX(3px)" };
             } else if (effect === "track-expand") {
-              motionStyle = { letterSpacing: "0.06em" };
+              motionStyle = { transform: "scaleX(1.06)" };
             } else if (effect === "split-invert") {
               motionStyle = {
                 backgroundColor: "var(--forma-fg)",
                 color: "var(--forma-bg)",
-                paddingInline: "0.14em",
+                boxShadow: "0 0 0 0.12em var(--forma-fg)",
               };
             } else if (effect === "mechanical") {
               motionStyle = {
@@ -93,10 +104,10 @@ export function KineticHeadline({
           return (
             <span
               key={`${word}-${idx}`}
-              onMouseEnter={() => setHoveredIdx(idx)}
+              onMouseEnter={() => handleWordEnter(idx)}
               onMouseLeave={() => setHoveredIdx(null)}
               className={cn(
-                "inline-block cursor-default transition-[transform,opacity,background-color,color,border-color,box-shadow] duration-150",
+                "inline-block cursor-default transition-[transform,opacity,background-color,color,border-color,box-shadow] duration-[var(--forma-dur-base)] ease-[var(--forma-ease-out)]",
                 isAccent && "forma-kinetic-accent text-[var(--forma-accent)]",
               )}
               style={motionStyle}

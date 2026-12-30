@@ -88,7 +88,8 @@ export function DataFlow({
       >
         <svg
           viewBox="0 0 584 212"
-          className="mx-auto h-auto w-full max-w-[780px] min-w-[460px]"
+          className="mx-auto h-auto w-full max-w-full min-w-[320px] sm:min-w-[460px]"
+          style={{ maxWidth: "780px" }}
           role="img"
           aria-label={title}
         >

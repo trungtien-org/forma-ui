@@ -1,9 +1,20 @@
-/* Forma UI — Core Design Tokens & Structural Primitives (v2.3.0) */
+/* Forma UI — Core Design Tokens & Structural Primitives (v2.4.0) */
+
+:root,
+[data-forma-theme],
+[data-forma-mode="light"] {
+  color-scheme: light;
+}
+
+[data-forma-mode="dark"] {
+  color-scheme: dark;
+}
 
 :root,
 [data-forma-theme] {
   --forma-unit: 4px;
   --forma-radius: 0px;
+  --forma-radius-inner: 0px;
   --forma-border-width: 1px;
   --forma-shadow: none;
   --forma-shadow-hover: none;
@@ -32,6 +43,7 @@
   --forma-success: #0e7c47;
   --forma-warning: #c87a00;
   --forma-danger: #d91e18;
+  --forma-danger-fg: #ffffff;
   --forma-info: #0057b8;
 
   /* Semantic Split-Flap & Console Tokens (adapted per movement) */
@@ -80,9 +92,17 @@
   --forma-control-h: 36px;
   --forma-text-scale: 1;
 
-  /* Mechanical motion */
-  --forma-ease: cubic-bezier(0.2, 0.85, 0.25, 1);
-  --forma-duration: 140ms;
+  /* Mechanical motion (4-tier cadence overridden per movement) */
+  --forma-dur-fast: 85ms;
+  --forma-dur-base: 140ms;
+  --forma-dur-slow: 220ms;
+  --forma-dur-glide: 320ms;
+  --forma-duration: var(--forma-dur-base);
+  --forma-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --forma-ease-glide: cubic-bezier(0.22, 1, 0.36, 1);
+  --forma-ease: var(--forma-ease-out);
+  --forma-nav-active-bg: var(--forma-fg);
+  --forma-nav-active-fg: var(--forma-bg);
 }
 
 /* Density modifiers (aligned to 4px grid) */
@@ -110,9 +130,20 @@
   --forma-text-scale: 1.06;
 }
 
+/* Suppress cross-theme transition storms for 1 frame during theme/mode swap */
+[data-forma-switching="true"] *,
+[data-forma-switching="true"] *::before,
+[data-forma-switching="true"] *::after {
+  transition: none !important;
+}
+
 /* Reduced motion — honors BOTH OS prefers-reduced-motion AND provider attribute */
 @media (prefers-reduced-motion: reduce) {
   :root {
+    --forma-dur-fast: 0ms;
+    --forma-dur-base: 0ms;
+    --forma-dur-slow: 0ms;
+    --forma-dur-glide: 0ms;
     --forma-duration: 0ms;
   }
 
@@ -127,6 +158,10 @@
 }
 
 [data-forma-reduced-motion="true"] {
+  --forma-dur-fast: 0ms;
+  --forma-dur-base: 0ms;
+  --forma-dur-slow: 0ms;
+  --forma-dur-glide: 0ms;
   --forma-duration: 0ms;
 }
 
@@ -268,6 +303,14 @@ body,
 .forma-interactive:active:not(:disabled) {
   transform: translate(var(--forma-press-x), var(--forma-press-y));
   box-shadow: var(--forma-shadow-active);
+}
+
+.forma-btn-tactile:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+[data-forma-theme="brutal"] .forma-btn-tactile:active:not(:disabled) {
+  transform: translate(var(--forma-press-x), var(--forma-press-y));
 }
 
 .forma-interactive:focus-visible {
@@ -414,20 +457,119 @@ body,
 
 @keyframes forma-shimmer {
   0% {
-    background-position: 200% 0;
+    transform: translateX(-100%);
   }
   100% {
-    background-position: -200% 0;
+    transform: translateX(100%);
   }
 }
 
 .forma-skeleton {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--forma-surface-alt);
+}
+
+.forma-skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
   background: linear-gradient(
     90deg,
-    var(--forma-surface-alt) 25%,
+    transparent 0%,
     var(--forma-border-subtle) 50%,
-    var(--forma-surface-alt) 75%
+    transparent 100%
   );
-  background-size: 200% 100%;
-  animation: forma-shimmer 1.6s linear infinite;
+  transform: translateX(-100%);
+  animation: forma-shimmer 1.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Touch hit-area expansion (>=44x44px on coarse pointers without bloating dense desktop UI) */
+@media (pointer: coarse) {
+  .forma-touch-target {
+    position: relative;
+  }
+  .forma-touch-target::before {
+    content: "";
+    position: absolute;
+    inset: -8px;
+  }
+}
+
+/* Width-stable kinetic text swap (Copy -> Copied in same CSS grid cell) */
+@keyframes forma-text-swap-in {
+  0% {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.forma-text-swap {
+  display: inline-grid;
+  place-items: center;
+}
+
+.forma-text-swap > span {
+  grid-column: 1 / 2;
+  grid-row: 1 / 2;
+}
+
+.forma-text-swap-active {
+  animation: forma-text-swap-in var(--forma-dur-fast) var(--forma-ease-out) both;
+}
+
+/* Accordion / disclosure fold without animating max-height */
+.forma-fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--forma-dur-base) var(--forma-ease-out);
+}
+
+.forma-fold[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+
+.forma-fold > * {
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* Status indicator geometric pulse (GPU transform + opacity, disabled on reduced motion) */
+@keyframes forma-status-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+.forma-status-pulse-ring {
+  animation: forma-status-pulse 1.8s var(--forma-ease-out) infinite;
+}
+
+/* Flat KPI strip (reduces nested border depth inside framed Hero stages) */
+.forma-hero-kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+@media (min-width: 640px) {
+  .forma-hero-kpi-strip {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Movement-safe subtle interactive hover elevation */
+@media (hover: hover) and (pointer: fine) {
+  .forma-hover-lift:hover {
+    transform: translateY(-1px);
+  }
 }

@@ -6,6 +6,11 @@
 
 [data-forma-theme="poster"],
 [data-forma-theme="poster"][data-forma-mode="light"] {
+  color-scheme: light;
+  --forma-dur-fast: 120ms;
+  --forma-dur-base: 180ms;
+  --forma-dur-slow: 280ms;
+  --forma-dur-glide: 380ms;
   --forma-radius: 0px;
   --forma-border-width: 2px;
   --forma-shadow: none;
@@ -68,6 +73,11 @@
 }
 
 [data-forma-theme="poster"][data-forma-mode="dark"] {
+  color-scheme: dark;
+  --forma-dur-fast: 120ms;
+  --forma-dur-base: 180ms;
+  --forma-dur-slow: 280ms;
+  --forma-dur-glide: 380ms;
   --forma-radius: 0px;
   --forma-border-width: 2px;
   --forma-shadow: none;
@@ -133,7 +143,7 @@ html[lang="vi"][data-forma-theme="poster"],
 [lang="vi"] [data-forma-theme="poster"],
 [data-forma-theme="poster"]:lang(vi) {
   --forma-display-tracking: -0.015em;
-  --forma-display-leading: 1.1;
+  --forma-display-leading: 1.18;
 }
 
 /* Exhibition Poster Full-Bleed Band Hero Structure */
@@ -141,7 +151,13 @@ html[lang="vi"][data-forma-theme="poster"],
   border: 2px solid var(--forma-border);
   border-top: 8px solid #ff4d00;
   background-color: var(--forma-surface);
-  padding: 28px;
+  padding: 16px;
+}
+
+@media (min-width: 640px) {
+  [data-forma-theme="poster"] .forma-hero-stage {
+    padding: 28px;
+  }
 }
 
 @media (min-width: 1024px) {
@@ -198,6 +214,12 @@ html[lang="vi"][data-forma-theme="poster"],
   background-color: var(--forma-surface);
 }
 
+[data-forma-theme="poster"] .forma-topbar .forma-specimen-bar {
+  border: 0;
+  border-top: 2px solid var(--forma-border-subtle);
+  box-shadow: none;
+}
+
 [data-forma-theme="poster"] .forma-topbar::after {
   content: "";
   display: block;
@@ -226,9 +248,11 @@ html[lang="vi"][data-forma-theme="poster"],
   border-top: 4px solid #0038ff;
 }
 
-[data-forma-theme="poster"] .forma-btn:hover:not(:disabled) {
-  transform: skewX(-5deg) translateY(-2px);
-  box-shadow: 0 4px 0 0 #0038ff;
+@media (hover: hover) and (pointer: fine) {
+  [data-forma-theme="poster"] .forma-btn:hover:not(:disabled) {
+    transform: skewX(-5deg) translateY(-2px);
+    box-shadow: 0 4px 0 0 #0038ff;
+  }
 }
 
 [data-forma-theme="poster"] .forma-input {
@@ -239,7 +263,8 @@ html[lang="vi"][data-forma-theme="poster"],
 [data-forma-theme="poster"] .forma-kinetic-accent {
   background-color: #0038ff;
   color: #ffffff;
-  padding: 0.02em 0.18em;
+  padding: 0.08em 0.22em 0.06em;
+  line-height: 1.05;
   display: inline-block;
   transform: skewX(-6deg);
 }

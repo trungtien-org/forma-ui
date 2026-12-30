@@ -30,6 +30,7 @@ export function SecretField({
   const { playSound } = useForma();
   const [revealed, setRevealed] = React.useState(false);
   const [copied, setCopied] = React.useState(false);
+  const [hasCopiedOnce, setHasCopiedOnce] = React.useState(false);
   const [internal, setInternal] = React.useState(String(defaultValue));
 
   const current = value !== undefined ? String(value) : internal;
@@ -41,6 +42,7 @@ export function SecretField({
     } catch {
       // ignore in restricted environments
     }
+    setHasCopiedOnce(true);
     setCopied(true);
     window.setTimeout(() => setCopied(false), 1500);
   };
@@ -61,7 +63,7 @@ export function SecretField({
             if (value === undefined) setInternal(e.target.value);
             onChange?.(e);
           }}
-          className="forma-mono min-w-0 flex-1 bg-transparent px-3 text-xs font-medium text-[var(--forma-fg)] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--forma-focus-ring)]"
+          className="forma-mono min-w-0 flex-1 bg-transparent px-3 text-base sm:text-sm font-medium text-[var(--forma-fg)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--forma-focus-ring)]"
           {...props}
         />
         <button
@@ -71,7 +73,7 @@ export function SecretField({
             setRevealed((r) => !r);
           }}
           aria-label={revealed ? "Hide secret" : "Reveal secret"}
-          className="forma-mono cursor-pointer border-l border-[var(--forma-border)] bg-[var(--forma-surface-alt)] px-2.5 text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--forma-fg)] hover:bg-[var(--forma-fg)] hover:text-[var(--forma-bg)]"
+          className="forma-touch-target forma-mono cursor-pointer border-l border-[var(--forma-border)] bg-[var(--forma-surface-alt)] px-2.5 text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--forma-fg)] hover:bg-[var(--forma-fg)] hover:text-[var(--forma-bg)]"
         >
           {revealed ? "HIDE" : "SHOW"}
         </button>
@@ -79,12 +81,34 @@ export function SecretField({
           <button
             type="button"
             onClick={handleCopy}
-            className="forma-mono cursor-pointer border-l border-[var(--forma-border)] bg-[var(--forma-fg)] px-2.5 text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--forma-bg)] hover:bg-[var(--forma-accent)] hover:text-[var(--forma-accent-fg)]"
+            className="forma-touch-target forma-mono cursor-pointer border-l border-[var(--forma-border)] bg-[var(--forma-fg)] px-2.5 text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--forma-bg)] hover:bg-[var(--forma-accent)] hover:text-[var(--forma-accent-fg)]"
           >
-            {copied ? "COPIED ✓" : "COPY"}
+            <span className="forma-text-swap">
+              <span
+                className={cn(
+                  copied && "invisible",
+                  !copied && hasCopiedOnce && "forma-text-swap-active",
+                )}
+                aria-hidden={copied || undefined}
+              >
+                COPY
+              </span>
+              <span
+                className={cn(
+                  !copied && "invisible",
+                  copied && "forma-text-swap-active",
+                )}
+                aria-hidden={!copied || undefined}
+              >
+                COPIED ✓
+              </span>
+            </span>
           </button>
         ) : null}
       </div>
+      <span className="sr-only" role="status" aria-live="polite">
+        {copied ? "Copied secret to clipboard" : ""}
+      </span>
     </div>
   );
 }

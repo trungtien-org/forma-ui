@@ -20,7 +20,7 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
     <textarea
       ref={ref}
       className={cn(
-        "forma-input forma-inset w-full min-h-[88px] px-3 py-2 text-sm text-[var(--forma-fg)] placeholder:text-[var(--forma-muted)] focus-visible:outline-2 focus-visible:outline-[var(--forma-accent)] focus-visible:outline-offset-[-1px] disabled:opacity-50 resize-y",
+        "forma-input forma-inset w-full min-h-[88px] px-3 py-2 text-base sm:text-sm text-[var(--forma-fg)] placeholder:text-[var(--forma-muted)] focus-visible:outline-2 focus-visible:outline-[var(--forma-accent)] focus-visible:outline-offset-[-1px] disabled:opacity-50 resize-y",
         mono && "forma-mono",
         className,
       )}

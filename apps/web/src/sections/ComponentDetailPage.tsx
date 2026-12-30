@@ -1,16 +1,17 @@
-import * as React from "react";
 import {
   Badge,
-  Button,
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
   CodeBlock,
+  CopyField,
   FORMA_THEMES,
   FORMA_THEME_META,
   Kinetic404,
+  SegmentedControl,
+  StatusDot,
   TooltipProvider,
   useForma,
   type FormaTheme,
@@ -61,7 +62,6 @@ export function ComponentDetailPage({
   getDocHref,
 }: ComponentDetailPageProps) {
   const { theme, setTheme, mode, toggleMode } = useForma();
-  const [copiedShadcn, setCopiedShadcn] = React.useState(false);
 
   const itemIndex = ALL_SHOWCASE_ITEMS.findIndex((i) => i.slug === slug);
   const item = itemIndex >= 0 ? ALL_SHOWCASE_ITEMS[itemIndex] : null;
@@ -85,16 +85,6 @@ export function ComponentDetailPage({
   const shadcnCmd = `npx shadcn@latest add ${REGISTRY_BASE}/${item.slug}.json`;
   const cliCmd = `node packages/cli/dist/index.js add ${item.slug}`;
   const catLabel = CATEGORY_LABELS[item.category][locale];
-
-  const handleCopyShadcn = async () => {
-    try {
-      await navigator.clipboard?.writeText(shadcnCmd);
-    } catch {
-      // ignore clipboard errors in headless environments
-    }
-    setCopiedShadcn(true);
-    window.setTimeout(() => setCopiedShadcn(false), 1600);
-  };
 
   return (
     <TooltipProvider>
@@ -157,33 +147,33 @@ export function ComponentDetailPage({
         {/* Live Interactive Preview Stage */}
         <section className="forma-frame bg-[var(--forma-surface)] flex flex-col">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--forma-border)] bg-[var(--forma-surface-alt)] px-4 py-3">
-            <span className="forma-mono text-xs font-bold uppercase tracking-[0.08em] text-[var(--forma-fg)]">
-              {locale === "vi"
-                ? "TRÌNH XEM TRỰC TIẾP · ĐỔI 5 TRƯỜNG PHÁI"
-                : "LIVE INTERACTIVE PREVIEW · TEST 5 MOVEMENTS"}
-            </span>
-            <div className="flex flex-wrap items-center gap-1.5">
-              {FORMA_THEMES.map((id: FormaTheme) => (
-                <button
-                  key={id}
-                  type="button"
-                  onClick={() => setTheme(id)}
-                  aria-pressed={theme === id}
-                  className={
-                    theme === id
-                      ? "forma-mono cursor-pointer border border-[var(--forma-border)] bg-[var(--forma-accent)] px-2.5 py-1 text-[11px] font-bold uppercase text-[var(--forma-accent-fg)]"
-                      : "forma-mono cursor-pointer border border-[var(--forma-border-subtle)] bg-[var(--forma-surface)] px-2.5 py-1 text-[11px] font-bold uppercase text-[var(--forma-fg)] hover:border-[var(--forma-border)]"
-                  }
-                >
-                  {locale === "vi"
-                    ? FORMA_THEME_META[id].nameVi
-                    : FORMA_THEME_META[id].name}
-                </button>
-              ))}
+            <StatusDot
+              tone="success"
+              pulse
+              label={
+                locale === "vi"
+                  ? "XEM TRỰC TIẾP · 5 TRƯỜNG PHÁI"
+                  : "LIVE PREVIEW · 5 MOVEMENTS"
+              }
+            />
+            <div className="flex flex-wrap items-center gap-2 min-w-0 max-w-full">
+              <SegmentedControl
+                size="sm"
+                ariaLabel={locale === "vi" ? "Chọn trường phái" : "Select movement"}
+                value={theme}
+                onValueChange={(next: FormaTheme) => setTheme(next)}
+                options={FORMA_THEMES.map((id) => ({
+                  value: id,
+                  label:
+                    locale === "vi"
+                      ? FORMA_THEME_META[id].nameVi
+                      : FORMA_THEME_META[id].name,
+                }))}
+              />
               <button
                 type="button"
                 onClick={toggleMode}
-                className="forma-mono cursor-pointer border border-[var(--forma-border)] bg-[var(--forma-fg)] px-2.5 py-1 text-[11px] font-bold uppercase text-[var(--forma-bg)]"
+                className="forma-touch-target forma-mono h-8 cursor-pointer border border-[var(--forma-border)] bg-[var(--forma-fg)] px-2.5 text-[11px] font-bold uppercase text-[var(--forma-bg)]"
               >
                 {mode === "light" ? "DARK" : "LIGHT"}
               </button>
@@ -212,22 +202,13 @@ export function ComponentDetailPage({
                 </CardDescription>
               </CardHeader>
               <CardContent className="flex flex-col gap-3">
-                <CodeBlock
-                  language="bash"
-                  filename="shadcn-cli"
-                  showLineNumbers={false}
-                  code={shadcnCmd}
+                <CopyField
+                  value={shadcnCmd}
+                  label="shadcn-cli"
+                  copyLabel={locale === "vi" ? "SAO CHÉP" : "COPY"}
+                  copiedLabel={locale === "vi" ? "ĐÃ CHÉP ✓" : "COPIED ✓"}
                 />
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <Button size="sm" variant="primary" onClick={handleCopyShadcn}>
-                    {copiedShadcn
-                      ? locale === "vi"
-                        ? "✓ ĐÃ SAO CHÉP LỆNH SHADCN"
-                        : "✓ COPIED SHADCN COMMAND"
-                      : locale === "vi"
-                        ? "SAO CHÉP LỆNH SHADCN"
-                        : "COPY SHADCN COMMAND"}
-                  </Button>
+                <div className="flex flex-wrap items-center justify-end gap-2">
                   <a
                     href={`${REGISTRY_BASE}/${item.slug}.json`}
                     target="_blank"
@@ -237,11 +218,11 @@ export function ComponentDetailPage({
                     {locale === "vi" ? "Xem file Registry JSON ↗" : "Inspect Registry JSON ↗"}
                   </a>
                 </div>
-                <CodeBlock
-                  language="bash"
-                  filename="local-cli (from cloned repo)"
-                  showLineNumbers={false}
-                  code={cliCmd}
+                <CopyField
+                  value={cliCmd}
+                  label="local-cli (from cloned repo)"
+                  copyLabel={locale === "vi" ? "SAO CHÉP" : "COPY"}
+                  copiedLabel={locale === "vi" ? "ĐÃ CHÉP ✓" : "COPIED ✓"}
                 />
               </CardContent>
             </Card>

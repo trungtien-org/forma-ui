@@ -1,19 +1,19 @@
-# `@trungtien-org/forma-ui-cli` (`v2.3.0`)
+# `@trungtien-org/forma-ui-cli` (`v2.4.0`)
 
 Standalone CLI and built-in stdio MCP server for scaffolding Forma UI components, shadcn-compatible registry items, and 8 modular `forma-*` AI skills.
 
 [![Live Showcase](https://img.shields.io/badge/Live_Showcase-GitHub_Pages-e1251b?style=flat-square)](https://trungtien-org.github.io/forma-ui/)
-[![Registry](https://img.shields.io/badge/Registry-105_Items-111111?style=flat-square)](https://trungtien-org.github.io/forma-ui/r/registry.json)
+[![Registry](https://img.shields.io/badge/Registry-117_Items-111111?style=flat-square)](https://trungtien-org.github.io/forma-ui/r/registry.json)
 [![MCP](https://img.shields.io/badge/MCP_Tools-8_Stdio-0e7c47?style=flat-square)](https://trungtien-org.github.io/forma-ui/skills)
 [![License: MIT](https://img.shields.io/badge/License-MIT-0e7c47?style=flat-square)](./LICENSE)
 
-> **Distribution Transparency:** `@trungtien-org/forma-ui-cli` (`v2.3.0`) is currently distributed via GitHub / local builds (not yet published on npmjs.org). For immediate zero-clone component installation into any React + Tailwind v4 project, use:
+> **Distribution Transparency:** `@trungtien-org/forma-ui-cli` (`v2.4.0`) is currently distributed via GitHub / local builds (not yet published on npmjs.org). For immediate zero-clone component installation into any React + Tailwind v4 project, use:
 > ```bash
 > npx shadcn@latest add https://trungtien-org.github.io/forma-ui/r/<slug>.json
 > ```
 
 ## Standalone Bundled Assets
-The CLI build bundles `dist/assets/r/*.json` (all 105 items + `registry.json`), `dist/assets/llms.txt`, and `dist/assets/skills/` directly inside the package and falls back to `https://trungtien-org.github.io/forma-ui/r/` — verified to run 100% independently from any working directory (including `/tmp`).
+The CLI build bundles `dist/assets/r/*.json` (all 117 items + `registry.json`), `dist/assets/llms.txt`, and `dist/assets/skills/` directly inside the package and falls back to `https://trungtien-org.github.io/forma-ui/r/` — verified to run 100% independently from any working directory (including `/tmp`).
 
 ## Commands
 
@@ -48,7 +48,7 @@ Configure Claude Code, Cursor, Codex, or Antigravity:
 ### Exposed MCP Tools (8)
 | Tool | Purpose |
 |---|---|
-| `list_components` | List all 105 Forma UI registry items grouped by type |
+| `list_components` | List all 117 Forma UI registry items grouped by type |
 | `search_components` | Fuzzy-search components, blocks, and templates by keyword |
 | `get_component` | Fetch full JSON spec, source files, and dependencies for a slug |
 | `list_themes_and_tokens` | Inspect all 5 movements (`swiss`, `bauhaus`, `brutal`, `tui`, `poster`) and `--forma-*` tokens |

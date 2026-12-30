@@ -12,6 +12,7 @@ import {
   AnimatedNumber,
   AnnouncementBar,
   Avatar,
+  AvatarGroup,
   Badge,
   BauhausTriadIcon,
   Breadcrumbs,
@@ -35,6 +36,7 @@ import {
   ContextMenuItem,
   ContextMenuSeparator,
   ContextMenuTrigger,
+  CopyField,
   Countdown,
   DatePicker,
   Dialog,
@@ -48,21 +50,27 @@ import {
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
+  EmptyState,
   FileDropzone,
   FormaProvider,
   FormField,
+  GeometricRating,
+  GridMeter,
   ColumnsIcon,
   HoldButton,
   HoverCard,
   HoverCardContent,
   HoverCardTrigger,
   IconButton,
+  IndexCallout,
+  InlineEdit,
   Input,
   InputAddon,
   InputGroup,
   InputGroupControl,
   Kbd,
   Label,
+  NumberStepper,
   OtpInput,
   Pagination,
   Popover,
@@ -74,6 +82,7 @@ import {
   Resizable,
   ScrollArea,
   SecretField,
+  SegmentedControl,
   Select,
   Separator,
   Sheet,
@@ -83,6 +92,9 @@ import {
   Slider,
   Spinner,
   SplitFlapIcon,
+  SplitPane,
+  StatusDot,
+  SteppedSparkline,
   SwissCrossIcon,
   Switch,
   Tabs,
@@ -259,8 +271,8 @@ export const SHOWCASE_UI_ITEMS: ShowcaseItem[] = [
     kind: "ui",
     category: "foundation",
     title: "Forma Geometric Icons (48)",
-    descriptionEn: "48 mathematical 24×24 Swiss vector icons with crisp 1.75px square-cap strokes.",
-    descriptionVi: "48 biểu tượng vector 24×24 chuẩn hình học Thụy Sĩ nét vuông 1.75px.",
+    descriptionEn: "48 mathematical 24×24 Swiss vector icons with crisp square-cap strokes (2px optical grid).",
+    descriptionVi: "48 biểu tượng vector 24×24 chuẩn hình học Thụy Sĩ nét vuông sắc cạnh.",
     jsx: `import { SwissCrossIcon, BauhausTriadIcon, RailwayClockIcon } from "forma-ui/icons";`,
     render: () => (
       <div className="flex flex-wrap items-center gap-3 text-[var(--forma-fg)]">
@@ -1208,4 +1220,390 @@ export const SHOWCASE_UI_ITEMS: ShowcaseItem[] = [
       </ContextMenu>
     ),
   },
+
+  // Wave 6 (v2.4.0) — 12 Micro-Components
+  {
+    slug: "segmented-control",
+    kind: "ui",
+    category: "navigation",
+    title: "SegmentedControl",
+    descriptionEn: "Grid-locked single-select segmented control with GPU transform sliding indicator, arrow-key navigation, and reduced-motion parity.",
+    descriptionVi: "Thanh chọn chế độ đơn phân đoạn có indicator trượt GPU transform, phím mũi tên và tôn trọng reduced-motion.",
+    jsx: `<SegmentedControl ariaLabel="View mode" defaultValue="grid" options={[{ value: "grid", label: "Grid", count: 12 }, { value: "list", label: "List", count: 6 }, { value: "split", label: "Split", count: 2 }]} />`,
+    render: () => <SegmentedControlDemo />,
+  },
+  {
+    slug: "number-stepper",
+    kind: "ui",
+    category: "inputs",
+    title: "NumberStepper",
+    descriptionEn: "Precision tabular-nums numeric stepper with min/max/step bounds, press-and-hold repeat, tactile 0.94 press scale, and keyboard spinbutton support.",
+    descriptionVi: "Bộ tăng giảm số chính xác tabular-nums, hỗ trợ min/max/step, nhấn giữ liên tục và phím mũi tên spinbutton.",
+    jsx: `<NumberStepper label="Columns" defaultValue={12} min={1} max={12} unit="col" />`,
+    render: () => <NumberStepperDemo />,
+  },
+  {
+    slug: "status-dot",
+    kind: "ui",
+    category: "display",
+    title: "StatusDot",
+    descriptionEn: "Razor-sharp geometric status indicator across 5 semantic tones with optional reduced-motion-safe pulse and movement-adaptive shape.",
+    descriptionVi: "Chấm trạng thái hình học sắc nét 5 tone ngữ nghĩa, hỗ trợ pulse an toàn reduced-motion và đổi hình theo trường phái.",
+    jsx: `<StatusDot tone="success" label="ONLINE" pulse />`,
+    render: () => (
+      <div className="flex flex-wrap items-center gap-4">
+        <StatusDot tone="neutral" label="IDLE" />
+        <StatusDot tone="success" label="LIVE TELEMETRY" pulse />
+        <StatusDot tone="warning" label="DEPLOYING" pulse />
+        <StatusDot tone="danger" label="DEGRADED" />
+        <StatusDot tone="info" label="SYNCING" />
+      </div>
+    ),
+  },
+  {
+    slug: "callout",
+    kind: "ui",
+    category: "display",
+    title: "IndexCallout",
+    descriptionEn: "Swiss editorial indexed callout block (e.g. 01 / NOTE) with semantic tones, max 2-layer hairline framing, and optional action slot.",
+    descriptionVi: "Khối chú thích biên tập đánh số kiểu Thụy Sĩ (01 / NOTE) tối đa 2 lớp viền kèm khe hành động.",
+    jsx: `<IndexCallout index="01" tag="SPEC" tone="accent" title="Grid Precision">Use tabular-nums on live telemetry.</IndexCallout>`,
+    render: () => (
+      <div className="flex flex-col gap-3">
+        <IndexCallout index="01" tag="SPEC" tone="accent" title="Swiss Border Discipline">
+          Maximum 2 nested bordered layers for calm visual hierarchy across all 5 movements.
+        </IndexCallout>
+        <IndexCallout index="02" tag="A11Y" tone="success" title="WCAG 2.2 Ready" compact>
+          Status tones always pair semantic color with legible monospace text.
+        </IndexCallout>
+        <IndexCallout index="03" tag="CAUTION" tone="warning" title="Mobile Input Scale" compact>
+          Keep form inputs at 16px+ on narrow viewports to prevent iOS auto-zoom.
+        </IndexCallout>
+      </div>
+    ),
+  },
+  {
+    slug: "copy-field",
+    kind: "ui",
+    category: "inputs",
+    title: "CopyField",
+    descriptionEn: "Single-line architectural command/code copy field with width-stable Copied swap (70-110ms), polite live announcement, and click-to-select.",
+    descriptionVi: "Trường sao chép lệnh/URL 1 dòng sắc nét, đổi chữ Copy/Copied không giật bề rộng và thông báo aria-live polite.",
+    jsx: `<CopyField label="Install Command" value="npx shadcn@latest add https://trungtien-org.github.io/forma-ui/r/copy-field.json" />`,
+    render: () => <CopyFieldDemo />,
+  },
+  {
+    slug: "inline-edit",
+    kind: "ui",
+    category: "inputs",
+    title: "InlineEdit",
+    descriptionEn: "Zero-layout-shift inline headline and label editor with Enter save, Escape cancel, mobile 16px input safety, and polite status announcements.",
+    descriptionVi: "Trình sửa tiêu đề/nhãn tại chỗ không nhảy bố cục, hỗ trợ Enter lưu, Esc hủy và validation ngay trên dòng.",
+    jsx: `<InlineEdit as="h3" label="Project name" defaultValue="Zürich Grid v2.4" />`,
+    render: () => <InlineEditDemo />,
+  },
+  {
+    slug: "avatar-group",
+    kind: "ui",
+    category: "display",
+    title: "AvatarGroup",
+    descriptionEn: "Geometric overlapping avatar stack with concentric cutout borders, theme-aware shapes, and tabular +N overflow counter.",
+    descriptionVi: "Nhóm avatar xếp chồng hình học có viền cắt lớp đồng tâm và bộ đếm +N chuẩn tabular-nums.",
+    jsx: `<AvatarGroup max={4} items={[{ id: "1", name: "Minh Tran", fallback: "MT" }, { id: "2", name: "Josef Brockmann", fallback: "JB" }]} />`,
+    render: () => (
+      <div className="flex flex-wrap items-center gap-6">
+        <AvatarGroup
+          max={4}
+          items={[
+            { id: "1", name: "Minh Tran", fallback: "MT", tone: "accent" },
+            { id: "2", name: "Josef Brockmann", fallback: "JB", tone: "secondary" },
+            { id: "3", name: "Anni Albers", fallback: "AA", tone: "tertiary" },
+            { id: "4", name: "Max Bill", fallback: "MB" },
+            { id: "5", name: "Karl Gerstner", fallback: "KG" },
+            { id: "6", name: "Armin Hofmann", fallback: "AH" },
+            { id: "7", name: "Emil Ruder", fallback: "ER" },
+          ]}
+        />
+        <AvatarGroup
+          max={3}
+          size="sm"
+          shape="circle"
+          items={[
+            { id: "a", name: "Zürich", fallback: "ZH", tone: "secondary" },
+            { id: "b", name: "Basel", fallback: "BS", tone: "accent" },
+            { id: "c", name: "Dessau", fallback: "DE", tone: "tertiary" },
+            { id: "d", name: "Saigon", fallback: "SG" },
+            { id: "e", name: "Tokyo", fallback: "TY" },
+          ]}
+        />
+      </div>
+    ),
+  },
+  {
+    slug: "rating",
+    kind: "ui",
+    category: "inputs",
+    title: "GeometricRating",
+    descriptionEn: "Bauhaus/Swiss geometric 1-5 rating selector using pure squares, circles, triangles, or calibration bars with full radiogroup keyboard navigation.",
+    descriptionVi: "Bộ đánh giá hình học 1–5 thuần Bauhaus/Swiss (vuông, tròn, tam giác, vạch thước) hỗ trợ điều hướng phím radiogroup.",
+    jsx: `<GeometricRating ariaLabel="Grid precision" defaultValue={4} shape="square" />`,
+    render: () => <GeometricRatingDemo />,
+  },
+  {
+    slug: "sparkline",
+    kind: "ui",
+    category: "display",
+    title: "SteppedSparkline",
+    descriptionEn: "Zero-dependency stepped SVG sparkline with interactive pointer/keyboard scrubber, tabular-nums readout, and movement-aware stroke tokens.",
+    descriptionVi: "Biểu đồ mini bậc thang SVG 0-dependency có thước gióng tương tác chuột/phím mũi tên và readout tabular-nums.",
+    jsx: `<SteppedSparkline data={[18, 24, 21, 35, 29, 44, 38]} unit="ms" tone="accent" />`,
+    render: () => (
+      <div className="flex flex-col gap-3">
+        <SteppedSparkline
+          data={[
+            { value: 18, label: "00:00" },
+            { value: 24, label: "04:00" },
+            { value: 19, label: "08:00" },
+            { value: 36, label: "12:00" },
+            { value: 28, label: "16:00" },
+            { value: 42, label: "20:00" },
+            { value: 31, label: "24:00" },
+          ]}
+          unit="ms"
+          tone="accent"
+        />
+        <SteppedSparkline
+          data={[120, 145, 160, 152, 188, 210, 198, 240]}
+          unit="r/s"
+          tone="success"
+        />
+        <SteppedSparkline
+          data={[4.2, 3.8, 3.5, 4.1, 2.9, 2.7]}
+          unit="s"
+          tone="info"
+        />
+      </div>
+    ),
+  },
+  {
+    slug: "meter",
+    kind: "ui",
+    category: "display",
+    title: "GridMeter",
+    descriptionEn: "Segmented grid-calibrated meter with automatic low/mid/high semantic thresholds, native meter ARIA semantics, and tabular-nums telemetry.",
+    descriptionVi: "Thước đo chia vạch lưới 12 ô với 3 ngưỡng màu/nhãn tự động low/mid/high và ngữ nghĩa ARIA meter chuẩn.",
+    jsx: `<GridMeter label="CPU Load" value={42} showScale />`,
+    render: () => <GridMeterDemo />,
+  },
+  {
+    slug: "empty-state",
+    kind: "ui",
+    category: "display",
+    title: "EmptyState",
+    descriptionEn: "Minimalist grid-aligned empty state container with geometric mark, index code, concise copy, and action slot.",
+    descriptionVi: "Khối trạng thái trống tối giản chuẩn lưới 12 cột có dấu ấn hình học, mã chỉ mục và khe nút hành động.",
+    jsx: `<EmptyState index="00 / EMPTY" title="No results found" description="Try adjusting your filters." action={<Button size="sm">Reset</Button>} />`,
+    render: () => (
+      <div className="flex flex-col gap-4">
+        <EmptyState
+          index="00 / EMPTY"
+          title="No matching specimens"
+          description="Clear your active search query or broaden the movement filter."
+          action={<Button size="sm">Reset Filters</Button>}
+          secondaryAction={<Button size="sm" variant="outline">Browse All</Button>}
+        />
+        <EmptyState
+          align="left"
+          compact
+          index="01 / LOGS"
+          title="Queue is idle"
+          description="Incoming build telemetry will appear here automatically."
+        />
+      </div>
+    ),
+  },
+  {
+    slug: "split-pane",
+    kind: "ui",
+    category: "navigation",
+    title: "SplitPane",
+    descriptionEn: "Grid-snapping two-pane layout with pointer drag, keyboard arrow/Home/End control, double-click reset, and automatic single-column mobile collapse.",
+    descriptionVi: "Bố cục chia 2 khung bắt lưới cột (snapColumns), hỗ trợ kéo/phím mũi tên, double-click reset và tự thu gọn 1 cột trên mobile.",
+    span: "full",
+    jsx: `<SplitPane snapColumns={12} defaultRatio={50} primary={<div>Left Pane</div>} secondary={<div>Right Pane</div>} />`,
+    render: () => <SplitPaneDemo />,
+  },
 ];
+
+function SegmentedControlDemo() {
+  const [view, setView] = React.useState<"grid" | "list" | "split">("grid");
+  const [scale, setScale] = React.useState<"sm" | "md">("md");
+  return (
+    <div className="flex flex-col gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <SegmentedControl
+          ariaLabel="Layout view"
+          value={view}
+          onValueChange={setView}
+          size={scale}
+          options={[
+            { value: "grid", label: "Grid", count: 12 },
+            { value: "list", label: "List", count: 6 },
+            { value: "split", label: "Split", count: 2 },
+          ]}
+        />
+        <SegmentedControl
+          ariaLabel="Control size"
+          value={scale}
+          onValueChange={setScale}
+          size="sm"
+          options={[
+            { value: "sm", label: "SM" },
+            { value: "md", label: "MD" },
+          ]}
+        />
+      </div>
+      <div className="forma-mono text-xs text-[var(--forma-muted)]">
+        Active mode: <strong className="text-[var(--forma-fg)] uppercase">{view}</strong> ({scale})
+      </div>
+    </div>
+  );
+}
+
+function NumberStepperDemo() {
+  const [cols, setCols] = React.useState(12);
+  const [ratio, setRatio] = React.useState(1.5);
+  return (
+    <div className="flex flex-wrap items-end gap-5">
+      <NumberStepper
+        label="Grid Columns"
+        value={cols}
+        onValueChange={setCols}
+        min={1}
+        max={12}
+        unit="col"
+      />
+      <NumberStepper
+        label="Type Scale"
+        value={ratio}
+        onValueChange={setRatio}
+        min={0.5}
+        max={4.0}
+        step={0.5}
+        precision={1}
+        unit="×"
+        allowDirectInput
+      />
+    </div>
+  );
+}
+
+function CopyFieldDemo() {
+  const [count, setCount] = React.useState(0);
+  return (
+    <div className="flex flex-col gap-3">
+      <CopyField
+        label="SHADCN ADD"
+        value="npx shadcn@latest add https://trungtien-org.github.io/forma-ui/r/copy-field.json"
+        onCopied={() => setCount((c) => c + 1)}
+      />
+      <div className="forma-mono forma-tabular text-[11px] text-[var(--forma-muted)]">
+        Copies this session: <strong className="text-[var(--forma-fg)]">{count}</strong>
+      </div>
+    </div>
+  );
+}
+
+function InlineEditDemo() {
+  const [title, setTitle] = React.useState("Swiss Poster Exhibition 2026");
+  const [code, setCode] = React.useState("REL-240");
+  return (
+    <div className="flex flex-col gap-2">
+      <InlineEdit
+        as="h3"
+        label="Exhibition title"
+        value={title}
+        onSave={setTitle}
+        validate={(v) => (v.length < 3 ? "At least 3 characters required" : null)}
+        showActions
+      />
+      <InlineEdit
+        as="span"
+        label="Release code"
+        value={code}
+        onSave={setCode}
+      />
+      <div className="forma-mono text-[11px] text-[var(--forma-muted)]">
+        Last saved: <strong className="text-[var(--forma-fg)]">{code}</strong> · {title}
+      </div>
+    </div>
+  );
+}
+
+function GeometricRatingDemo() {
+  const [sq, setSq] = React.useState(4);
+  const [ci, setCi] = React.useState(3);
+  const [tr, setTr] = React.useState(5);
+  return (
+    <div className="flex flex-col gap-3">
+      <GeometricRating ariaLabel="Square rating" shape="square" value={sq} onValueChange={setSq} />
+      <GeometricRating ariaLabel="Circle rating" shape="circle" value={ci} onValueChange={setCi} />
+      <GeometricRating ariaLabel="Triangle rating" shape="triangle" value={tr} onValueChange={setTr} />
+      <GeometricRating ariaLabel="Read only bar rating" shape="bar" value={4} readOnly />
+    </div>
+  );
+}
+
+function GridMeterDemo() {
+  const [load, setLoad] = React.useState(76);
+  return (
+    <div className="flex flex-col gap-4">
+      <GridMeter label="CPU Load" value={42} showScale />
+      <GridMeter label="Memory (Live)" value={load} />
+      <GridMeter label="Disk Usage" value={92} />
+      <NumberStepper label="Adjust Memory" value={load} onValueChange={setLoad} min={0} max={100} step={8} unit="%" size="sm" />
+    </div>
+  );
+}
+
+function SplitPaneDemo() {
+  const [ratio, setRatio] = React.useState(50);
+  return (
+    <div className="flex flex-col gap-2">
+      <div className="flex flex-wrap gap-1.5">
+        {[
+          { label: "4 / 8", r: 33.3 },
+          { label: "6 / 6", r: 50 },
+          { label: "8 / 4", r: 66.7 },
+        ].map((preset) => (
+          <Button
+            key={preset.label}
+            size="sm"
+            variant="outline"
+            onClick={() => setRatio(preset.r)}
+          >
+            {preset.label}
+          </Button>
+        ))}
+      </div>
+      <SplitPane
+        ratio={ratio}
+        onRatioChange={setRatio}
+        snapColumns={12}
+        primary={
+          <div className="p-4 forma-mono text-xs flex flex-col gap-1">
+            <strong className="text-[var(--forma-accent)]">INDEX PANE</strong>
+            <span>01 · segmented-control</span>
+            <span>02 · number-stepper</span>
+            <span>03 · split-pane</span>
+          </div>
+        }
+        secondary={
+          <div className="p-4 text-xs text-[var(--forma-muted)] leading-relaxed">
+            Drag the divider or focus it and press ArrowLeft / ArrowRight, Home, End, or Enter to snap along the 12-column Swiss grid. Auto-collapses cleanly below 640px.
+          </div>
+        }
+      />
+    </div>
+  );
+}

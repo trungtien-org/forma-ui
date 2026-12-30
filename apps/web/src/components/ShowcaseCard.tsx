@@ -28,6 +28,7 @@ export function ShowcaseCard({
 }: ShowcaseCardProps) {
   const [showCode, setShowCode] = React.useState(false);
   const [copiedCmd, setCopiedCmd] = React.useState(false);
+  const [hasCopiedOnce, setHasCopiedOnce] = React.useState(false);
 
   const shadcnCmd = `npx shadcn@latest add ${REGISTRY_BASE}/${item.slug}.json`;
   const cliCmd = `node packages/cli/dist/index.js add ${item.slug}`;
@@ -39,6 +40,7 @@ export function ShowcaseCard({
     } catch {
       // ignore
     }
+    setHasCopiedOnce(true);
     setCopiedCmd(true);
     window.setTimeout(() => setCopiedCmd(false), 1500);
   };
@@ -134,20 +136,40 @@ export function ShowcaseCard({
           type="button"
           onClick={copyShadcn}
           title={shadcnCmd}
-          className="cursor-pointer truncate max-w-[260px] sm:max-w-[340px] text-left font-bold text-[var(--forma-fg)] hover:text-[var(--forma-accent)]"
+          className="forma-touch-target cursor-pointer truncate max-w-[260px] sm:max-w-[340px] text-left font-bold text-[var(--forma-fg)] hover:text-[var(--forma-accent)]"
         >
-          {copiedCmd
-            ? locale === "vi"
-              ? "✓ ĐÃ SAO CHÉP SHADCN"
-              : "✓ COPIED SHADCN ADD"
-            : `$ npx shadcn@latest add …/${item.slug}.json`}
+          <span className="forma-text-swap">
+            <span
+              className={
+                copiedCmd
+                  ? "invisible"
+                  : hasCopiedOnce
+                    ? "forma-text-swap-active"
+                    : undefined
+              }
+              aria-hidden={copiedCmd || undefined}
+            >
+              {`$ npx shadcn@latest add …/${item.slug}.json`}
+            </span>
+            <span
+              className={
+                copiedCmd ? "forma-text-swap-active" : "invisible"
+              }
+              aria-hidden={!copiedCmd || undefined}
+            >
+              {locale === "vi" ? "✓ ĐÃ SAO CHÉP SHADCN" : "✓ COPIED SHADCN ADD"}
+            </span>
+          </span>
         </button>
+        <span className="sr-only" role="status" aria-live="polite">
+          {copiedCmd ? `Copied install command for ${item.slug}` : ""}
+        </span>
 
         <div className="flex items-center gap-1.5 shrink-0">
           <button
             type="button"
             onClick={() => setShowCode((v) => !v)}
-            className="forma-interactive bg-[var(--forma-surface)] px-2.5 py-1 text-[11px] font-bold uppercase text-[var(--forma-fg)]"
+            className="forma-touch-target forma-interactive bg-[var(--forma-surface)] px-2.5 py-1 text-[11px] font-bold uppercase text-[var(--forma-fg)]"
           >
             {showCode
               ? locale === "vi"
@@ -161,7 +183,7 @@ export function ShowcaseCard({
               render={
                 <button
                   type="button"
-                  className="forma-interactive bg-[var(--forma-fg)] px-2.5 py-1 text-[11px] font-bold uppercase text-[var(--forma-bg)]"
+                  className="forma-touch-target forma-interactive bg-[var(--forma-fg)] px-2.5 py-1 text-[11px] font-bold uppercase text-[var(--forma-bg)]"
                 />
               }
             >

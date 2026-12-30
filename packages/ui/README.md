@@ -1,9 +1,9 @@
-# `@trungtien-org/forma-ui` (`v2.3.0`)
+# `@trungtien-org/forma-ui` (`v2.4.0`)
 
 **Swiss Graphic, Bauhaus, Neo-Brutal, High-Density TUI & Kinetic Poster component library for React 19 & Tailwind CSS v4.**
 
 [![Live Showcase](https://img.shields.io/badge/Live_Showcase-GitHub_Pages-e1251b?style=flat-square)](https://trungtien-org.github.io/forma-ui/)
-[![Registry](https://img.shields.io/badge/shadcn_Registry-105_Items-111111?style=flat-square)](https://trungtien-org.github.io/forma-ui/r/registry.json)
+[![Registry](https://img.shields.io/badge/shadcn_Registry-117_Items-111111?style=flat-square)](https://trungtien-org.github.io/forma-ui/r/registry.json)
 [![Icons](https://img.shields.io/badge/Geometric_Icons-48_SVG-1d4ed8?style=flat-square)](https://trungtien-org.github.io/forma-ui/icons)
 [![License: MIT](https://img.shields.io/badge/License-MIT-0e7c47?style=flat-square)](./LICENSE)
 
@@ -12,7 +12,7 @@
 ## Quick Start
 
 ### Option 1 (Recommended — Works Immediately via shadcn Registry)
-Every item in the **105-item registry** ships with rewritten `@/lib/forma/*` and `@/components/ui/forma/*` imports, full-URL `registryDependencies`, and auto-inferred npm dependencies:
+Every item in the **117-item registry** ships with rewritten `@/lib/forma/*` and `@/components/ui/forma/*` imports, full-URL `registryDependencies`, and auto-inferred npm dependencies:
 
 ```bash
 npx shadcn@latest add https://trungtien-org.github.io/forma-ui/r/forma-provider.json
@@ -28,7 +28,7 @@ Import the generated stylesheet once in your app entry CSS:
 ```
 
 ### Option 2 · From GitHub / Local Workspace Build
-> **Distribution Transparency:** `@trungtien-org/forma-ui` (`v2.3.0`) is currently distributed via GitHub and local builds/tarballs and has **not** been published on npmjs.org yet. **Never** run unscoped `npm install forma-ui` — that unscoped name on npmjs belongs to an unrelated third-party package.
+> **Distribution Transparency:** `@trungtien-org/forma-ui` (`v2.4.0`) is currently distributed via GitHub and local builds/tarballs and has **not** been published on npmjs.org yet. **Never** run unscoped `npm install forma-ui` — that unscoped name on npmjs belongs to an unrelated third-party package.
 
 ```bash
 git clone https://github.com/trungtien-org/forma-ui.git
@@ -87,7 +87,7 @@ export function App() {
 ```
 
 ## Exports
-- `@trungtien-org/forma-ui` — `FormaProvider`, `useForma`, 53 Base UI components, 45 signature & app blocks, 4 full-app templates, and all TypeScript types.
+- `@trungtien-org/forma-ui` — `FormaProvider`, `useForma`, 65 Base UI components (including 12 v2.4 micro-components), 45 signature & app blocks, 4 full-app templates, and all TypeScript types.
 - `@trungtien-org/forma-ui/icons` — 48 geometric 24×24 Swiss SVG icons (`FORMA_ICONS`, `FORMA_ICON_NAMES`).
 - `@trungtien-org/forma-ui/styles.css` — Compiled standalone CSS with all 5 themes × Light/Dark, density modifiers, focus rings, and OS `prefers-reduced-motion` support.
 

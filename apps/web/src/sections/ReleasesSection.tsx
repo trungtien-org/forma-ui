@@ -22,9 +22,34 @@ interface ReleaseEntry {
 
 const RELEASES: ReleaseEntry[] = [
   {
+    version: "v2.4.0",
+    date: "2026-12-30",
+    tag: "LATEST",
+    titleEn: "12 Micro-Components, Motion & Craft Overhaul (117 Registry Items)",
+    titleVi: "12 Micro-Components Mới, Đại tu Thẩm mỹ & Motion (117 Mục Registry)",
+    summaryEn:
+      "Comprehensive craft overhaul across all 5 movements × Light/Dark plus 12 new zero-bloat geometric micro-components, passing all 7 strict UI quality checkers with 0 issues.",
+    summaryVi:
+      "Đại tu thẩm mỹ toàn diện trên cả 5 trường phái × Sáng/Tối và bổ sung 12 micro-components hình học mới, đạt 0 lỗi trên cả 7 bộ kiểm chứng kỹ thuật UI.",
+    highlightsEn: [
+      "Added 12 new micro-components: SegmentedControl, NumberStepper, StatusDot, IndexCallout, CopyField, InlineEdit, AvatarGroup, GeometricRating, SteppedSparkline, GridMeter, EmptyState, and SplitPane (117/117 registry items).",
+      "Introduced 4-tier movement-calibrated motion tokens (--forma-dur-fast/base/slow/glide), width-stable .forma-text-swap, compositor .forma-skeleton shimmer, .forma-fold, color-scheme sync, and 1-frame data-forma-switching guard.",
+      "Reduced nested border depth across Hero, KPI strips, and docs; widened Bauhaus desktop hero copy column (5/7); fixed Vietnamese diacritic breathing room on Poster/Brutal; wrapped hover transforms in @media (hover: hover) and (pointer: fine).",
+      "Added 1-tap mobile 5-movement quick strip in header, 44×44px coarse-pointer touch targets, and 16px mobile input font sizes across forms.",
+      "Achieved 0 findings across all 7 strict UI checkers (accessibility, alignment, data-presentation, motion-choreography, surface-theming, responsive, loading-states).",
+    ],
+    highlightsVi: [
+      "Bổ sung 12 micro-components mới: SegmentedControl, NumberStepper, StatusDot, IndexCallout, CopyField, InlineEdit, AvatarGroup, GeometricRating, SteppedSparkline, GridMeter, EmptyState và SplitPane (117/117 mục registry).",
+      "Thêm 4 bậc tốc độ chuyển động theo từng trường phái (--forma-dur-fast/base/slow/glide), .forma-text-swap chống giật chiều rộng, shimmer compositor .forma-skeleton, .forma-fold, color-scheme và chống transition storm 1 frame.",
+      "Giảm chồng lớp viền tại Hero/KPI/Docs, mở rộng cột nội dung Hero Bauhaus (5/7), nới khoảng thở dấu tiếng Việt trên Poster/Brutal, bọc hover transform trong @media (hover: hover) and (pointer: fine).",
+      "Thêm dải đổi nhanh 5 trường phái 1 chạm trên mobile, vùng chạm 44×44px cho màn hình cảm ứng và font input >= 16px chống auto-zoom iOS.",
+      "Đạt 0 lỗi trên cả 7 bộ kiểm chứng nghiêm ngặt (accessibility, alignment, data-presentation, motion-choreography, surface-theming, responsive, loading-states).",
+    ],
+  },
+  {
     version: "v2.3.0",
     date: "2026-12-29",
-    tag: "LATEST",
+    tag: "BENCHMARK",
     titleEn: "Competitor Benchmark Polish, Departure Split-Flap, Caliper Swiss Grid & Full Open-Source Docs",
     titleVi: "Tinh chỉnh Đồ họa từ Khảo sát Đối thủ, Bảng Lật Departure, Thước Caliper Swiss & README Chuẩn Mở",
     summaryEn:
@@ -140,7 +165,7 @@ export function ReleasesSection({ locale }: { locale: Locale }) {
       <header className="forma-section-head border-b border-[var(--forma-border)] pb-5">
         <div className="flex flex-wrap items-center gap-2">
           <Badge variant="accent" dot>
-            v2.3.0 LIVE
+            v2.4.0 LIVE
           </Badge>
           <Badge variant="outline">KEEP A CHANGELOG</Badge>
         </div>

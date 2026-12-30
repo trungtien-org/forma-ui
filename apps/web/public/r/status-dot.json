@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "status-dot",
+  "type": "registry:ui",
+  "title": "StatusDot",
+  "description": "Razor-sharp geometric status indicator across 5 semantic tones with optional reduced-motion-safe pulse and movement-adaptive shape.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://trungtien-org.github.io/forma-ui/r/forma-provider.json"
+  ],
+  "files": [
+    {
+      "path": "ui/forma/status-dot.tsx",
+      "type": "registry:ui",
+      "content": "/**\n * @registry\n * name=\"status-dot\"\n * type=\"ui\"\n * title=\"StatusDot\"\n * description=\"Razor-sharp geometric status indicator across 5 semantic tones with optional reduced-motion-safe pulse and movement-adaptive shape.\"\n * dependencies=\"\"\n * registryDependencies=\"forma-provider\"\n */\nimport * as React from \"react\";\nimport { cn } from \"@/lib/forma/cn\";\nimport { useForma } from \"@/components/ui/forma/FormaProvider\";\n\nexport type StatusDotTone =\n  | \"neutral\"\n  | \"success\"\n  | \"warning\"\n  | \"danger\"\n  | \"info\";\n\nexport interface StatusDotProps extends React.HTMLAttributes<HTMLSpanElement> {\n  tone?: StatusDotTone;\n  label?: string;\n  pulse?: boolean;\n  size?: \"sm\" | \"md\" | \"lg\";\n  shape?: \"auto\" | \"square\" | \"circle\" | \"diamond\";\n}\n\nconst TONE_COLOR: Record<StatusDotTone, string> = {\n  neutral: \"var(--forma-muted)\",\n  success: \"var(--forma-success)\",\n  warning: \"var(--forma-warning)\",\n  danger: \"var(--forma-danger)\",\n  info: \"var(--forma-info)\",\n};\n\nconst SIZE_PX: Record<\"sm\" | \"md\" | \"lg\", string> = {\n  sm: \"h-1.5 w-1.5\",\n  md: \"h-2 w-2\",\n  lg: \"h-2.5 w-2.5\",\n};\n\nexport function StatusDot({\n  tone = \"neutral\",\n  label,\n  pulse = false,\n  size = \"md\",\n  shape = \"auto\",\n  className,\n  \"aria-label\": ariaLabel,\n  ...props\n}: StatusDotProps) {\n  const { theme, reducedMotion } = useForma();\n  const resolvedShape =\n    shape === \"auto\"\n      ? theme === \"bauhaus\"\n        ? \"circle\"\n        : theme === \"poster\"\n          ? \"diamond\"\n          : \"square\"\n      : shape;\n\n  const color = TONE_COLOR[tone];\n  const showPulse = pulse && !reducedMotion;\n\n  const shapeClass =\n    resolvedShape === \"circle\"\n      ? \"rounded-full\"\n      : resolvedShape === \"diamond\"\n        ? \"rotate-45 rounded-none\"\n        : \"rounded-none\";\n\n  return (\n    <span\n      role={label ? undefined : \"status\"}\n      aria-label={label ? undefined : ariaLabel ?? `${tone} status`}\n      className={cn(\n        \"inline-flex min-w-0 items-center gap-2 align-middle\",\n        className,\n      )}\n      {...props}\n    >\n      <span\n        aria-hidden=\"true\"\n        className={cn(\"relative inline-flex shrink-0 items-center justify-center\", SIZE_PX[size])}\n      >\n        {showPulse ? (\n          <span\n            data-forma-pulse=\"true\"\n            className={cn(\n              \"forma-status-pulse-ring absolute inset-0\",\n              shapeClass,\n            )}\n            style={{ backgroundColor: color }}\n          />\n        ) : null}\n        <span\n          className={cn(\n            \"relative block h-full w-full\",\n            shapeClass,\n            theme === \"bauhaus\" && \"border border-[var(--forma-border)]\",\n            theme === \"brutal\" && \"border-2 border-[var(--forma-border)]\",\n          )}\n          style={{ backgroundColor: color }}\n        />\n      </span>\n      {label ? (\n        <span className=\"forma-mono truncate text-[11px] font-bold uppercase leading-none tracking-[0.08em] text-[var(--forma-fg)]\">\n          {label}\n        </span>\n      ) : null}\n    </span>\n  );\n}\n"
+    }
+  ]
+}

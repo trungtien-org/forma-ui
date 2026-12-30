@@ -8,7 +8,13 @@
 
 [data-forma-theme="brutal"],
 [data-forma-theme="brutal"][data-forma-mode="light"] {
+  color-scheme: light;
+  --forma-dur-fast: 90ms;
+  --forma-dur-base: 130ms;
+  --forma-dur-slow: 200ms;
+  --forma-dur-glide: 300ms;
   --forma-radius: 2px;
+  --forma-radius-inner: 2px;
   --forma-border-width: 3px;
   --forma-shadow: 6px 6px 0px #000000;
   --forma-shadow-hover: 8px 8px 0px #000000;
@@ -64,7 +70,13 @@
 
 /* Neo-Brutal Dark v2.2 — High-contrast, ZERO eye-strain, warm chalk ink + ochre-acid edge */
 [data-forma-theme="brutal"][data-forma-mode="dark"] {
+  color-scheme: dark;
+  --forma-dur-fast: 90ms;
+  --forma-dur-base: 130ms;
+  --forma-dur-slow: 200ms;
+  --forma-dur-glide: 300ms;
   --forma-radius: 2px;
+  --forma-radius-inner: 2px;
   --forma-border-width: 3px;
   --forma-shadow: 6px 6px 0px #000000;
   --forma-shadow-hover: 8px 8px 0px #e8cf24;
@@ -92,6 +104,7 @@
   --forma-success: #34d399;
   --forma-warning: #e8cf24;
   --forma-danger: #fb7185;
+  --forma-danger-fg: #111111;
   --forma-info: #60a5fa;
 
   --forma-flap-chassis-bg: #0c0c0e;
@@ -119,11 +132,29 @@
 }
 
 /* Neo-Brutal Bold Slab Hero Structure */
+html[lang="vi"][data-forma-theme="brutal"],
+[lang="vi"] [data-forma-theme="brutal"],
+[data-forma-theme="brutal"]:lang(vi) {
+  --forma-display-leading: 1.18;
+}
+
 [data-forma-theme="brutal"] .forma-hero-stage {
   border: 3px solid var(--forma-border);
   background-color: var(--forma-surface);
-  box-shadow: var(--forma-shadow);
-  padding: 24px;
+  box-shadow: 4px 4px 0px #000000;
+  padding: 16px;
+}
+
+@media (min-width: 640px) {
+  [data-forma-theme="brutal"] .forma-hero-stage {
+    box-shadow: var(--forma-shadow);
+    padding: 24px;
+  }
+}
+
+[data-forma-theme="brutal"] .forma-hero-stage .forma-kpi-cell {
+  border: 2px solid var(--forma-border);
+  box-shadow: 3px 3px 0px #000000;
 }
 
 [data-forma-theme="brutal"][data-forma-mode="dark"] .forma-hero-stage {
@@ -196,10 +227,12 @@
   box-shadow: 4px 4px 0px #000000;
 }
 
-[data-forma-theme="brutal"] .forma-interactive:hover:not(:disabled),
-[data-forma-theme="brutal"] .forma-btn:hover:not(:disabled) {
-  transform: translate(-2px, -2px);
-  box-shadow: var(--forma-shadow-hover);
+@media (hover: hover) and (pointer: fine) {
+  [data-forma-theme="brutal"] .forma-interactive:hover:not(:disabled),
+  [data-forma-theme="brutal"] .forma-btn:hover:not(:disabled) {
+    transform: translate(-2px, -2px);
+    box-shadow: var(--forma-shadow-hover);
+  }
 }
 
 [data-forma-theme="brutal"] .forma-interactive:active:not(:disabled),
@@ -251,10 +284,17 @@
   background-color: var(--forma-surface);
 }
 
+[data-forma-theme="brutal"] .forma-topbar .forma-specimen-bar {
+  border: 0;
+  border-top: 2px solid var(--forma-border-subtle);
+  box-shadow: none;
+}
+
 [data-forma-theme="brutal"] .forma-kinetic-accent {
   background-color: #ffe500;
   color: #000000;
-  padding: 0.02em 0.2em;
+  padding: 0.08em 0.22em 0.06em;
+  line-height: 1.05;
   border: 3px solid #000000;
   box-shadow: 6px 6px 0px #000000;
   transform: rotate(-1deg);

@@ -3,6 +3,7 @@ import {
   Badge,
   BauhausBadgeMatrix,
   Button,
+  CopyField,
   DataTickerBar,
   FORMA_THEME_META,
   FormaProvider,
@@ -27,10 +28,10 @@ const SHADCN_QUICK_ADD =
 const HERO_BOARDS: Record<Locale, string[][]> = {
   en: [
     [
-      "■ FORMA UI  V2.3  ",
+      "■ FORMA UI  V2.4  ",
       "● SWISS · BAUHAUS ",
       "▲ BRUTAL · TUI    ",
-      "◆ 105 LIVE · 48SVG",
+      "◆ 117 LIVE · 48SVG",
     ],
     [
       "■ ZURICH HB 14:07 ",
@@ -41,10 +42,10 @@ const HERO_BOARDS: Record<Locale, string[][]> = {
   ],
   vi: [
     [
-      "■ FORMA UI  V2.3  ",
+      "■ FORMA UI  V2.4  ",
       "● LUOI THUY SI 12C",
       "▲ BAUHAUS · TUI   ",
-      "◆ 105 MUC LIVE OK ",
+      "◆ 117 MUC LIVE OK ",
     ],
     [
       "■ HA NOI SE1 19:30",
@@ -100,7 +101,7 @@ function FiveMovementPosters({
             </div>
             <div className="w-12 bg-[var(--forma-accent)] flex flex-col items-center justify-between py-2.5 text-[var(--forma-accent-fg)] border-l border-[var(--forma-border)]">
               <span className="forma-mono text-[11px] font-bold">CH</span>
-              <span className="block h-3.5 w-3.5 bg-white" />
+              <span className="block h-3.5 w-3.5 bg-[var(--forma-accent-fg)]" />
             </div>
           </div>
 
@@ -384,7 +385,6 @@ export function OverviewSection({
   const { theme, setTheme, setMode } = useForma();
   const [boardIdx, setBoardIdx] = React.useState(0);
   const [fastClock, setFastClock] = React.useState(false);
-  const [copiedQuick, setCopiedQuick] = React.useState(false);
 
   const activeBoard = HERO_BOARDS[locale][boardIdx % 2];
 
@@ -393,16 +393,6 @@ export function OverviewSection({
     if (id === "tui") {
       setMode("dark");
     }
-  };
-
-  const copyQuickInstall = async () => {
-    try {
-      await navigator.clipboard?.writeText(SHADCN_QUICK_ADD);
-    } catch {
-      // ignore
-    }
-    setCopiedQuick(true);
-    window.setTimeout(() => setCopiedQuick(false), 1600);
   };
 
   return (
@@ -431,37 +421,20 @@ export function OverviewSection({
             {t.hero.subtitle}
           </p>
 
-          {/* Primary shadcn install strip — works 100% out of the box */}
-          <div className="forma-inset flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-3 py-2.5">
-            <div className="flex flex-col gap-0.5 min-w-0">
-              <span className="forma-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--forma-accent)]">
-                {t.hero.installLabel}
-              </span>
-              <code className="forma-mono text-xs text-[var(--forma-fg)] truncate">
-                {SHADCN_QUICK_ADD}
-              </code>
-            </div>
-            <Button
-              size="sm"
-              variant="secondary"
-              onClick={copyQuickInstall}
-              className="shrink-0"
-            >
-              {copiedQuick
-                ? locale === "vi"
-                  ? "✓ ĐÃ SAO CHÉP"
-                  : "✓ COPIED"
-                : locale === "vi"
-                  ? "SAO CHÉP"
-                  : "COPY"}
-            </Button>
-          </div>
+          {/* Primary shadcn install field — width-stable CopyField */}
+          <CopyField
+            value={SHADCN_QUICK_ADD}
+            label={t.hero.installLabel}
+            copyLabel={locale === "vi" ? "SAO CHÉP" : "COPY"}
+            copiedLabel={locale === "vi" ? "ĐÃ CHÉP ✓" : "COPIED ✓"}
+            truncate
+          />
 
-          <div className="flex flex-wrap items-center gap-2 pt-1">
+          <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 pt-1">
             <Button
               variant="primary"
               size="md"
-              className="px-3.5"
+              className="px-3.5 w-full sm:w-auto"
               onClick={() => onNavigate("components")}
             >
               {t.hero.ctaComponents}
@@ -469,7 +442,7 @@ export function OverviewSection({
             <Button
               variant="secondary"
               size="md"
-              className="px-3.5"
+              className="px-3.5 w-full sm:w-auto"
               onClick={() => onNavigate("blocks")}
             >
               {t.hero.ctaBlocks}
@@ -477,7 +450,7 @@ export function OverviewSection({
             <Button
               variant="outline"
               size="md"
-              className="px-3.5"
+              className="px-3.5 w-full sm:w-auto"
               onClick={() => onNavigate("studios")}
             >
               {t.hero.ctaStudios}
@@ -485,7 +458,7 @@ export function OverviewSection({
             <Button
               variant="outline"
               size="md"
-              className="px-3.5"
+              className="px-3.5 w-full sm:w-auto"
               shortcut="⌘K"
               onClick={onOpenPalette}
             >
@@ -493,13 +466,13 @@ export function OverviewSection({
             </Button>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-3 border-t border-[var(--forma-border-subtle)] forma-mono">
+          <div className="forma-hero-kpi-strip pt-3 border-t border-[var(--forma-border-subtle)] forma-mono">
             {t.hero.stats.map((stat) => (
-              <div key={stat.k} className="forma-panel forma-kpi-cell px-3 py-2.5">
-                <div className="text-[11px] font-semibold text-[var(--forma-muted)]">
+              <div key={stat.k} className="forma-kpi-cell bg-[var(--forma-surface-alt)] px-3 py-2">
+                <div className="text-[11px] font-semibold text-[var(--forma-muted)] truncate">
                   {stat.k}
                 </div>
-                <div className="text-lg sm:text-xl font-bold text-[var(--forma-fg)] forma-tabular">
+                <div className="text-lg sm:text-xl font-bold text-[var(--forma-fg)] forma-tabular whitespace-nowrap">
                   {stat.v}
                 </div>
               </div>

@@ -5,6 +5,13 @@
 
 [data-forma-theme="tui"],
 [data-forma-theme="tui"][data-forma-mode="dark"] {
+  color-scheme: dark;
+  --forma-dur-fast: 75ms;
+  --forma-dur-base: 110ms;
+  --forma-dur-slow: 180ms;
+  --forma-dur-glide: 260ms;
+  --forma-nav-active-bg: var(--forma-accent);
+  --forma-nav-active-fg: var(--forma-accent-fg);
   --forma-radius: 0px;
   --forma-border-width: 1px;
   --forma-shadow: none;
@@ -72,6 +79,13 @@
 
 /* TUI Light: Authentic retro phosphor-paper / ANSI console */
 [data-forma-theme="tui"][data-forma-mode="light"] {
+  color-scheme: light;
+  --forma-dur-fast: 75ms;
+  --forma-dur-base: 110ms;
+  --forma-dur-slow: 180ms;
+  --forma-dur-glide: 260ms;
+  --forma-nav-active-bg: var(--forma-accent);
+  --forma-nav-active-fg: var(--forma-accent-fg);
   --forma-radius: 0px;
   --forma-border-width: 1px;
   --forma-shadow: none;
@@ -150,15 +164,18 @@
 }
 
 [data-forma-theme="tui"] .forma-hero-stage::before {
-  content: "┌─[ FORMA-UI::TTY0 // INTERACTIVE SESSION ]────────────────────────────[⌘K]─┐";
+  content: "┌─[ FORMA-UI::TTY0 // INTERACTIVE SESSION ]";
   grid-column: 1 / -1;
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
   overflow: hidden;
   white-space: nowrap;
   font-size: 11px;
   font-weight: 700;
   color: var(--forma-accent);
-  border-bottom: 1px dashed var(--forma-border);
+  border-bottom: 1px dashed var(--forma-border-strong);
   padding-bottom: 8px;
 }
 
@@ -180,8 +197,9 @@
 
 /* Embedded box-drawing title chrome ┌─[ TUI PANEL ]─┐ on showcase cards */
 [data-forma-theme="tui"] .forma-showcase-card::before {
-  content: "┌─[ TUI::PANE ]─────────────────────────────────────────────[F1]─┐";
+  content: "┌─[ TUI::PANE ]";
   display: block;
+  width: 100%;
   overflow: hidden;
   white-space: nowrap;
   padding: 4px 8px;
@@ -219,11 +237,13 @@
   margin-left: -2px;
 }
 
-[data-forma-theme="tui"] .forma-btn:hover:not(:disabled),
-[data-forma-theme="tui"] .forma-interactive:hover:not(:disabled) {
-  background-color: var(--forma-accent) !important;
-  color: var(--forma-accent-fg) !important;
-  border-color: var(--forma-accent) !important;
+@media (hover: hover) and (pointer: fine) {
+  [data-forma-theme="tui"] .forma-btn:not([data-forma-variant="danger"]):hover:not(:disabled),
+  [data-forma-theme="tui"] .forma-interactive:hover:not(:disabled) {
+    background-color: var(--forma-accent);
+    color: var(--forma-accent-fg);
+    border-color: var(--forma-accent);
+  }
 }
 
 /* Terminal [TAG] bracket badges */
@@ -254,6 +274,12 @@
 [data-forma-theme="tui"] .forma-topbar {
   border-bottom: 1px solid var(--forma-accent);
   background-color: var(--forma-bg);
+}
+
+[data-forma-theme="tui"] .forma-topbar .forma-specimen-bar {
+  border: 0;
+  border-top: 1px dashed var(--forma-border);
+  box-shadow: none;
 }
 
 [data-forma-theme="tui"] .forma-kinetic-accent {

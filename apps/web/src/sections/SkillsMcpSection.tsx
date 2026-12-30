@@ -35,8 +35,8 @@ export function SkillsMcpSection({ locale }: { locale: Locale }) {
         }
       >
         {locale === "vi"
-          ? "Cách cài chạy thật ngay lập tức là qua shadcn Registry JSON (bên dưới). Các gói @trungtien-org/forma-ui & @trungtien-org/forma-ui-cli (v2.3.0) hiện phân phối qua GitHub / local tarball và chưa publish lên npmjs.org — không chạy lệnh npm install forma-ui vì tên gói không scope trên npm thuộc dự án khác."
-          : "Use shadcn Registry JSON below for immediate zero-clone installation. The scoped packages @trungtien-org/forma-ui & @trungtien-org/forma-ui-cli (v2.3.0) are currently distributed via GitHub / local tarball (not yet published on npmjs.org) — never run unscoped npm install forma-ui."}
+          ? "Cách cài chạy thật ngay lập tức là qua shadcn Registry JSON (bên dưới). Các gói @trungtien-org/forma-ui & @trungtien-org/forma-ui-cli (v2.4.0) hiện phân phối qua GitHub / local tarball và chưa publish lên npmjs.org — không chạy lệnh npm install forma-ui vì tên gói không scope trên npm thuộc dự án khác."
+          : "Use shadcn Registry JSON below for immediate zero-clone installation. The scoped packages @trungtien-org/forma-ui & @trungtien-org/forma-ui-cli (v2.4.0) are currently distributed via GitHub / local tarball (not yet published on npmjs.org) — never run unscoped npm install forma-ui."}
       </Alert>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -50,7 +50,7 @@ export function SkillsMcpSection({ locale }: { locale: Locale }) {
             <CardDescription>
               {locale === "vi"
                 ? "Tự động kéo full-URL registryDependencies và chuyển đổi alias @/lib/forma/*, @/components/ui/forma/*."
-                : "All 105 items ship with full-URL registryDependencies and rewritten @/lib/forma/* & @/components/ui/forma/* imports."}
+                : "All 117 items ship with full-URL registryDependencies and rewritten @/lib/forma/* & @/components/ui/forma/* imports."}
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -60,8 +60,9 @@ export function SkillsMcpSection({ locale }: { locale: Locale }) {
               code={`# 1. Install core provider + 5 movement CSS tokens
 npx shadcn@latest add https://trungtien-org.github.io/forma-ui/r/forma-provider.json
 
-# 2. Add any component, block, or template (105 items)
+# 2. Add any component, block, or template (117 items)
 npx shadcn@latest add https://trungtien-org.github.io/forma-ui/r/button.json
+npx shadcn@latest add https://trungtien-org.github.io/forma-ui/r/segmented-control.json
 npx shadcn@latest add https://trungtien-org.github.io/forma-ui/r/split-flap-board.json
 npx shadcn@latest add https://trungtien-org.github.io/forma-ui/r/template-tui-portfolio.json
 
@@ -79,8 +80,8 @@ npx shadcn@latest add https://trungtien-org.github.io/forma-ui/r/template-tui-po
             </CardTitle>
             <CardDescription>
               {locale === "vi"
-                ? "Đóng gói sẵn toàn bộ 105 registry JSON + 8 AI skills trong dist/assets/, chạy độc lập 100% ngoài monorepo từ bản build GitHub."
-                : "Bundles all 105 registry JSONs + 8 AI skills inside dist/assets/ so CLI & MCP work 100% independently from any working directory."}
+                ? "Đóng gói sẵn toàn bộ 117 registry JSON + 8 AI skills trong dist/assets/, chạy độc lập 100% ngoài monorepo từ bản build GitHub."
+                : "Bundles all 117 registry JSONs + 8 AI skills inside dist/assets/ so CLI & MCP work 100% independently from any working directory."}
             </CardDescription>
           </CardHeader>
           <CardContent className="flex flex-col gap-3">
