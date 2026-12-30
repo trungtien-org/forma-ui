@@ -23,22 +23,27 @@
 
 ---
 
-## Live Showcase Previews (`v2.3.0`)
+## Live Showcase Previews (`v2.4.0`)
 
-### 01 · Swiss International Style (Light) — Caliper Grid, Mechanical Headline & Departure Split-Flap
-![Forma UI v2.3 Swiss International Light Hero with Departure Split-Flap](./docs/screenshots/hero-swiss-light.png)
+### 01 · Swiss International Style (Light) — Caliper Grid, CopyField & Departure Split-Flap (`117 Live`)
+![Forma UI v2.4 Swiss International Light Hero with Departure Split-Flap](./docs/screenshots/hero-swiss-light.png)
 
 ### 02 · Five Movements Side-by-Side (`01–05`) & One-Click Neo-Brutal Toggle
-![Forma UI v2.3 Five Graphic Movements Side-by-Side Mini-Posters](./docs/screenshots/five-movements-posters.png)
+![Forma UI v2.4 Five Graphic Movements Side-by-Side Mini-Posters](./docs/screenshots/five-movements-posters.png)
 
 ### 03 · Neo-Brutalism (Glare-Free Calibrated Dark) — Obsidian Surface, Warm Chalk Ink & Ochre-Acid
-![Forma UI v2.3 Neo-Brutal Dark Showcase](./docs/screenshots/hero-brutal-dark.png)
+![Forma UI v2.4 Neo-Brutal Dark Showcase](./docs/screenshots/hero-brutal-dark.png)
 
-### 04 · Terminal Developer Portfolio (`TemplateTuiPortfolio`) — Interactive TUI Shell & Project Inspector
-![Forma UI v2.3 Terminal Developer Portfolio Template](./docs/screenshots/template-tui-portfolio.png)
+### 04 · 12 New Graphic & Typographic Micro-Components (`v2.4.0`) — SegmentedControl, NumberStepper, StatusDot & IndexCallout
+![Forma UI v2.4 Graphic & Typographic Micro-Components Grid](./docs/screenshots/micro-components-grid.png)
 
-### 05 · Dedicated Interactive Component Documentation (`/docs/split-flap-board`)
-![Forma UI v2.3 Dedicated SplitFlapBoard Documentation Page](./docs/screenshots/doc-split-flap-board.png)
+### 05 · `SteppedSparkline` on High-Density TUI Dark & `GridMeter` on Bauhaus Dessau
+![Forma UI v2.4 SteppedSparkline on High-Density TUI Dark](./docs/screenshots/doc-sparkline-tui.png)
+
+![Forma UI v2.4 GridMeter and NumberStepper on Bauhaus Dessau](./docs/screenshots/doc-meter-bauhaus.png)
+
+### 06 · Terminal Developer Portfolio (`TemplateTuiPortfolio`) — Interactive TUI Shell & Project Inspector
+![Forma UI v2.4 Terminal Developer Portfolio Template](./docs/screenshots/template-tui-portfolio.png)
 
 ---
 

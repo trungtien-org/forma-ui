@@ -444,7 +444,7 @@ export function TemplateTuiPortfolio({
                   value={command}
                   onChange={(e) => setCommand(e.target.value)}
                   placeholder={locale === "vi" ? "whoami, open 02, stack…" : "whoami, open 02, stack…"}
-                  className="min-w-0 flex-1 bg-transparent text-[var(--forma-fg)] placeholder:text-[var(--forma-muted)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--forma-focus-ring)]"
+                  className="min-w-0 flex-1 bg-transparent text-base sm:text-xs text-[var(--forma-fg)] placeholder:text-[var(--forma-muted)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--forma-focus-ring)]"
                 />
                 <button
                   type="submit"
